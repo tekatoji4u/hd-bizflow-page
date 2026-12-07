@@ -3,7 +3,7 @@
   'use strict';
   var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : '/assets/pilot/';
   var STAFF_API = '/api/pilot-staff';
-  var ICON = BASE + '../logo/hd-bizflow-icon.svg';
+  var ICON = BASE + 'pilot-icon-192.png';
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
