@@ -33,7 +33,7 @@
   var KW = {
     greet: ['xin chao', 'chao', 'hello', 'hi', 'alo', 'giup', 'huong dan', 'ban la ai', 'hd pilot'],
     lifetime: ['tron doi', 'mua dut', 'vinh vien', 'tra 1 lan', 'tra mot lan', 'lifetime'],
-    contact: ['lien he', 'hotline', 'sdt', 'so dien thoai', 'dien thoai lien he', 'zalo', 'telegram', 'dia chi', 'email', 'fanpage', 'facebook', 'chu so huu', 'tu van', 'goi cho'],
+    contact: ['lien he', 'hotline', 'sdt', 'so dien thoai', 'dien thoai lien he', 'zalo', 'telegram', 'dia chi', 'email', 'fanpage', 'facebook', 'website', 'web', 'trang web', 'chu so huu', 'tu van', 'goi cho'],
     trial: ['dung thu', 'demo', 'thu nghiem', 'trial', 'xai thu', 'test thu'],
     addon: ['add on', 'addon', 'kem', 'di kem', 'mua kem', 'combo', 'giam 50', 'giam gia', 'uu dai', 'khuyen mai'],
     compare: ['so sanh', 'vs', 'khac nhau', 'khac gi', 'nen chon'],
@@ -146,8 +146,8 @@
     }
     if (has(t, KW.contact) && !has(t, KW.price)) {
       return { kind: 'contact', title: 'Liên hệ HD BizFlow', highlight: 'Hotline / Zalo / Telegram: ' + C.hotline,
-        bullets: ['Chủ sở hữu: ' + C.owner, 'Địa chỉ: ' + C.address, 'Telegram: ' + C.telegram, 'Email: ' + C.email, 'Fanpage: ' + C.fanpage],
-        links: [{ label: 'Gọi ngay', href: 'tel:' + C.hotline.replace(/\D/g, '') }, { label: 'Mở Zalo', href: C.zalo }],
+        bullets: ['Chủ sở hữu: ' + C.owner, 'Địa chỉ: ' + C.address, 'Telegram: ' + C.telegram, 'Email: ' + C.email, 'Website: ' + C.website.replace(/^https?:\/\//, '')],
+        links: [{ label: 'Gọi ngay', href: 'tel:' + C.hotline.replace(/\D/g, '') }, { label: 'Mở Zalo', href: C.zalo }, { label: 'Website', href: C.website }],
         chips: ['Đăng ký dùng thử', 'Bảng giá các app'] };
     }
     if (has(t, KW.trial)) {
