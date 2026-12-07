@@ -14,6 +14,10 @@
   ],
   "rewrites": [
     {
+      "source": "/employees/",
+      "destination": "https://hd-employees-staging.pages.dev/"
+    },
+    {
       "source": "/employees/:path*",
       "destination": "https://hd-employees-staging.pages.dev/:path*"
     },
