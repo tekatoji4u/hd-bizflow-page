@@ -43,7 +43,7 @@ html{scroll-behavior:smooth}
 .hd-gal-track{display:flex;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
 .hd-gal-track img{flex:0 0 100%;width:100%;height:350px;object-fit:cover;object-position:top center;display:block}
 .hd-gal-cap{margin:0;min-height:36px;font-size:13px;line-height:1.4;color:#475569;text-align:center}
-.hd-gal-dots{display:flex;gap:2px}
+.hd-gal-dots{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
 .hd-gdot{width:28px;height:28px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .hd-gdot span{display:block;height:7px;width:7px;border-radius:999px;background:#C3D2E3;transition:all .3s}
 .hd-gdot.is-on span{width:22px;background:var(--c)}
@@ -178,9 +178,9 @@ html{scroll-behavior:smooth}
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: tạp hóa · mini mart · thực phẩm, hải sản · mỹ phẩm · thời trang</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#22C55E">
-          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Retail"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/retail.jpg" alt="Ảnh màn hình HD Retail: Trang chủ: bán hàng, nhập hàng, công nợ" draggable="false" loading="lazy" data-cap="Trang chủ: bán hàng, nhập hàng, công nợ"><img src="assets/screens/retail-menu.jpg" alt="Ảnh màn hình HD Retail: Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng" draggable="false" loading="lazy" data-cap="Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng"></div></div></div>
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Retail"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/retail.jpg" alt="Ảnh màn hình HD Retail: Trang chủ: bán hàng, nhập hàng, công nợ" draggable="false" loading="lazy" data-cap="Trang chủ: bán hàng, nhập hàng, công nợ"><img src="assets/screens/retail-debt.jpg" alt="Ảnh màn hình HD Retail: Công nợ, cảnh báo tồn kho, giao dịch gần đây" draggable="false" loading="lazy" data-cap="Công nợ, cảnh báo tồn kho, giao dịch gần đây"><img src="assets/screens/retail-menu.jpg" alt="Ảnh màn hình HD Retail: Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng" draggable="false" loading="lazy" data-cap="Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng"></div></div></div>
           <p class="hd-gal-cap" aria-live="polite">Trang chủ: bán hàng, nhập hàng, công nợ</p>
-          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Retail"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Retail"><span></span></button></div>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Retail"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Retail"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD Retail"><span></span></button></div>
         </div>
       </article>
 
@@ -203,9 +203,9 @@ html{scroll-behavior:smooth}
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: quán cà phê · trà sữa · take-away · F&amp;B nhỏ và vừa</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#C08552">
-          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Coffee"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/coffee.jpg" alt="Ảnh màn hình HD Coffee: Tổng quan doanh thu theo ngày" draggable="false" loading="lazy" data-cap="Tổng quan doanh thu theo ngày"><img src="assets/screens/coffee-menu.jpg" alt="Ảnh màn hình HD Coffee: Menu: POS, sơ đồ bàn, pha chế, kho" draggable="false" loading="lazy" data-cap="Menu: POS, sơ đồ bàn, pha chế, kho"></div></div></div>
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Coffee"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/coffee.jpg" alt="Ảnh màn hình HD Coffee: Tổng quan doanh thu theo ngày" draggable="false" loading="lazy" data-cap="Tổng quan doanh thu theo ngày"><img src="assets/screens/coffee-pos.jpg" alt="Ảnh màn hình HD Coffee: Bán hàng POS: chọn món, giỏ hàng, mang đi" draggable="false" loading="lazy" data-cap="Bán hàng POS: chọn món, giỏ hàng, mang đi"><img src="assets/screens/coffee-bill.jpg" alt="Ảnh màn hình HD Coffee: Chi tiết hóa đơn, in phiếu / lưu PDF" draggable="false" loading="lazy" data-cap="Chi tiết hóa đơn, in phiếu / lưu PDF"><img src="assets/screens/coffee-menu.jpg" alt="Ảnh màn hình HD Coffee: Menu: POS, sơ đồ bàn, pha chế, kho" draggable="false" loading="lazy" data-cap="Menu: POS, sơ đồ bàn, pha chế, kho"></div></div></div>
           <p class="hd-gal-cap" aria-live="polite">Tổng quan doanh thu theo ngày</p>
-          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Coffee"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Coffee"><span></span></button></div>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Coffee"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Coffee"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD Coffee"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 4 của HD Coffee"><span></span></button></div>
         </div>
       </article>
 
@@ -228,9 +228,9 @@ html{scroll-behavior:smooth}
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: taxi · xe dịch vụ · xe hợp đồng · xe công nghệ · đội xe doanh nghiệp</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#10B981">
-          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Fleet"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/fleet.jpg" alt="Ảnh màn hình HD Fleet: Hồ sơ tài xế &amp; phương tiện" draggable="false" loading="lazy" data-cap="Hồ sơ tài xế &amp; phương tiện"><img src="assets/screens/fleet-queue.jpg" alt="Ảnh màn hình HD Fleet: Hàng chờ &amp; tạo cuốc xe" draggable="false" loading="lazy" data-cap="Hàng chờ &amp; tạo cuốc xe"></div></div></div>
-          <p class="hd-gal-cap" aria-live="polite">Hồ sơ tài xế &amp; phương tiện</p>
-          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Fleet"><span></span></button></div>
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Fleet"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/fleet-overview.jpg" alt="Ảnh màn hình HD Fleet: Tổng quan: cuốc hoàn thành, doanh số, khoán" draggable="false" loading="lazy" data-cap="Tổng quan: cuốc hoàn thành, doanh số, khoán"><img src="assets/screens/fleet.jpg" alt="Ảnh màn hình HD Fleet: Hồ sơ tài xế &amp; phương tiện" draggable="false" loading="lazy" data-cap="Hồ sơ tài xế &amp; phương tiện"><img src="assets/screens/fleet-queue.jpg" alt="Ảnh màn hình HD Fleet: Hàng chờ &amp; tạo cuốc xe" draggable="false" loading="lazy" data-cap="Hàng chờ &amp; tạo cuốc xe"><img src="assets/screens/fleet-pricing.jpg" alt="Ảnh màn hình HD Fleet: Đơn giá theo km và khung giờ" draggable="false" loading="lazy" data-cap="Đơn giá theo km và khung giờ"><img src="assets/screens/fleet-booking.jpg" alt="Ảnh màn hình HD Fleet: Lịch đặt xe trước" draggable="false" loading="lazy" data-cap="Lịch đặt xe trước"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Tổng quan: cuốc hoàn thành, doanh số, khoán</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 4 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 5 của HD Fleet"><span></span></button></div>
         </div>
       </article>
 
@@ -250,9 +250,9 @@ html{scroll-behavior:smooth}
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: cửa hàng, quán, đội xe và doanh nghiệp có nhân viên</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#F472B6">
-          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Employees"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/employees.jpg" alt="Ảnh màn hình HD Employees: Chấm công, tạm ứng &amp; bảng lương" draggable="false" loading="lazy" data-cap="Chấm công, tạm ứng &amp; bảng lương"></div></div></div>
-          <p class="hd-gal-cap" aria-live="polite">Chấm công, tạm ứng &amp; bảng lương</p>
-          <div class="hd-gal-dots"></div>
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Employees"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/employees.jpg" alt="Ảnh màn hình HD Employees: Tổng quan lương &amp; tạm ứng tháng" draggable="false" loading="lazy" data-cap="Tổng quan lương &amp; tạm ứng tháng"><img src="assets/screens/emp-attendance.jpg" alt="Ảnh màn hình HD Employees: Chấm công theo ngày, ± phút, vắng" draggable="false" loading="lazy" data-cap="Chấm công theo ngày, ± phút, vắng"><img src="assets/screens/emp-shifts.jpg" alt="Ảnh màn hình HD Employees: Ca làm hiện tại &amp; lịch tuần" draggable="false" loading="lazy" data-cap="Ca làm hiện tại &amp; lịch tuần"><img src="assets/screens/emp-payroll.jpg" alt="Ảnh màn hình HD Employees: Bảng lương, xuất Excel" draggable="false" loading="lazy" data-cap="Bảng lương, xuất Excel"><img src="assets/screens/emp-payslip.jpg" alt="Ảnh màn hình HD Employees: Phiếu lương gửi qua Zalo" draggable="false" loading="lazy" data-cap="Phiếu lương gửi qua Zalo"><img src="assets/screens/emp-staff.jpg" alt="Ảnh màn hình HD Employees: Hồ sơ nhân viên &amp; lịch làm việc" draggable="false" loading="lazy" data-cap="Hồ sơ nhân viên &amp; lịch làm việc"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Tổng quan lương &amp; tạm ứng tháng</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 4 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 5 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 6 của HD Employees"><span></span></button></div>
         </div>
       </article>
     </div>
