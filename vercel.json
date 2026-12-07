@@ -41,5 +41,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/coffee",
+      "destination": "/coffee/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/coffee/:path*",
+      "destination": "https://hd-coffee-staging.pages.dev/:path*"
+    }
   ]
 }
