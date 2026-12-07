@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#F5F7FA}
 <script src="/assets/pilot/engine.js"></script>
 <script src="/assets/pilot/pilot.js"></script>
 <script>
-HDPilot.mount(document.getElementById('app'));
+HDPilot.mount(document.getElementById('app'), { footer: true });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/pilot/sw.js', { scope: '/pilot/' }).catch(function () {});
 </script>
 </body>

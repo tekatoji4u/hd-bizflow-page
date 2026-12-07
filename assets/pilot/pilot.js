@@ -4,6 +4,7 @@
   var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^/]*$/, '') : '/assets/pilot/';
   var STAFF_API = '/api/pilot-staff';
   var ICON = BASE + 'pilot-icon-192.png';
+  var SITE = 'https://www.hd-bizflow.vn';
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -63,9 +64,23 @@
     var hint = el('p', { class: 'hdp-hint', text: 'Enter để gửi · Shift+Enter xuống dòng' });
     var bar = el('div', { class: 'hdp-bar' }, [el('div', { class: 'hdp-row' }, [input, mic, send]), hint]);
     var box = el('div', { class: 'hdp' }, [head, log, bar]);
+    /* Footer (chỉ trang /pilot): nằm cuối khung hội thoại, chữ HD BizFlow luôn trỏ về website chính thức */
+    var foot = null;
+    if (opts.footer) {
+      var site = function (t) { return el('a', { href: SITE, target: '_blank', rel: 'noopener', class: 'hdp-fbrand', text: t }); };
+      foot = el('footer', { class: 'hdp-foot' }, [
+        el('a', { href: SITE, target: '_blank', rel: 'noopener', 'aria-label': 'HD BizFlow – website chính thức' }, [el('img', { src: '/assets/logo/hd-bizflow.svg', alt: 'HD BizFlow' })]),
+        el('p', null, [document.createTextNode('© 2026 '), site('HD BizFlow')]),
+        el('p', null, [document.createTextNode('☎ Hotline: '), el('a', { href: 'tel:0907704429', class: 'hdp-fhot', text: '0907.704.429' })]),
+        el('p', { class: 'hdp-fsub' }, [document.createTextNode('Powered By Hải Đăng · HD Pilot · '), site('HD BizFlow')])
+      ]);
+      log.appendChild(foot);
+    }
+    function add(n) { log.insertBefore(n, foot); }
     root.appendChild(box);
 
-    function scroll() { log.scrollTop = log.scrollHeight; }
+    /* Cuộn tới câu trả lời mới nhất; footer nằm ngay bên dưới, kéo xuống mới thấy */
+    function scroll() { log.scrollTop = foot ? Math.max(0, foot.offsetTop - log.clientHeight) : log.scrollHeight; }
     function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
 
     function chipRow(list) {
@@ -101,16 +116,16 @@
     }
 
     function show(res) {
-      log.appendChild(card(res));
-      (res.internal || []).forEach(function (n) { log.appendChild(card(n, true)); });
-      var chips = chipRow(res.chips); if (chips) log.appendChild(chips);
+      add(card(res));
+      (res.internal || []).forEach(function (n) { add(card(n, true)); });
+      var chips = chipRow(res.chips); if (chips) add(chips);
       scroll();
     }
 
     function ask(q) {
       q = String(q || '').trim();
       if (!q || !engine) return;
-      log.appendChild(el('div', { class: 'hdp-me', text: q }));
+      add(el('div', { class: 'hdp-me', text: q }));
       show(engine.ask(q));
       input.value = ''; autosize();
     }
@@ -144,7 +159,7 @@
       }
       ok.addEventListener('click', go);
       pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-      log.appendChild(form); scroll(); pw.focus();
+      add(form); scroll(); pw.focus();
     });
 
     /* Nhập liệu */
@@ -185,7 +200,7 @@
       show(engine.answer(''));
       if (staffCode) unlock(staffCode).catch(function () { try { sessionStorage.removeItem('hdp-staff'); } catch (e) {} });
     }).catch(function () {
-      log.appendChild(card({ title: 'Chưa tải được dữ liệu', bullets: ['Kiểm tra kết nối mạng rồi mở lại HD Pilot.'] }));
+      add(card({ title: 'Chưa tải được dữ liệu', bullets: ['Kiểm tra kết nối mạng rồi mở lại HD Pilot.'] }));
     });
 
     return { focus: function () { input.focus(); }, ask: ask };
