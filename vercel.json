@@ -14,7 +14,7 @@
     {
       "source": "/fleet",
       "destination": "/fleet/",
-      "permanent": true
+      "permanent": false
     }
   ],
   "rewrites": [
