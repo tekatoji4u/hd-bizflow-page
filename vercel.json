@@ -1,5 +1,31 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/employees",
+      "destination": "/employees/",
+      "permanent": true
+    },
+    {
+      "source": "/coffee",
+      "destination": "/coffee/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/employees/:path*",
+      "destination": "https://hd-employees-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/coffee/",
+      "destination": "https://hd-coffee-staging.pages.dev/"
+    },
+    {
+      "source": "/coffee/:path*",
+      "destination": "https://hd-coffee-staging.pages.dev/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -40,23 +66,6 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/coffee",
-      "destination": "/coffee/",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/coffee/",
-      "destination": "https://hd-coffee-staging.pages.dev/"
-    },
-    {
-      "source": "/coffee/:path*",
-      "destination": "https://hd-coffee-staging.pages.dev/:path*"
     }
   ]
 }
