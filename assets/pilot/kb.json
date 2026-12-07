@@ -1,0 +1,75 @@
+{
+  "updated": "07/12/2026",
+  "policy": {
+    "yearMonths": 10,
+    "lifetime": false,
+    "addonDiscount": 50
+  },
+  "contact": {
+    "owner": "Huỳnh Hải Đăng",
+    "address": "Ấp 2, xã Gành Hào, tỉnh Cà Mau",
+    "hotline": "0907.704.429",
+    "zalo": "https://zalo.me/0907704429",
+    "telegram": "@HuynhHaiDang",
+    "email": "huynhhaidang@live.com",
+    "fanpage": "fb.com/haidang4u"
+  },
+  "apps": [
+    {
+      "id": "fleet",
+      "name": "HD Fleet",
+      "tagline": "Quản lý & điều phối đội xe",
+      "fit": ["Taxi", "Xe dịch vụ", "Xe hợp đồng", "Xe công nghệ", "Đội xe doanh nghiệp"],
+      "features": ["Tài xế & phương tiện", "Điều phối cuốc xe, hàng chờ", "Bảng giá & tính cước theo km, khung giờ", "Lịch đặt xe trước", "Doanh thu & chi phí", "Sổ khoán & đánh giá", "Báo cáo & xuất Excel"],
+      "plans": [
+        {"name": "Personal", "accounts": 1, "vehicles": 1, "trips": 200, "limit": "1 xe, 200 chuyến/tháng", "month": 49000},
+        {"name": "Team", "accounts": 5, "vehicles": 5, "limit": "5 xe", "month": 149000},
+        {"name": "Business", "accounts": 10, "vehicles": 10, "limit": "10 xe", "month": 299000},
+        {"name": "Pro", "accounts": 25, "vehicles": 25, "limit": "25 xe", "month": 599000}
+      ]
+    },
+    {
+      "id": "retail",
+      "name": "HD Retail",
+      "tagline": "Quản lý bán lẻ, kho, công nợ",
+      "fit": ["Tạp hóa", "Mini mart", "Thực phẩm, hải sản", "Mỹ phẩm", "Thời trang", "Cửa hàng tổng hợp"],
+      "features": ["POS bán hàng & ghi nợ", "Quy đổi thùng – lốc – chai", "Nhập hàng, kho & kiểm kê", "Lô & hạn dùng", "Công nợ khách hàng & nhà cung cấp", "Giá vốn bình quân tự động", "Báo cáo doanh thu, lãi gộp"],
+      "plans": [
+        {"name": "Mini", "accounts": 1, "products": 150, "limit": "150 sản phẩm", "month": 99000},
+        {"name": "Plus", "accounts": 3, "month": 149000},
+        {"name": "Pro", "accounts": 10, "month": 219000}
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "HD Coffee",
+      "tagline": "Quản lý quán cà phê thông minh",
+      "fit": ["Quán cà phê", "Trà sữa", "Take-away", "Mô hình F&B nhỏ và vừa"],
+      "features": ["POS bán hàng & sơ đồ bàn", "Màn hình pha chế riêng", "Thực đơn, công thức & kho nguyên liệu", "Hóa đơn, in phiếu / lưu PDF", "Khách hàng thân thiết", "Nhân sự, ca làm & phân quyền", "Báo cáo doanh thu, món bán chạy"],
+      "plans": [
+        {"name": "Personal", "accounts": 1, "tables": 3, "limit": "3 bàn", "month": 79000},
+        {"name": "Team", "accounts": 3, "tables": 10, "limit": "10 bàn", "month": 149000},
+        {"name": "Business", "accounts": 15, "tables": 40, "limit": "40 bàn", "month": 249000},
+        {"name": "Pro", "accounts": 50, "tables": null, "limit": "không giới hạn bàn", "month": 399000}
+      ]
+    },
+    {
+      "id": "employees",
+      "name": "HD Employees",
+      "tagline": "Chấm công, tính lương, quản trị nhân sự",
+      "fit": ["Cửa hàng, quán, đội xe và doanh nghiệp có nhân viên"],
+      "features": ["Chấm công theo ngày, đi trễ / về sớm / tăng ca", "Ca làm & lịch tuần", "Tạm ứng", "Bảng lương, xuất Excel", "Phiếu lương gửi qua Zalo", "Hồ sơ nhân viên", "Tài khoản & phân quyền"],
+      "note": "Số nhân viên chấm công bằng số tài khoản đăng nhập.",
+      "plans": [
+        {"name": "Starter", "accounts": 3, "month": 59000},
+        {"name": "Team", "accounts": 10, "month": 129000},
+        {"name": "Business", "accounts": 30, "month": 249000}
+      ],
+      "addonPlans": [
+        {"name": "Starter", "accounts": 3, "month": 29500},
+        {"name": "Team", "accounts": 10, "month": 64500},
+        {"name": "Business", "accounts": 30, "month": 124500}
+      ]
+    }
+  ]
+}

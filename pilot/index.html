@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HD Pilot – Tra cứu nhanh HD BizFlow</title>
+<meta name="description" content="HD Pilot: trợ lý tra cứu nhanh giá, gói và tính năng HD Retail, HD Coffee, HD Fleet, HD Employees.">
+<meta name="theme-color" content="#123B65">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/pilot/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/hd-bizflow-icon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HD Pilot">
+<link rel="stylesheet" href="/assets/pilot/pilot.css">
+<style>
+@font-face{font-family:'HD Flow Sans';src:url(/assets/fonts/hdflow-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'HD Flow Sans';src:url(/assets/fonts/hdflow-sans-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'HD Flow Mono';src:url(/assets/fonts/hdflow-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+html,body{margin:0;height:100%;background:#F5F7FA}
+#app{height:100vh;height:100dvh;max-width:720px;margin:0 auto}
+@media (min-width:760px){#app{height:calc(100dvh - 32px);margin:16px auto;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(3,18,38,.18)}}
+</style>
+</head>
+<body>
+<main id="app" aria-label="HD Pilot"></main>
+<script src="/assets/pilot/engine.js"></script>
+<script src="/assets/pilot/pilot.js"></script>
+<script>
+HDPilot.mount(document.getElementById('app'));
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/pilot/sw.js', { scope: '/pilot/' }).catch(function () {});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "HD Pilot – Tra cứu nhanh HD BizFlow",
+  "short_name": "HD Pilot",
+  "start_url": "/pilot/",
+  "scope": "/pilot/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#123B65",
+  "lang": "vi",
+  "icons": [
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
