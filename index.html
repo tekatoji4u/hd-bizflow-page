@@ -37,6 +37,18 @@ a{color:#087EF0}a:hover{color:#0A5FB8}
 .hd-dot.is-on span{width:26px;background:var(--c)}
 .hd-icon:focus-visible,.hd-dot:focus-visible,a:focus-visible{outline:3px solid #35C8CF;outline-offset:2px}
 html{scroll-behavior:smooth}
+.hd-gal{flex-shrink:0;width:196px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hd-gal-phone{width:100%;background:#0B1B2E;border-radius:30px;padding:6px;box-shadow:0 12px 30px rgba(18,59,101,.22);touch-action:pan-y;user-select:none;cursor:grab}
+.hd-gal-view{overflow:hidden;border-radius:24px}
+.hd-gal-track{display:flex;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.hd-gal-track img{flex:0 0 100%;width:100%;height:350px;object-fit:cover;object-position:top center;display:block}
+.hd-gal-cap{margin:0;min-height:36px;font-size:13px;line-height:1.4;color:#475569;text-align:center}
+.hd-gal-dots{display:flex;gap:2px}
+.hd-gdot{width:28px;height:28px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hd-gdot span{display:block;height:7px;width:7px;border-radius:999px;background:#C3D2E3;transition:all .3s}
+.hd-gdot.is-on span{width:22px;background:var(--c)}
+.hd-gdot:focus-visible{outline:3px solid #087EF0;outline-offset:1px}
+@media (prefers-reduced-motion: reduce){.hd-gal-track{transition:none}}
 </style>
 </head>
 <body id="top">
@@ -130,7 +142,11 @@ html{scroll-behavior:smooth}
         </ul>
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: tạp hóa · mini mart · thực phẩm, hải sản · mỹ phẩm · thời trang</p>
       </div>
-        <div style="flex-shrink:0;width:170px;background:#0B1B2E;border-radius:26px;padding:7px;box-shadow:0 24px 60px rgba(3,18,38,.45);box-shadow:0 12px 30px rgba(18,59,101,.22);margin:0 auto"><img src="assets/screens/retail.jpg" alt="Ảnh thật HD Retail" style="display:block;width:100%;height:340px;object-fit:cover;object-position:top;border-radius:20px"></div>
+        <div class="hd-gal" data-gal style="--c:#22C55E">
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Retail"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/retail.jpg" alt="Ảnh màn hình HD Retail: Trang chủ: bán hàng, nhập hàng, công nợ" draggable="false" loading="lazy" data-cap="Trang chủ: bán hàng, nhập hàng, công nợ"><img src="assets/screens/retail-menu.jpg" alt="Ảnh màn hình HD Retail: Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng" draggable="false" loading="lazy" data-cap="Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Trang chủ: bán hàng, nhập hàng, công nợ</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Retail"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Retail"><span></span></button></div>
+        </div>
       </article>
 
       <!-- Coffee -->
@@ -151,7 +167,11 @@ html{scroll-behavior:smooth}
         </ul>
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: quán cà phê · trà sữa · take-away · F&amp;B nhỏ và vừa</p>
       </div>
-        <div style="flex-shrink:0;width:170px;background:#0B1B2E;border-radius:26px;padding:7px;box-shadow:0 24px 60px rgba(3,18,38,.45);box-shadow:0 12px 30px rgba(18,59,101,.22);margin:0 auto"><img src="assets/screens/coffee.jpg" alt="Ảnh thật HD Coffee" style="display:block;width:100%;height:340px;object-fit:cover;object-position:top;border-radius:20px"></div>
+        <div class="hd-gal" data-gal style="--c:#C08552">
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Coffee"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/coffee.jpg" alt="Ảnh màn hình HD Coffee: Tổng quan doanh thu theo ngày" draggable="false" loading="lazy" data-cap="Tổng quan doanh thu theo ngày"><img src="assets/screens/coffee-menu.jpg" alt="Ảnh màn hình HD Coffee: Menu: POS, sơ đồ bàn, pha chế, kho" draggable="false" loading="lazy" data-cap="Menu: POS, sơ đồ bàn, pha chế, kho"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Tổng quan doanh thu theo ngày</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Coffee"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Coffee"><span></span></button></div>
+        </div>
       </article>
 
       <!-- Fleet -->
@@ -172,7 +192,11 @@ html{scroll-behavior:smooth}
         </ul>
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: taxi · xe dịch vụ · xe hợp đồng · xe công nghệ · đội xe doanh nghiệp</p>
       </div>
-        <div style="flex-shrink:0;width:170px;background:#0B1B2E;border-radius:26px;padding:7px;box-shadow:0 24px 60px rgba(3,18,38,.45);box-shadow:0 12px 30px rgba(18,59,101,.22);margin:0 auto"><img src="assets/screens/fleet.jpg" alt="Ảnh thật HD Fleet" style="display:block;width:100%;height:340px;object-fit:cover;object-position:top;border-radius:20px"></div>
+        <div class="hd-gal" data-gal style="--c:#10B981">
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Fleet"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/fleet.jpg" alt="Ảnh màn hình HD Fleet: Hồ sơ tài xế &amp; phương tiện" draggable="false" loading="lazy" data-cap="Hồ sơ tài xế &amp; phương tiện"><img src="assets/screens/fleet-queue.jpg" alt="Ảnh màn hình HD Fleet: Hàng chờ &amp; tạo cuốc xe" draggable="false" loading="lazy" data-cap="Hàng chờ &amp; tạo cuốc xe"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Hồ sơ tài xế &amp; phương tiện</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Fleet"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Fleet"><span></span></button></div>
+        </div>
       </article>
 
       <!-- Employees -->
@@ -190,7 +214,11 @@ html{scroll-behavior:smooth}
         </ul>
         <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: cửa hàng, quán, đội xe và doanh nghiệp có nhân viên</p>
       </div>
-        <div style="flex-shrink:0;width:170px;background:#0B1B2E;border-radius:26px;padding:7px;box-shadow:0 24px 60px rgba(3,18,38,.45);box-shadow:0 12px 30px rgba(18,59,101,.22);margin:0 auto"><img src="assets/screens/employees.jpg" alt="Ảnh thật HD Employees" style="display:block;width:100%;height:340px;object-fit:cover;object-position:top;border-radius:20px"></div>
+        <div class="hd-gal" data-gal style="--c:#F472B6">
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Employees"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/employees.jpg" alt="Ảnh màn hình HD Employees: Chấm công, tạm ứng &amp; bảng lương" draggable="false" loading="lazy" data-cap="Chấm công, tạm ứng &amp; bảng lương"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Chấm công, tạm ứng &amp; bảng lương</p>
+          <div class="hd-gal-dots"></div>
+        </div>
       </article>
     </div>
   </div>
@@ -346,6 +374,17 @@ html{scroll-behavior:smooth}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce)setInterval(function(){if(Date.now()>pauseUntil&&!document.hidden)go(i+1,false);},3500);
 })();
+</script>
+<script>
+document.querySelectorAll('[data-gal]').forEach(function(g){
+  var track=g.querySelector('.hd-gal-track'),imgs=track.querySelectorAll('img'),dots=g.querySelectorAll('.hd-gdot'),cap=g.querySelector('.hd-gal-cap'),phone=g.querySelector('.hd-gal-phone'),i=0,x=null;
+  if(imgs.length<2){phone.style.cursor='default';return;}
+  function go(n){i=(n+imgs.length)%imgs.length;track.style.transform='translateX('+(-100*i)+'%)';cap.textContent=imgs[i].dataset.cap.replace(/&amp;/g,'&');dots.forEach(function(d,k){d.classList.toggle('is-on',k===i);});}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);});});
+  phone.addEventListener('pointerdown',function(e){x=e.clientX;});
+  phone.addEventListener('pointercancel',function(){x=null;});
+  phone.addEventListener('pointerup',function(e){if(x===null)return;var dx=e.clientX-x;x=null;if(Math.abs(dx)>30)go(i+(dx<0?1:-1));else go(i+1);});
+});
 </script>
 </body>
 </html>
