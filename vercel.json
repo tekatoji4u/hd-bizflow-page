@@ -5,12 +5,29 @@
       "source": "/employees",
       "destination": "/employees/",
       "permanent": true
+    },
+    {
+      "source": "/coffee",
+      "destination": "/coffee/",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
+      "source": "/employees/",
+      "destination": "https://hd-employees-staging.pages.dev/"
+    },
+    {
       "source": "/employees/:path*",
       "destination": "https://hd-employees-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/coffee/",
+      "destination": "https://hd-coffee-staging.pages.dev/"
+    },
+    {
+      "source": "/coffee/:path*",
+      "destination": "https://hd-coffee-staging.pages.dev/:path*"
     }
   ],
   "headers": [
