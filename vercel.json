@@ -41,5 +41,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/utbiz",
+      "destination": "/utbiz/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/utbiz/:path*",
+      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path*"
+    }
   ]
 }
