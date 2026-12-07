@@ -41,5 +41,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/retail",
+      "destination": "/retail/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/retail/",
+      "destination": "https://hd-retail-staging.pages.dev/"
+    },
+    {
+      "source": "/retail/:path*",
+      "destination": "https://hd-retail-staging.pages.dev/:path*"
+    }
   ]
 }
