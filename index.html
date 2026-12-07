@@ -80,6 +80,10 @@ html{scroll-behavior:smooth}
 .hd-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#123B65;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);text-align:center;transition:all .3s;z-index:10}
 .hd-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:420px){.hd-cta-main{padding:16px 16px!important;font-size:15px!important;flex:1 1 auto;justify-content:center}.hd-round{width:52px;height:56px}.hd-cta-row{width:100%}}
+.hd-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:#123B65;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(3,18,38,.35);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:9}
+.hd-top.show{opacity:1;transform:none;pointer-events:auto}
+.hd-top:hover{background:#087EF0;color:#fff}
+.hd-top:focus-visible{outline:3px solid #35C8CF;outline-offset:2px}
 </style>
 </head>
 <body id="top">
@@ -107,10 +111,10 @@ html{scroll-behavior:smooth}
         <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#C6DFF2;max-width:560px">HD BizFlow gom bán hàng, kho, công nợ, đội xe và nhân sự vào cùng một nền tảng — trực quan, dễ dùng trên điện thoại, máy tính bảng và laptop.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
           <div class="hd-cta-row">
-          <button type="button" class="hd-cta-main" data-open-msg aria-haspopup="dialog" style="background:#087EF0;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;border:0;font-family:inherit;cursor:pointer">
+          <span class="hd-cta-main" style="background:#087EF0;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;border:0;font-family:inherit;cursor:default">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
             Nhận demo &amp; tư vấn
-          </button>
+          </span>
           <a href="tel:0907704429" class="hd-round" style="--bg:#22C55E" aria-label="Gọi điện 0907.704.429" title="Gọi 0907.704.429"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
           <button type="button" class="hd-round" style="--bg:#35C8CF" aria-label="Nhắn tin tư vấn qua Zalo" title="Nhắn tin qua Zalo" data-open-msg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/><path d="M8 10h8M8 14h5"/></svg></button>
           </div>
@@ -350,12 +354,11 @@ html{scroll-behavior:smooth}
       <div style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700">HD Employees</h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:#64748B">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#BE185D">49.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
-        <p style="margin:0;font-size:14px;color:#475569">Dùng độc lập · gói Basic, tối đa 8 nhân sự</p>
+        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#BE185D">59.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:#475569">Khi dùng độc lập</p>
         <div style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#FCE7F3;display:flex;flex-direction:column;gap:4px">
-          <p style="margin:0;font-size:13px;font-weight:700;color:#9D174D;letter-spacing:.04em;text-transform:uppercase">Add-on kèm HD Coffee</p>
-          <p style="margin:0;font-size:14px;color:#123B65"><strong style="font-family:'HD Flow Mono',monospace;font-weight:500">49.000đ/tháng</strong> cho tối đa 20 nhân sự với gói Medium (giảm 50%)</p>
-          <p style="margin:0;font-size:14px;color:#123B65"><strong>Miễn phí 100%</strong> khi dùng gói Large</p>
+          <p style="margin:0;font-size:13px;font-weight:700;color:#9D174D;letter-spacing:.04em;text-transform:uppercase">Gói Add-on</p>
+          <p style="margin:0;font-size:14px;color:#123B65"><strong>Giảm 50%</strong> khi dùng kèm HD Retail, HD Coffee hoặc HD Fleet</p>
         </div>
       </div>
     </div>
@@ -469,6 +472,10 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
   phone.addEventListener('pointercancel',function(){x=null;});
   phone.addEventListener('pointerup',function(e){if(x===null)return;var dx=e.clientX-x;x=null;if(Math.abs(dx)>30)go(i+(dx<0?1:-1));else go(i+1);});
 });
+</script>
+<a href="#top" class="hd-top" id="hd-top" aria-label="Về đầu trang" title="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<script>
+(function(){var b=document.getElementById('hd-top');function f(){b.classList.toggle('show',window.scrollY>600);}window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
 </body>
 </html>
