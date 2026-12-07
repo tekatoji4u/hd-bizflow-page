@@ -1,5 +1,18 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/employees",
+      "destination": "/employees/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/employees/:path*",
+      "destination": "https://hd-employees-staging.pages.dev/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
