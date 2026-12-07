@@ -70,8 +70,7 @@
       var site = function (t) { return el('a', { href: SITE, target: '_blank', rel: 'noopener', class: 'hdp-fbrand', text: t }); };
       foot = el('footer', { class: 'hdp-foot' }, [
         el('a', { href: SITE, target: '_blank', rel: 'noopener', 'aria-label': 'HD BizFlow – website chính thức' }, [el('img', { src: '/assets/logo/hd-bizflow.svg', alt: 'HD BizFlow' })]),
-        el('p', null, [document.createTextNode('© 2026 '), site('HD BizFlow')]),
-        el('p', null, [document.createTextNode('☎ Hotline: '), el('a', { href: 'tel:0907704429', class: 'hdp-fhot', text: '0907.704.429' })]),
+        el('p', null, [document.createTextNode('© 2026 '), site('HD BizFlow'), document.createTextNode(' · ☎ Hotline: '), el('a', { href: 'tel:0907704429', class: 'hdp-fhot', text: '0907.704.429' })]),
         el('p', { class: 'hdp-fsub' }, [document.createTextNode('Powered By Hải Đăng · HD Pilot · '), site('HD BizFlow')])
       ]);
       log.appendChild(foot);
