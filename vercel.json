@@ -1,5 +1,18 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/fleet",
+      "destination": "/fleet/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/fleet/:path*",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
