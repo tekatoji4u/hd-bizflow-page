@@ -74,6 +74,7 @@
     var words = (' ' + t + ' ').split(' ');
     var plans = list || this.apps[appId].plans;
     var names = plans.map(function (p) { return p.name.toLowerCase(); });
+    var codes = plans.map(function (p) { return (p.code || '').toLowerCase(); });
     var idx = -1;
     ALIASES[appId].forEach(function (k) {
       var kw = k.split(' ');
@@ -84,6 +85,7 @@
     if (idx === -1) return null;
     for (var j = idx; j < Math.min(words.length, idx + 4); j++) {
       var n = names.indexOf(words[j]);
+      if (n === -1 && words[j]) n = codes.indexOf(words[j]);
       if (n !== -1) return plans[n];
       if (words[j] === 'add' || words[j] === 'addon' || words[j] === 'on' || words[j] === 'goi') continue;
     }
@@ -299,7 +301,7 @@
     if (base && !basePlan) b.push('Ví dụ: ' + base.name + ' ' + this.cheapest(base).name + ' + Add-on Starter = ' + money(this.cheapest(base).month + emp.addonPlans[0].month) + '/tháng');
     return { kind: 'addon', app: 'employees', title: 'HD Employees Add-on: giảm ' + d + '%', highlight: 'Chỉ từ ' + money(emp.addonPlans[0].month) + '/tháng',
       lead: 'Áp dụng khi dùng kèm HD Fleet, HD Retail hoặc HD Coffee.', bullets: b,
-      chips: ['Fleet Team + Employees Starter', 'Retail Plus + Employees Starter', 'Coffee Business + Employees Team'] };
+      chips: ['Fleet Team + Employees Starter', 'Retail Plus + Employees Starter', 'Coffee Medium + Employees Team'] };
   };
 
   Engine.prototype.compare = function (list) {
