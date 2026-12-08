@@ -1,17 +1,87 @@
 {
   "cleanUrls": true,
-  "rewrites": [
+  "redirects": [
+    {
+      "source": "/employees",
+      "destination": "/employees/",
+      "permanent": true
+    },
+    {
+      "source": "/coffee",
+      "destination": "/coffee/",
+      "permanent": false
+    },
+    {
+      "source": "/fleet",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet/",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet/:path*",
+      "destination": "/fleet/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/retail",
+      "destination": "/retail/",
+      "permanent": false
+    },
     {
       "source": "/utbiz",
-      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/"
+      "destination": "/utbiz/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/retail/",
+      "destination": "https://hd-retail-staging.pages.dev/"
+    },
+    {
+      "source": "/retail/:path*",
+      "destination": "https://hd-retail-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/employees/",
+      "destination": "https://hd-employees-staging.pages.dev/"
+    },
+    {
+      "source": "/employees/:path*",
+      "destination": "https://hd-employees-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/coffee/",
+      "destination": "https://hd-coffee-staging.pages.dev/"
+    },
+    {
+      "source": "/coffee/:path*",
+      "destination": "https://hd-coffee-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/fleet/",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/"
+    },
+    {
+      "source": "/fleet/:path*",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/:path*"
     },
     {
       "source": "/utbiz/",
       "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/"
     },
     {
-      "source": "/utbiz/:path(.+)",
-      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path"
+      "source": "/utbiz/:path*",
+      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path*"
     }
   ],
   "headers": [
