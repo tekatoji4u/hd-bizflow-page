@@ -80,6 +80,9 @@ html{scroll-behavior:smooth}
 .hd-preview{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
 .hd-send{border:0;border-radius:12px;background:#087EF0;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px 20px;cursor:pointer}
 .hd-send:hover{background:#0A6FD6}
+.hd-sendrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hd-via{background:var(--v);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;font-size:15px;min-height:64px}
+.hd-via:hover{background:var(--v);filter:brightness(.92)}
 .hd-note{margin:-4px 0 0;font-size:13px;color:#64748B;text-align:center}
 .hd-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#123B65;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);text-align:center;transition:all .3s;z-index:10}
 .hd-toast.show{opacity:1;transform:translate(-50%,0)}
@@ -482,8 +485,13 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
       <p class="hd-preview-label">Tin nhắn sẽ gửi</p>
       <p class="hd-preview" id="hd-msg-preview">Xin chào HD BizFlow, tôi muốn tư vấn sử dụng …</p>
     </div>
-    <button type="button" class="hd-send" id="hd-msg-send">Gửi tin nhắn qua Zalo</button>
-    <p class="hd-note">Tin nhắn được chép sẵn. Khi Zalo mở cuộc trò chuyện với <strong>0907.704.429</strong>, bạn chỉ cần dán và gửi.</p>
+    <p class="hd-preview-label" style="margin:0">Gửi qua</p>
+    <div class="hd-sendrow">
+      <button type="button" class="hd-send hd-via" data-via="zalo" style="--v:#0068FF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>Zalo</span></button>
+      <button type="button" class="hd-send hd-via" data-via="telegram" style="--v:#229ED9"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 2.5M22 3l-4 18-9-7.5M22 3 9 13.5V20l3.5-3.5"/></svg><span>Telegram</span></button>
+      <button type="button" class="hd-send hd-via" data-via="sms" style="--v:#16A34A"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10h8M8 13h5"/></svg><span>SMS</span></button>
+    </div>
+    <p class="hd-note">Telegram và SMS mở sẵn tin nhắn trong khung chat, bạn chỉ cần kiểm tra rồi bấm gửi. Zalo không hỗ trợ điền sẵn nên tin nhắn được chép tự động: giữ ngón tay vào ô nhập → <strong>Dán</strong> → gửi.</p>
   </form>
 </dialog>
 <dialog class="hd-promo" id="hd-promo" aria-labelledby="pm-title">
@@ -549,12 +557,17 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   }
   function legacy(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
   function show(t){toast.textContent=t;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(function(){toast.classList.remove('show');},5000);}
-  document.getElementById('hd-msg-send').addEventListener('click',function(){
+  var PHONE='0907704429',TG='HuynhHaiDang';
+  function openTab(u){var w=window.open(u,'_blank');if(w){try{w.opener=null;}catch(e){}}else{location.href=u;}}
+  [].forEach.call(document.querySelectorAll('.hd-via'),function(b){b.addEventListener('click',function(){
     if(!picked().length){err.hidden=false;return;}
-    var t=msg();copy(t);
-    var w=window.open(ZALO,'_blank');if(w){try{w.opener=null;}catch(e){}}else{location.href=ZALO;}
-    dlg.close();show('Đã chép tin nhắn. Dán vào Zalo rồi bấm gửi nhé!');
-  });
+    var t=msg(),via=b.getAttribute('data-via'),e=encodeURIComponent(t);
+    copy(t);
+    if(via==='zalo'){openTab(ZALO);show('Đã chép tin nhắn. Trong Zalo: giữ ngón tay vào ô nhập → Dán → Gửi.');}
+    else if(via==='telegram'){openTab('https://t.me/'+TG+'?text='+e);show('Tin nhắn đã điền sẵn trong Telegram, kiểm tra rồi bấm Gửi.');}
+    else{location.href='sms:'+PHONE+'?&body='+e;show('Tin nhắn đã điền sẵn trong ứng dụng Tin nhắn, kiểm tra rồi bấm Gửi.');}
+    dlg.close();
+  });});
 })();
 </script>
 <script>
