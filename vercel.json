@@ -10,6 +10,11 @@
       "source": "/coffee",
       "destination": "/coffee/",
       "permanent": false
+    },
+    {
+      "source": "/fleet",
+      "destination": "/fleet/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -28,6 +33,14 @@
     {
       "source": "/coffee/:path*",
       "destination": "https://hd-coffee-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/fleet/",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/"
+    },
+    {
+      "source": "/fleet/:path*",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/:path*"
     }
   ],
   "headers": [
