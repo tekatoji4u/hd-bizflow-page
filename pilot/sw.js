@@ -1,5 +1,5 @@
 /* HD Pilot – chạy được khi mất mạng; dữ liệu giá luôn lấy bản mới khi có mạng */
-var CACHE = 'hd-pilot-v4';
+var CACHE = 'hd-pilot-v5';
 var SHELL = ['/pilot/', '/assets/pilot/pilot.css', '/assets/pilot/engine.js', '/assets/pilot/pilot.js', '/assets/pilot/kb.json',
   '/assets/pilot/pilot-icon-192.png', '/assets/fonts/hdflow-sans-400.woff2', '/assets/fonts/hdflow-sans-700.woff2', '/assets/fonts/hdflow-mono-500.woff2'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });

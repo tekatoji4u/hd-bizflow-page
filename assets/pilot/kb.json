@@ -214,5 +214,17 @@
         }
       ]
     }
-  ]
+  ],
+  "promo": {
+    "title": "Đặc quyền khách hàng sáng lập",
+    "slots": 20,
+    "goLive": "01/01/2027",
+    "endsISO": "2027-01-02T00:00:00+07:00",
+    "bullets": [
+      "Dành cho 20 khách hàng đầu tiên của HD BizFlow™.",
+      "Áp dụng duy nhất trong ngày Go-live 01/01/2027.",
+      "Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™ và HD Employees™."
+    ],
+    "note": "Liên hệ trước để giữ suất và nhận chi tiết ưu đãi."
+  }
 }

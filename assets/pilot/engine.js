@@ -31,6 +31,7 @@
   var UNIT_LABEL = { vehicles: 'xe', trips: 'chuyến/tháng', tables: 'bàn', products: 'sản phẩm', accounts: 'tài khoản' };
 
   var KW = {
+    promo: ['sang lap', 'go live', 'golive', '20 khach', 'khach hang dau tien', 'dac quyen', 'uu dai dac biet', 'giu suat'],
     greet: ['xin chao', 'chao', 'hello', 'hi', 'alo', 'giup', 'huong dan', 'ban la ai', 'hd pilot'],
     lifetime: ['tron doi', 'mua dut', 'vinh vien', 'tra 1 lan', 'tra mot lan', 'lifetime'],
     contact: ['lien he', 'hotline', 'sdt', 'so dien thoai', 'dien thoai lien he', 'zalo', 'telegram', 'dia chi', 'email', 'fanpage', 'facebook', 'website', 'web', 'trang web', 'chu so huu', 'tu van', 'goi cho'],
@@ -156,6 +157,14 @@
         links: [{ label: 'Mở Zalo', href: C.zalo }], chips: this.chipsFor(app) };
     }
 
+    if (has(t, KW.promo) || (has(t, ['uu dai', 'khuyen mai']) && !apps.length)) return this.promo();
+
+    if (has(t, KW.year) && !app && !this.ctx.app && has(t, ['tinh', 'the nao', 'sao', 'goi nam', 'tra nam', 'theo nam'])) {
+      return { kind: 'year', title: 'Gói năm tính thế nào?', highlight: 'Năm = ' + kb.policy.yearMonths + ' tháng phí (tặng ' + (12 - kb.policy.yearMonths) + ' tháng)',
+        bullets: kb.apps.map(function (a) { var c = self.cheapest(a); return a.name + ' ' + c.name + ': ' + money(self.yearOf(c.month)) + '/năm (thay vì ' + money(c.month * 12) + ')'; }),
+        note: 'Không bán gói trọn đời.', chips: ['Bảng giá các app', 'Thanh toán thế nào?', 'Có dùng thử không?'] };
+    }
+
     var empMentioned = apps.indexOf('employees') !== -1;
     var others = apps.filter(function (a) { return a !== 'employees'; });
     if ((has(t, KW.addon) && (empMentioned || !others.length || has(t, ['add on', 'addon']))) || (empMentioned && others.length)) {
@@ -225,9 +234,38 @@
       chips: ['Bảng giá các app', 'Đội 8 xe dùng gói nào?', 'Liên hệ'] };
   };
 
+  /* Câu hỏi gợi ý sẵn: mỗi lần mở hiện 6 câu, lấy đều từ các nhóm */
+  var SUGGEST = [
+    ['Tiệm tạp hóa 2 người bán dùng gói nào?', 'Quán 8 bàn dùng gói nào?', 'Đội 3 xe dùng gói nào?', 'Công ty 15 nhân viên chấm công gói nào?', 'Quán 20 bàn dùng gói nào?'],
+    ['Fleet Team + Employees Starter', 'Coffee Small + Employees Starter', 'Retail Plus + Employees Starter'],
+    ['Gói năm tính thế nào?', 'Có dùng thử không?', 'Dùng trên điện thoại được không?', 'Dữ liệu có an toàn không?', 'Thanh toán thế nào?'],
+    ['So sánh HD Retail và HD Coffee', 'Bảng giá các app', 'Gói rẻ nhất'],
+    ['Ưu đãi khách hàng sáng lập là gì?']
+  ];
+  function pick(list, n) { var a = list.slice(), out = []; while (a.length && out.length < n) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return out; }
+
+  Engine.prototype.suggestions = function () {
+    var out = pick(SUGGEST[0], 2).concat(pick(SUGGEST[1], 1), pick(SUGGEST[2], 1), pick(SUGGEST[3], 1));
+    if (this.promoActive()) out.push(SUGGEST[4][0]); else out = out.concat(pick(SUGGEST[2].filter(function (q) { return out.indexOf(q) === -1; }), 1));
+    return out;
+  };
+
+  Engine.prototype.promoActive = function () {
+    var p = this.kb.promo; return !!(p && Date.now() < Date.parse(p.endsISO));
+  };
+
+  Engine.prototype.promo = function () {
+    var p = this.kb.promo, C = this.kb.contact;
+    if (!p) return this.answer('lien he');
+    if (!this.promoActive()) return { kind: 'promo', title: p.title, highlight: 'Chương trình đã kết thúc', bullets: ['Liên hệ ' + C.hotline + ' để biết ưu đãi hiện hành.'], links: [{ label: 'Mở Zalo', href: C.zalo }], chips: ['Bảng giá các app', 'Có dùng thử không?'] };
+    return { kind: 'promo', title: p.title, highlight: p.slots + ' khách hàng đầu tiên · Go-live ' + p.goLive, bullets: p.bullets, note: p.note,
+      links: [{ label: 'Gọi ' + C.hotline, href: 'tel:' + C.hotline.replace(/\D/g, '') }, { label: 'Mở Zalo', href: C.zalo }],
+      chips: ['Bảng giá các app', 'Có dùng thử không?', 'Gói rẻ nhất'] };
+  };
+
   Engine.prototype.help = function () {
-    return { kind: 'help', title: 'Xin chào, mình là HD Pilot', bullets: ['Tra cứu nhanh giá, gói, giới hạn và tính năng của HD Retail, HD Coffee, HD Fleet, HD Employees.', 'Hỏi tự nhiên, ví dụ: "quán 20 bàn dùng gói nào", "Fleet Team + Employees bao nhiêu".'],
-      chips: ['Bảng giá các app', 'Gói rẻ nhất', 'Quán 20 bàn dùng gói nào?'] };
+    return { kind: 'help', title: 'Xin chào, mình là HD Pilot', bullets: ['Tra cứu nhanh giá, gói, giới hạn và tính năng của HD Retail, HD Coffee, HD Fleet, HD Employees.', 'Chạm vào một câu hỏi gợi ý bên dưới, hoặc gõ / nói câu hỏi của bạn.'],
+      chips: this.suggestions() };
   };
 
   Engine.prototype.ecosystem = function () {
