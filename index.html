@@ -21,8 +21,8 @@
 <link rel="preload" href="assets/fonts/hdflow-display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hdflow-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-.hd-applink{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
-.hd-applink:hover,.hd-applink:focus-visible{text-decoration:none;border-bottom-style:solid;color:#087EF0}
+.hd-applink{color:inherit;text-decoration:none;letter-spacing:inherit;white-space:nowrap}
+.hd-applink:hover,.hd-applink:focus-visible{color:#087EF0}
 @font-face{font-family:'HD Flow Display';src:url(assets/fonts/hdflow-display-800.woff2) format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-500.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -125,6 +125,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 .pm-call{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:15px 20px;min-height:52px;border:1.5px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:700}
 .pm-call:hover{color:#fff;background:rgba(255,255,255,.1)}
 .pm-foot{margin:16px 0 0;font-size:12px;color:#8FB0CF}
+@media (max-width:420px){.pm-card{padding:62px 16px 22px}.pm-badge{letter-spacing:.02em;font-size:11px;padding:7px 12px;white-space:nowrap}.pm-cd{gap:6px}.pm-cd div{flex:1 1 0;min-width:0;padding:8px 2px}.pm-cd b{font-size:21px}.pm-cd span{letter-spacing:.02em;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.hd-promo[open],.pm-ring,.pm-beam,.pm-spark,.pm-num,.pm-cta{animation:none}}
 </style>
 </head>
