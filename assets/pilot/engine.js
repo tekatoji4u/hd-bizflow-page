@@ -165,6 +165,12 @@
         note: 'Không bán gói trọn đời.', chips: ['Bảng giá các app', 'Thanh toán thế nào?', 'Có dùng thử không?'] };
     }
 
+    if (has(t, KW.compare) || (apps.length >= 2 && has(t, ['hay', 'hoac', 'voi']) && !has(t, KW.addon))) {
+      if (apps.length >= 2) return this.compare(apps.slice(0, 3).map(function (a) { return self.apps[a]; }));
+      useCtx();
+      if (app) { var ps = this.plansIn(t, app); return this.comparePlans(app, ps.length >= 2 ? ps : app.plans); }
+    }
+
     var empMentioned = apps.indexOf('employees') !== -1;
     var others = apps.filter(function (a) { return a !== 'employees'; });
     if ((has(t, KW.addon) && (empMentioned || !others.length || has(t, ['add on', 'addon']))) || (empMentioned && others.length)) {
@@ -180,7 +186,6 @@
       return this.recommend(app, qty);
     }
 
-    if (has(t, KW.compare) && apps.length >= 2) return this.compare(apps.map(function (a) { return self.apps[a]; }));
 
     if (has(t, KW.cheapest) && !has(t, ['re hon'])) {
       if (app) {
@@ -239,7 +244,7 @@
     ['Tiệm tạp hóa 2 người bán dùng gói nào?', 'Quán 8 bàn dùng gói nào?', 'Đội 3 xe dùng gói nào?', 'Công ty 15 nhân viên chấm công gói nào?', 'Quán 20 bàn dùng gói nào?'],
     ['Fleet Team + Employees Starter', 'Coffee Small + Employees Starter', 'Retail Plus + Employees Starter'],
     ['Gói năm tính thế nào?', 'Có dùng thử không?', 'Dùng trên điện thoại được không?', 'Dữ liệu có an toàn không?', 'Thanh toán thế nào?'],
-    ['So sánh HD Retail và HD Coffee', 'Bảng giá các app', 'Gói rẻ nhất'],
+    ['So sánh HD Retail và HD Coffee', 'So sánh các gói HD Coffee', 'So sánh Fleet Team và Business', 'Bảng giá các app', 'Gói rẻ nhất'],
     ['Ưu đãi khách hàng sáng lập là gì?']
   ];
   function pick(list, n) { var a = list.slice(), out = []; while (a.length && out.length < n) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return out; }
@@ -318,7 +323,9 @@
     if (qty.products && p.products === undefined) b.push('Bảng giá không ghi giới hạn số sản phẩm cho gói ' + p.name + ', cần xác nhận khi tư vấn.');
     var next = app.plans[app.plans.indexOf(p) + 1];
     if (next) b.push('Gói kế tiếp nếu mở rộng: ' + this.planLine(app, next));
-    return { kind: 'recommend', app: app.id, title: app.name + ' cho ' + need + ': gói ' + p.name, highlight: money(p.month) + '/tháng · ' + money(this.yearOf(p.month)) + '/năm', bullets: b, chips: this.chipsFor(app) };
+    var caps = [p.accounts + ' tài khoản'].concat(p.limit ? [p.limit] : []).join(', ');
+    return { kind: 'recommend', app: app.id, title: app.name + ' cho ' + need + ': gói ' + p.name, highlight: money(p.month) + '/tháng · ' + money(this.yearOf(p.month)) + '/năm', bullets: b, chips: this.chipsFor(app),
+      summary: [app.name + ' cho ' + need + ' nên dùng gói ' + p.name + '.', 'Giá ' + money(p.month) + '/tháng, trả năm ' + money(this.yearOf(p.month)) + '.', 'Gói ' + p.name + ' có ' + caps + '.'] };
   };
 
   Engine.prototype.addon = function (t, base) {
@@ -333,7 +340,8 @@
       var total = basePlan.month + empPlan.month;
       return { kind: 'combo', app: base.id, title: base.name + ' ' + basePlan.name + ' + Employees Add-on ' + empPlan.name, highlight: money(total) + '/tháng · ' + money(this.yearOf(total)) + '/năm',
         bullets: [base.name + ' ' + basePlan.name + ': ' + money(basePlan.month) + '/tháng', 'HD Employees Add-on ' + empPlan.name + ' (' + empPlan.accounts + ' nhân viên, giảm ' + d + '%): ' + money(empPlan.month) + '/tháng'],
-        note: 'Năm = ' + this.kb.policy.yearMonths + ' tháng phí.', chips: ['Bảng giá ' + base.name, 'Add-on HD Employees'] };
+        note: 'Năm = ' + this.kb.policy.yearMonths + ' tháng phí.', chips: ['Bảng giá ' + base.name, 'Add-on HD Employees'],
+        summary: [base.name + ' ' + basePlan.name + ' + Employees Add-on ' + empPlan.name + ' tổng ' + money(total) + '/tháng.', 'Trả năm ' + money(this.yearOf(total)) + '.', 'HD Employees được giảm ' + d + '% khi dùng kèm.'] };
     }
     var b = emp.addonPlans.map(function (p, i) { return 'Add-on ' + p.name + ' · ' + p.accounts + ' nhân viên — ' + money(p.month) + '/tháng (giá lẻ ' + money(emp.plans[i].month) + ')'; });
     if (base && !basePlan) b.push('Ví dụ: ' + base.name + ' ' + this.cheapest(base).name + ' + Add-on Starter = ' + money(this.cheapest(base).month + emp.addonPlans[0].month) + '/tháng');
@@ -342,10 +350,102 @@
       chips: ['Fleet Team + Employees Starter', 'Retail Plus + Employees Starter', 'Coffee Medium + Employees Team'] };
   };
 
+  /* Khoảng giới hạn của một app, ví dụ "1 → 25 xe" */
+  var LIMIT_KEYS = [['vehicles', 'xe'], ['tables', 'bàn'], ['products', 'sản phẩm']];
+  Engine.prototype.limitRange = function (app) {
+    for (var i = 0; i < LIMIT_KEYS.length; i++) {
+      var k = LIMIT_KEYS[i][0], u = LIMIT_KEYS[i][1];
+      var vals = app.plans.filter(function (p) { return k in p; }).map(function (p) { return p[k]; });
+      if (!vals.length) continue;
+      var lo = vals[0], hi = vals[vals.length - 1];
+      var known = vals.filter(function (v) { return v !== null && v !== undefined; });
+      if (vals.length === 1) return lo + ' ' + u + ' (gói ' + app.plans.filter(function (p) { return k in p; })[0].name + ')';
+      return lo + ' → ' + (hi === null ? 'không giới hạn' : (known[known.length - 1] + ' ' + u)) + (hi === null ? ' ' + u : '');
+    }
+    return 'Theo số tài khoản';
+  };
+
+  Engine.prototype.plansIn = function (t, app) {
+    var words = ' ' + t + ' ';
+    return app.plans.filter(function (p) {
+      return words.indexOf(' ' + p.name.toLowerCase() + ' ') !== -1 || (p.code && words.indexOf(' ' + p.code.toLowerCase() + ' ') !== -1);
+    });
+  };
+
   Engine.prototype.compare = function (list) {
-    var self = this;
-    var b = list.map(function (a) { var c = self.cheapest(a); return a.name + ' — ' + a.tagline + '; chỉ từ ' + money(c.month) + '/tháng (' + c.name + '); phù hợp: ' + a.fit.slice(0, 3).join(', '); });
-    return { kind: 'compare', title: 'So sánh nhanh', bullets: b, chips: list.map(function (a) { return 'Bảng giá ' + a.name; }) };
+    var self = this, d = this.kb.policy.addonDiscount;
+    var cheap = list.map(function (a) { return self.cheapest(a); });
+    var accs = function (a) { var lo = a.plans[0].accounts, hi = a.plans[a.plans.length - 1].accounts; return lo + ' → ' + hi; };
+    var rows = [
+      ['Giá chỉ từ', cheap.map(function (c) { return money(c.month) + '/tháng'; })],
+      ['Gói khởi điểm', cheap.map(function (c) { return c.name; })],
+      ['Giá năm từ', cheap.map(function (c) { return money(self.yearOf(c.month)); })],
+      ['Các gói', list.map(function (a) { return a.plans.map(function (p) { return p.name; }).join(', '); })],
+      ['Tài khoản', list.map(accs)],
+      ['Giới hạn', list.map(function (a) { return self.limitRange(a); })],
+      ['Kèm HD Employees', list.map(function (a) { return a.id === 'employees' ? 'Dùng riêng hoặc làm Add-on' : 'Add-on giảm ' + d + '%'; })],
+      ['Tính năng chính', list.map(function (a) { return a.features.slice(0, 3).join(', '); })],
+      ['Phù hợp', list.map(function (a) { return a.fit.slice(0, 3).join(', '); })]
+    ];
+    var low = list.reduce(function (a, b) { return self.cheapest(b).month < self.cheapest(a).month ? b : a; });
+    var summary = [
+      list.map(function (a, i) { return a.name + ' chỉ từ ' + money(cheap[i].month) + ' một tháng'; }).join(', ') + '.',
+      'Chi phí khởi điểm thấp nhất: ' + low.name + ' gói ' + this.cheapest(low).name + '.',
+      'Chọn theo loại hình kinh doanh; cần tư vấn gọi ' + this.kb.contact.hotline + '.'
+    ];
+    return { kind: 'compare', title: 'So sánh ' + list.map(function (a) { return a.name; }).join(' · '),
+      table: { cols: list.map(function (a) { return a.name; }), rows: rows }, summary: summary,
+      note: 'Năm = ' + this.kb.policy.yearMonths + ' tháng phí.',
+      chips: list.map(function (a) { return 'So sánh các gói ' + a.name; }).concat(['Bảng giá các app']) };
+  };
+
+  Engine.prototype.comparePlans = function (app, plans) {
+    var self = this; this.ctx.app = app.id;
+    plans = plans.slice(0, 4);
+    var lim = function (p) {
+      for (var i = 0; i < LIMIT_KEYS.length; i++) { var k = LIMIT_KEYS[i][0]; if (k in p) return p[k] === null ? 'Không giới hạn ' + LIMIT_KEYS[i][1] : p[k] + ' ' + LIMIT_KEYS[i][1]; }
+      return '—';
+    };
+    var rows = [
+      ['Giá tháng', plans.map(function (p) { return money(p.month); })],
+      ['Giá năm', plans.map(function (p) { return money(self.yearOf(p.month)); })],
+      ['Tài khoản', plans.map(function (p) { return String(p.accounts); })],
+      ['Giới hạn', plans.map(lim)]
+    ];
+    if (plans.some(function (p) { return p.trips; })) rows.push(['Chuyến/tháng', plans.map(function (p) { return p.trips ? String(p.trips) : 'Không giới hạn'; })]);
+    if (app.id === 'employees' && app.addonPlans) rows.push(['Giá Add-on', plans.map(function (p) { var i = app.plans.indexOf(p); return app.addonPlans[i] ? money(app.addonPlans[i].month) : '—'; })]);
+    rows = rows.filter(function (r) { return r[1].some(function (v) { return v !== '—'; }); });
+    var a = plans[0], z = plans[plans.length - 1];
+    var summary = [
+      app.name + ' gói ' + a.name + ' ' + money(a.month) + ' một tháng, gói ' + z.name + ' ' + money(z.month) + ' một tháng.',
+      'Gói ' + z.name + ' có ' + z.accounts + ' tài khoản' + (lim(z) !== '—' ? ', ' + lim(z) : '') + ', so với ' + a.accounts + ' tài khoản ở gói ' + a.name + '.',
+      'Trả theo năm chỉ tính ' + this.kb.policy.yearMonths + ' tháng phí.'
+    ];
+    return { kind: 'compare', app: app.id, title: 'So sánh gói ' + app.name,
+      table: { cols: plans.map(function (p) { return p.name; }), rows: rows }, summary: summary,
+      note: 'Năm = ' + this.kb.policy.yearMonths + ' tháng phí. Không bán trọn đời.', chips: this.chipsFor(app) };
+  };
+
+  /* Tóm tắt 15 giây: tối đa 3 câu ngắn */
+  Engine.prototype.summarize = function (res) {
+    if (res.summary) return res.summary.slice(0, 3);
+    var out = [], strip = function (x) { return String(x).replace(/\s*\([^)]*\)/g, '').replace(/\s+—\s+/g, ': ').replace(/\s*·\s*/g, ', ').replace(/[.。]*$/, '') + '.'; };
+    out.push(strip(res.title + (res.highlight ? ': ' + res.highlight : '')));
+    if (res.bullets && res.bullets[0]) out.push(strip(res.bullets[0]));
+    if (res.bullets && res.bullets[1] && res.kind !== 'contact') out.push(strip(res.bullets[1]));
+    if (out.length < 3) out.push('Gọi hoặc Zalo ' + this.kb.contact.hotline + ' để được tư vấn.');
+    return out.slice(0, 3);
+  };
+
+  /* Chuẩn hoá chữ để máy đọc tiếng Việt cho rõ */
+  Engine.speechText = function (s) {
+    return String(s)
+      .replace(/0907\.704\.429/g, '0 9 0 7, 7 0 4, 4 2 9')
+      .replace(/(\d)\.(?=\d{3}\b)/g, '$1')
+      .replace(/(\d)đ/g, '$1 đồng')
+      .replace(/\/tháng/g, ' một tháng').replace(/\/năm/g, ' một năm')
+      .replace(/™/g, '').replace(/\s*[·—]\s*/g, ', ').replace(/\s\+\s/g, ' cộng ').replace(/→/g, ' đến ')
+      .replace(/\bHD\b/g, 'H D').replace(/Add-on/gi, 'át ôn').replace(/\bGo-live\b/gi, 'gô lai');
   };
 
   /* Dữ liệu nội bộ: { notes: [ { keys: ["tron doi", "app:retail", "*"], title, bullets[] } ] } */
@@ -367,6 +467,10 @@
     if (res.lead) L.push(res.lead);
     if (res.highlight) L.push(res.highlight);
     (res.bullets || []).forEach(function (b) { L.push('• ' + b); });
+    if (res.table) {
+      L.push('Tiêu chí: ' + res.table.cols.join(' | '));
+      res.table.rows.forEach(function (r) { L.push('• ' + r[0] + ': ' + r[1].join(' | ')); });
+    }
     if (res.note) L.push(res.note);
     L.push('— HD BizFlow · Hotline/Zalo ' + this.kb.contact.hotline);
     return L.join('\n');

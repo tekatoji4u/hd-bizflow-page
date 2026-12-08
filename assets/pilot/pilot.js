@@ -28,7 +28,11 @@
     send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
     copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
-    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    speak: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
   };
 
   var kbPromise = null;
@@ -44,6 +48,38 @@
     return Promise.resolve();
   }
 
+  /* Lịch sử tra cứu: lưu trên máy này, giữ trong 1 ca (12 giờ), tối đa 20 câu */
+  var HIST_KEY = 'hdp-history', HIST_TTL = 12 * 3600 * 1000, HIST_MAX = 20;
+  function histGet() {
+    try {
+      var now = Date.now();
+      return (JSON.parse(localStorage.getItem(HIST_KEY)) || []).filter(function (h) { return h && h.q && now - h.t < HIST_TTL; });
+    } catch (e) { return []; }
+  }
+  function histAdd(q) {
+    var list = histGet().filter(function (h) { return h.q.toLowerCase() !== q.toLowerCase(); });
+    list.unshift({ q: q, t: Date.now() });
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, HIST_MAX))); } catch (e) {}
+  }
+  function histClear() { try { localStorage.removeItem(HIST_KEY); } catch (e) {} }
+  function ago(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    return m < 1 ? 'vừa xong' : m < 60 ? m + ' phút trước' : Math.floor(m / 60) + ' giờ trước';
+  }
+
+  /* Đọc to bằng giọng tiếng Việt có sẵn trên máy */
+  var TTS = window.speechSynthesis || null;
+  function viVoice() {
+    if (!TTS) return null;
+    var vs = TTS.getVoices() || [];
+    return vs.filter(function (v) { return /^vi/i.test(v.lang); })[0] || null;
+  }
+  function ttsUnavailable() {
+    if (!TTS || typeof window.SpeechSynthesisUtterance === 'undefined') return true;
+    var vs = TTS.getVoices() || [];
+    return vs.length > 0 && !viVoice();
+  }
+
   function mount(root, opts) {
     opts = opts || {};
     var engine = null;
@@ -51,9 +87,11 @@
     try { staffCode = sessionStorage.getItem('hdp-staff'); } catch (e) {}
 
     var staffBtn = el('button', { type: 'button', class: 'hdp-hbtn', 'aria-label': 'Chế độ nhân viên' }, [svg(IC.lock), el('span', { text: 'NV' })]);
+    var histBtn = el('button', { type: 'button', class: 'hdp-hbtn', 'aria-label': 'Câu hỏi gần đây', title: 'Câu hỏi gần đây' }, [svg(IC.clock)]);
     var head = el('div', { class: 'hdp-head' }, [
       el('img', { src: ICON, alt: '' }),
       el('div', { class: 'hdp-title' }, [el('b', { text: 'HD Pilot' }), el('span', { text: 'Tra cứu nhanh HD BizFlow™' })]),
+      histBtn,
       staffBtn,
       opts.onClose ? el('button', { type: 'button', class: 'hdp-hbtn', 'aria-label': 'Đóng HD Pilot', on: { click: opts.onClose } }, [svg(IC.x)]) : null
     ]);
@@ -89,6 +127,56 @@
       }));
     }
 
+    function table(tb) {
+      var thead = el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Tiêu chí' })].concat(tb.cols.map(function (c) { return el('th', { scope: 'col', text: c }); })))]);
+      var tbody = el('tbody', null, tb.rows.map(function (r) {
+        return el('tr', null, [el('th', { scope: 'row', text: r[0] })].concat(r[1].map(function (v) { return el('td', { text: v }); })));
+      }));
+      return el('div', { class: 'hdp-tbl', tabindex: '0', role: 'region', 'aria-label': 'Bảng so sánh' }, [el('table', { class: 'n' + tb.cols.length }, [thead, tbody])]);
+    }
+
+    var speakingBtn = null;
+    function setSpeak(btn, on) {
+      btn.classList.toggle('on', on);
+      btn.replaceChild(svg(on ? IC.stop : IC.speak), btn.firstChild);
+      btn.lastChild.textContent = on ? 'Dừng' : 'Đọc to';
+    }
+    function stopSpeak() { if (TTS) TTS.cancel(); if (speakingBtn) { setSpeak(speakingBtn, false); speakingBtn = null; } }
+    function speak(text, btn) {
+      if (!TTS) return;
+      var was = speakingBtn; stopSpeak();
+      if (was === btn) return;
+      var u = new SpeechSynthesisUtterance(window.HDPilotEngine.speechText(text));
+      var v = viVoice(); if (v) u.voice = v;
+      u.lang = 'vi-VN'; u.rate = 1.05;
+      u.onend = u.onerror = function () { if (speakingBtn === btn) { setSpeak(btn, false); speakingBtn = null; } };
+      speakingBtn = btn; setSpeak(btn, true);
+      TTS.speak(u);
+    }
+    function checkTTS() { box.classList.toggle('no-tts', ttsUnavailable()); }
+    checkTTS();
+    if (TTS && TTS.addEventListener) TTS.addEventListener('voiceschanged', checkTTS);
+
+    function showHistory() {
+      var list = histGet();
+      if (!list.length) {
+        show({ kind: 'history', title: 'Câu hỏi gần đây', bullets: ['Chưa có câu hỏi nào trong ca này.', 'Các câu đã hỏi được lưu trên máy này 12 giờ để mở lại nhanh khi khách hỏi tiếp.'] });
+        return;
+      }
+      var c = el('div', { class: 'hdp-card' }, [
+        el('h3', { text: 'Câu hỏi gần đây' }),
+        el('p', { class: 'hdp-lead', text: 'Chạm để tra lại · lưu trên máy này trong 12 giờ' }),
+        el('div', { class: 'hdp-hist' }, list.map(function (h) {
+          return el('button', { type: 'button', class: 'hdp-hitem', on: { click: function () { ask(h.q); } } }, [el('span', { text: h.q }), el('small', { text: ago(h.t) })]);
+        }))
+      ]);
+      var clr = el('button', { type: 'button', class: 'hdp-act', text: 'Xóa lịch sử' });
+      clr.addEventListener('click', function () { histClear(); c.remove(); show({ kind: 'history', title: 'Đã xóa lịch sử tra cứu', bullets: ['Danh sách câu hỏi gần đây trên máy này đã được xóa.'] }); });
+      c.appendChild(el('div', { class: 'hdp-acts' }, [clr]));
+      add(c); scroll();
+    }
+    histBtn.addEventListener('click', function () { if (engine) showHistory(); });
+
     function card(res, internal) {
       var kids = [];
       if (internal) kids.push(el('span', { class: 'hdp-tag', text: 'Nội bộ – không gửi cho khách' }));
@@ -96,14 +184,28 @@
       if (res.lead) kids.push(el('p', { class: 'hdp-lead', text: res.lead }));
       if (res.highlight) kids.push(el('p', { class: 'hdp-hl', text: res.highlight }));
       if (res.bullets && res.bullets.length) kids.push(el('ul', null, res.bullets.map(function (b) { return el('li', { text: b }); })));
+      if (res.table) kids.push(table(res.table));
       if (res.note) kids.push(el('p', { class: 'hdp-note', text: res.note }));
-      var acts = [];
-      if (!internal && res.kind && ['help', 'fallback', 'ask'].indexOf(res.kind) === -1) {
+      var acts = [], sumBox = null;
+      if (!internal && res.kind && ['help', 'fallback', 'ask', 'history'].indexOf(res.kind) === -1) {
         var cbtn = el('button', { type: 'button', class: 'hdp-act' }, [svg(IC.copy), el('span', { text: 'Copy' })]);
         cbtn.addEventListener('click', function () {
           copyText(engine.toText(res)).then(function () { cbtn.lastChild.textContent = 'Đã copy'; setTimeout(function () { cbtn.lastChild.textContent = 'Copy'; }, 1600); });
         });
         acts.push(cbtn);
+        var lines = engine.summarize(res);
+        var sbtn = el('button', { type: 'button', class: 'hdp-act', 'aria-expanded': 'false' }, [svg(IC.bolt), el('span', { text: 'Tóm tắt' })]);
+        sbtn.addEventListener('click', function () {
+          if (!sumBox) {
+            sumBox = el('div', { class: 'hdp-sum' }, [el('b', { text: 'Tóm tắt 15 giây' }), el('ol', null, lines.map(function (l) { return el('li', { text: l }); }))]);
+            sbtn.parentNode.parentNode.insertBefore(sumBox, sbtn.parentNode);
+          } else sumBox.hidden = !sumBox.hidden;
+          sbtn.setAttribute('aria-expanded', String(!sumBox.hidden));
+        });
+        acts.push(sbtn);
+        var tbtn = el('button', { type: 'button', class: 'hdp-act hdp-tts' }, [svg(IC.speak), el('span', { text: 'Đọc to' })]);
+        tbtn.addEventListener('click', function () { speak(lines.join(' '), tbtn); });
+        acts.push(tbtn);
         (res.links || []).forEach(function (l) {
           var a = el('a', { class: 'hdp-act', href: l.href, text: l.label });
           if (/^https?:/.test(l.href)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
@@ -125,6 +227,7 @@
       q = String(q || '').trim();
       if (!q || !engine) return;
       add(el('div', { class: 'hdp-me', text: q }));
+      histAdd(q);
       show(engine.ask(q));
       input.value = ''; autosize();
     }
@@ -202,7 +305,7 @@
       add(card({ title: 'Chưa tải được dữ liệu', bullets: ['Kiểm tra kết nối mạng rồi mở lại HD Pilot.'] }));
     });
 
-    return { focus: function () { input.focus(); }, ask: ask };
+    return { focus: function () { input.focus(); }, ask: ask, stop: stopSpeak };
   }
 
   /* Nút nổi trên landing page */
@@ -212,7 +315,7 @@
     fab.setAttribute('aria-label', 'Mở trợ lý HD Pilot');
     var panel = el('div', { class: 'hdp-panel', id: 'hdp-panel', role: 'dialog', 'aria-label': 'HD Pilot' });
     var api = null;
-    function close() { panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); fab.style.display = ''; fab.focus(); }
+    function close() { if (api) api.stop(); panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); fab.style.display = ''; fab.focus(); }
     fab.addEventListener('click', function () {
       if (!api) api = mount(panel, { onClose: close });
       panel.classList.add('open'); fab.setAttribute('aria-expanded', 'true');

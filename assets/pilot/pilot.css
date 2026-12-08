@@ -5,8 +5,9 @@
 .hdp-head img{width:36px;height:36px;border-radius:9px}
 .hdp-title{flex:1;min-width:0}
 .hdp-title b{display:block;font-size:17px;line-height:1.2}
-.hdp-title span{display:block;font-size:12px;color:#B9D3EC}
+.hdp-title span{display:block;font-size:12px;color:#B9D3EC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdp-hbtn{min-width:44px;height:40px;border-radius:10px;border:1px solid #3B6491;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hdp-hbtn svg{flex-shrink:0}
 .hdp-hbtn.on{background:#F59E0B;border-color:#F59E0B;color:#1F2937}
 .hdp-log{position:relative;flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
 .hdp-me{align-self:flex-end;max-width:85%;background:var(--blue);color:#fff;padding:9px 13px;border-radius:16px 16px 4px 16px;font-size:15px;white-space:pre-wrap;word-break:break-word}
@@ -60,3 +61,23 @@
 .hdp-foot .hdp-fhot{color:#3B6FD0;font-weight:700;text-decoration:none;letter-spacing:.02em}
 .hdp-foot a:hover{text-decoration:underline}
 .hdp-foot .hdp-fsub{margin:0;font-size:13.5px;color:#55716A}
+/* Bảng so sánh */
+.hdp-tbl{margin:8px -4px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.hdp-tbl table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.4}
+.hdp-tbl table.n3,.hdp-tbl table.n4{min-width:460px}
+.hdp-tbl th,.hdp-tbl td{padding:8px;overflow-wrap:anywhere;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.hdp-tbl thead th{background:#EAF3FE;color:var(--navy);font-weight:700;white-space:nowrap}
+.hdp-tbl tbody th{font-weight:500;color:var(--muted);min-width:84px;max-width:110px;background:#FAFCFE;position:sticky;left:0}
+.hdp-tbl tr:last-child th,.hdp-tbl tr:last-child td{border-bottom:0}
+/* Tóm tắt 15 giây + đọc to */
+.hdp-sum{margin-top:10px;padding:10px 12px;border-radius:12px;background:#EEF6FF;border-left:4px solid var(--blue)}
+.hdp-sum b{display:block;font-size:13px;color:var(--blue);margin-bottom:4px}
+.hdp-sum ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.hdp-act.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hdp.no-tts .hdp-tts{display:none}
+/* Lịch sử tra cứu */
+.hdp-hist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.hdp-hitem{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.hdp-hitem:hover{border-color:var(--blue)}
+.hdp-hitem span{min-width:0;overflow-wrap:anywhere}
+.hdp-hitem small{flex-shrink:0;color:var(--muted);font-size:12px}
