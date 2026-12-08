@@ -30,9 +30,22 @@
       "source": "/Fleet",
       "destination": "/fleet/",
       "permanent": false
+    },
+    {
+      "source": "/retail",
+      "destination": "/retail/",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/retail/",
+      "destination": "https://hd-retail-staging.pages.dev/"
+    },
+    {
+      "source": "/retail/:path*",
+      "destination": "https://hd-retail-staging.pages.dev/:path*"
+    },
     {
       "source": "/employees/",
       "destination": "https://hd-employees-staging.pages.dev/"
