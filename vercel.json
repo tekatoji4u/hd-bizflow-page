@@ -71,11 +71,11 @@
     },
     {
       "source": "/coffee/",
-      "destination": "https://hd-coffee-staging.pages.dev/"
+      "destination": "https://hd-coffee.pages.dev/"
     },
     {
       "source": "/coffee/:path*",
-      "destination": "https://hd-coffee-staging.pages.dev/:path*"
+      "destination": "https://hd-coffee.pages.dev/:path*"
     },
     {
       "source": "/fleet/",

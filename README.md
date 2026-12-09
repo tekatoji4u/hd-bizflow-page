@@ -6,7 +6,7 @@ Trang giới thiệu hệ sinh thái **HD BizFlow**: HD Retail, HD Coffee, HD Fl
 - Trang chạy: https://www.hd-bizflow.vn (HD Pilot: https://www.hd-bizflow.vn/pilot)
 - HD Employees: https://www.hd-bizflow.vn/employees/ (Vercel chuyển tiếp `/employees/*` sang https://hd-employees-staging.pages.dev, xem `rewrites` trong `vercel.json`; mã nguồn app ở repo `hd-employees`)
 - HD Fleet: https://www.hd-bizflow.vn/fleet/ (Vercel chuyển tiếp `/fleet/*` sang https://hd-fleet.huynhhaidanggh.workers.dev, xem `rewrites` trong `vercel.json`; mã nguồn app ở repo `hd-fleet`)
-- HD Coffee: https://www.hd-bizflow.vn/coffee/ (Vercel chuyển tiếp `/coffee/*` sang https://hd-coffee-staging.pages.dev, xem `rewrites` trong `vercel.json`; mã nguồn app ở repo `hd-coffee`)
+- HD Coffee: https://www.hd-bizflow.vn/coffee/ (Vercel chuyển tiếp `/coffee/*` sang https://hd-coffee.pages.dev, xem `rewrites` trong `vercel.json`; mã nguồn app ở repo `hd-coffee`)
 - Core (Control Center tổng, chỉ Platform Admin + xác thực 2 lớp): https://www.hd-bizflow.vn/core/ (thư mục `core/`, gọi hàm `hd_core_admin` của dự án Supabase chung; migration ở repo `hd-bizflow-core`)
 - Triển khai: Vercel, tự động khi đẩy code lên nhánh `main`.
 - Liên hệ: Hotline 0907.704.429
