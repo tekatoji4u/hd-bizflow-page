@@ -40,6 +40,11 @@
       "source": "/utbiz",
       "destination": "/utbiz/",
       "permanent": false
+    },
+    {
+      "source": "/hd-qrnova",
+      "destination": "/hd-qrnova/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -82,6 +87,14 @@
     {
       "source": "/utbiz/:path*",
       "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path*"
+    },
+    {
+      "source": "/hd-qrnova/",
+      "destination": "https://qr-nova-silk.vercel.app/"
+    },
+    {
+      "source": "/hd-qrnova/:path*",
+      "destination": "https://qr-nova-silk.vercel.app/:path*"
     }
   ],
   "headers": [
