@@ -469,6 +469,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   <form method="dialog" id="hd-msg-form" novalidate>
     <div class="hd-dlg-head">
       <h2 id="hd-msg-title">Nhắn tin tư vấn</h2>
+      <p id="hd-promo-note" hidden>Tin nhắn là yêu cầu đăng ký, chưa xác nhận giữ suất.</p>
       <button type="submit" value="close" class="hd-x" aria-label="Đóng">×</button>
     </div>
     <fieldset>
@@ -535,7 +536,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   document.getElementById('pm-x').addEventListener('click',close);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
   document.getElementById('pm-cta').addEventListener('click',function(){
-    close(); var b=document.querySelector('[data-open-msg]'); if(b) setTimeout(function(){b.click();},60);
+    close(); setTimeout(function(){document.dispatchEvent(new Event('hd-promo-inquiry'));},60);
   });
   setTimeout(function(){ tick(); t=setInterval(tick,1000); dlg.showModal(); document.getElementById('pm-cta').focus(); },900);
 })();
@@ -546,10 +547,14 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   var dlg=document.getElementById('hd-msg'),form=document.getElementById('hd-msg-form'),prev=document.getElementById('hd-msg-preview'),err=document.getElementById('hd-msg-err'),toast=document.getElementById('hd-toast');
   var ZALO='https://zalo.me/0907704429';
   function picked(){return [].slice.call(form.querySelectorAll('input[name=app]:checked')).map(function(c){return c.value;});}
-  function msg(){var a=picked();return 'Xin chào HD BizFlow, tôi muốn tư vấn sử dụng '+(a.length?a.join(', '):'…')+'.';}
+  var promo=false,title=document.getElementById('hd-msg-title'),promoNote=document.getElementById('hd-promo-note');
+  function msg(){var a=picked(), apps=a.length?a.join(', '):'…';
+    return promo?'Xin chào HD BizFlow, tôi muốn đăng ký xét ưu đãi Khách hàng sáng lập ngày 01/01/2027 cho '+apps+'. Nhờ HD BizFlow kiểm tra và xác nhận suất.':'Xin chào HD BizFlow, tôi muốn tư vấn sử dụng '+apps+'.';}
   function upd(){prev.textContent=msg();if(picked().length)err.hidden=true;}
   form.addEventListener('change',upd);
-  document.querySelectorAll('[data-open-msg]').forEach(function(b){b.addEventListener('click',function(){err.hidden=true;upd();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});});
+  function openInquiry(isPromo){promo=isPromo;title.textContent=promo?'Đăng ký giữ suất ưu đãi':'Nhắn tin tư vấn';promoNote.hidden=!promo;err.hidden=true;upd();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+  document.querySelectorAll('[data-open-msg]').forEach(function(b){b.addEventListener('click',function(){openInquiry(false);});});
+  document.addEventListener('hd-promo-inquiry',function(){openInquiry(true);});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   function copy(t){
     if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return legacy(t);});}
