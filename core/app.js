@@ -15,13 +15,13 @@ const APPS = {
 };
 const ORDER = ['HD_FLEET', 'HD_RETAIL', 'HD_COFFEE', 'HD_EMPLOYEES', 'HD_UTBIZ'];
 const ST = {
-  ACTIVE: { label: 'Đang dùng', color: '#087EF0', bg: '#DBEAFE', fg: '#1E3A8A' },
-  TRIAL: { label: 'Dùng thử', color: '#35C8CF', bg: '#CFFAFE', fg: '#155E75' },
-  GRACE: { label: 'Gia hạn 72h', color: '#F59E0B', bg: '#FEF3C7', fg: '#92400E' },
-  EXPIRED: { label: 'Hết hạn', color: '#94A3B8', bg: '#E2E8F0', fg: '#334155' },
-  SUSPENDED: { label: 'Bị khóa', color: '#7F1D1D', bg: '#FEE2E2', fg: '#7F1D1D' },
-  DRAFT: { label: 'Chưa bắt đầu', color: '#CBD5E1', bg: '#F1F5F9', fg: '#334155' },
-  NONE: { label: 'Chưa kích hoạt', color: '#E2E8F0', bg: '#F1F5F9', fg: '#475569' }
+  ACTIVE: { label: 'Đang dùng', color: 'var(--good)', cls: 'good' },
+  TRIAL: { label: 'Dùng thử', color: 'var(--info)', cls: 'info' },
+  GRACE: { label: 'Gia hạn 72h', color: 'var(--warn)', cls: 'warn' },
+  EXPIRED: { label: 'Hết hạn', color: 'var(--off)', cls: '' },
+  SUSPENDED: { label: 'Bị khóa', color: 'var(--bad)', cls: 'bad' },
+  DRAFT: { label: 'Chưa bắt đầu', color: 'var(--soft)', cls: '' },
+  NONE: { label: 'Chưa kích hoạt', color: 'var(--soft)', cls: '' }
 };
 const STATE_ORDER = ['ACTIVE', 'TRIAL', 'GRACE', 'EXPIRED', 'SUSPENDED', 'DRAFT', 'NONE'];
 const ERR = {
@@ -75,7 +75,7 @@ const mil = (n) => (Number(n || 0) / 1e6).toLocaleString('vi-VN', { maximumFract
 const day = (s) => s ? new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—';
 const dtime = (s) => s ? new Date(s).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
 const appName = (c) => (APPS[c] || { name: c }).name;
-function statePill(s) { const x = ST[s] || ST.NONE; return h('span', { class: 'pill', style: `background:${x.bg};color:${x.fg}` }, x.label); }
+function statePill(s) { const x = ST[s] || ST.NONE; return h('span', { class: ('pill ' + x.cls).trim() }, x.label); }
 function errText(e) { const m = String(e && e.message || e); return ERR[m] || m; }
 
 // ---------- Supabase ----------
@@ -201,7 +201,7 @@ function navView() {
   const pend = ov ? ov.pending.count : 0;
   const cur = (v, a) => (ui.view === v && ui.app === (a || null)) ? 'page' : null;
   return h('nav', { 'aria-label': 'Điều hướng' },
-    h('div', { class: 'brand' }, h('img', { src: '/assets/logo/hd-bizflow-icon.svg', alt: '' }), h('b', {}, 'BizFlow Core')),
+    h('div', { class: 'brand' }, h('span', { class: 'logo' }, h('img', { src: '/assets/logo/hd-bizflow-icon.svg', alt: '' })), h('b', {}, 'HD BizFlow Core'), h('small', {}, 'Control Center tổng')),
     h('button', { 'aria-current': cur('overview'), onclick: () => go('overview') }, 'Tổng quan'),
     h('button', { 'aria-current': cur('pending'), onclick: () => go('pending') }, 'Hóa đơn chờ duyệt', h('span', { class: 'n' }, pend || '')),
     h('div', { class: 'sec' }, 'Ứng dụng'),
@@ -227,7 +227,7 @@ function overviewView() {
   ];
   const max = Math.max(1, ...ov.revenue.map((m) => m.total));
   return h('div', { style: 'display:flex;flex-direction:column;gap:20px' },
-    h('div', { class: 'kpis' }, kpis.map(([l, v, s]) => h('div', { class: 'card kpi' }, h('div', { class: 'l' }, l), h('div', { class: 'v' }, v), h('div', { class: 's' }, s)))),
+    h('div', { class: 'kpis' }, kpis.map(([l, v, s], i) => h('div', { class: i === 0 ? 'card kpi hero' : 'card kpi' }, h('div', { class: 'l' }, l), h('div', { class: 'v' }, v), h('div', { class: 's' }, s)))),
     h('section', { class: 'card' }, h('h2', {}, 'Thuê bao theo ứng dụng'),
       h('div', { class: 'legend' }, STATE_ORDER.slice(0, 5).map((k) => h('span', {}, h('i', { style: `background:${ST[k].color}` }), ST[k].label))),
       ov.products.map((p) => {
@@ -249,7 +249,7 @@ function overviewView() {
 function todoList(td) {
   if (!td) return h('p', { class: 'empty' }, 'Đang tải…');
   const items = [];
-  td.invoices.forEach((i) => items.push(h('div', { class: 'item' }, h('span', { class: 'pill', style: 'background:#DBEAFE;color:#1E3A8A' }, 'Chờ duyệt'),
+  td.invoices.forEach((i) => items.push(h('div', { class: 'item' }, h('span', { class: 'pill info' }, 'Chờ duyệt'),
     h('span', { class: 't' }, `${i.tenant} · ${money(i.total)} · ${i.plan || ''}${i.months === 12 ? ' (năm)' : ''}`), h('span', { class: 'a' }, appName(i.product)),
     h('button', { class: 'btn sm ghost', onclick: () => openTenant(i.product, i.tenant_id) }, 'Mở'))));
   td.grace.forEach((t) => items.push(h('div', { class: 'item' }, statePill('GRACE'), h('span', { class: 't' }, `${t.name} hết hạn ${day(t.expires_at)}`), h('span', { class: 'a' }, appName(t.product)),
@@ -299,7 +299,7 @@ function appView() {
         h('div', { class: 'scroll' }, h('table', {},
           h('thead', {}, h('tr', {}, ['Khách hàng / cửa hàng', 'Gói', 'Trạng thái', 'Hết hạn', 'Tài khoản', 'Add-on NV'].map((t) => h('th', {}, t)))),
           h('tbody', {}, list.length ? list.map((r) => h('tr', { class: r.id === ui.sel ? 'sel' : null },
-            h('td', {}, h('button', { class: 'link', onclick: () => openTenant(ui.app, r.id) }, r.name), r.pending_invoices ? h('span', { class: 'pill', style: 'background:#DBEAFE;color:#1E3A8A;margin-left:6px' }, 'HĐ chờ') : null),
+            h('td', {}, h('button', { class: 'link', onclick: () => openTenant(ui.app, r.id) }, r.name), r.pending_invoices ? h('span', { class: 'pill info', style: 'margin-left:6px' }, 'HĐ chờ') : null),
             h('td', {}, r.plan || '—'), h('td', {}, statePill(r.state)), h('td', {}, r.kind === 'internal' ? 'Không giới hạn' : day(r.expires_at)),
             h('td', {}, r.seats ? `${r.seats_used ?? '—'}/${r.seats}` : (r.seats_used ?? '—')),
             h('td', {}, r.addon ? r.addon.plan.replace('EMPLOYEES_ADDON_', '') : r.host ? 'Theo ' + appName(r.host.product) : '—')))
@@ -377,7 +377,7 @@ function render() {
   const title = { overview: 'Tổng quan hệ sinh thái', pending: 'Hóa đơn chờ duyệt', audit: 'Nhật ký', app: appName(ui.app) }[ui.view];
   const body = { overview: overviewView, pending: pendingView, audit: auditView, app: appView }[ui.view]();
   mount(h('div', { class: 'shell' }, navView(),
-    h('main', {}, h('div', { class: 'head' }, h('h1', {}, title), h('span', { class: 'pill', style: 'background:#DCFCE7;color:#166534' }, 'Đã xác thực 2 lớp'),
+    h('main', {}, h('div', { class: 'head' }, h('h1', {}, title), h('span', { class: 'pill good' }, 'Đã xác thực 2 lớp'),
       h('button', { class: 'btn sm ghost', disabled: ui.busy, onclick: () => { ui.data.overview = null; load(); } }, 'Làm mới')), body)));
 }
 
