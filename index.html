@@ -186,7 +186,7 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
 @media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start;}.hd-season-art{width:100%;max-width:280px;align-self:center;}.hd-season-copy strong{font-size:24px;}.hd-season-kicker{font-size:10px;}}
 @media(prefers-reduced-motion:reduce){.hd-snowflake{animation:none;top:var(--still);}}
 </style>
-<script>(function(){try{var k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';var v=JSON.parse(localStorage.getItem('hd.festive.choice.2027')||'null');if(v&&v.period===k)k=v.value;if(k==='noel'||k==='tet')document.documentElement.dataset.hdSeason=k;}catch(e){}})();</script>
+<script>(function(){try{var k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';var v=JSON.parse(localStorage.getItem('hd-bizflow-page.festive.choice.2027')||'null');if(v&&v.period===k)k=v.value;if(k==='noel'||k==='tet')document.documentElement.dataset.hdSeason=k;}catch(e){}})();</script>
 </head>
 <body id="top">
 <div id="hd-landing" style="font-family:'HD Flow Sans',system-ui,sans-serif;color:#123B65;background:#F5F7FA;width:100%;line-height:1.5">
@@ -709,7 +709,7 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
 (function(){
  var root=document.documentElement,buttons=Array.from(document.querySelectorAll('[data-hd-season]')).filter(function(n){return n.tagName==='BUTTON';}),reset=document.getElementById('hd-season-reset'),snow=document.getElementById('hd-season-snow'),noel=document.getElementById('hd-noel-banner'),tet=document.getElementById('hd-tet-banner'),meta=document.querySelector('meta[name="theme-color"]'),hero=document.querySelector('.hero-glow');
 function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
-const hdSeasonKey='hd.festive.choice.2027';
+const hdSeasonKey='hd-bizflow-page.festive.choice.2027';
 function hdChoice(){try{const v=JSON.parse(localStorage.getItem(hdSeasonKey)||'null');if(v&&v.period===hdPeriod())return v.value}catch(e){}return 'auto'}
 function hdSave(v){try{if(v==='auto')localStorage.removeItem(hdSeasonKey);else localStorage.setItem(hdSeasonKey,JSON.stringify({period:hdPeriod(),value:v}))}catch(e){}}
 function hdActive(){const v=hdChoice();return v==='auto'?hdPeriod():v}
