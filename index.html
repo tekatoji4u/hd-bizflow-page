@@ -186,7 +186,7 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
 @media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start;}.hd-season-art{width:100%;max-width:280px;align-self:center;}.hd-season-copy strong{font-size:24px;}.hd-season-kicker{font-size:10px;}}
 @media(prefers-reduced-motion:reduce){.hd-snowflake{animation:none;top:var(--still);}}
 </style>
-<script>(function(){try{var k=localStorage.getItem('hd-bizflow.landing.season');if(k==='noel'||k==='tet')document.documentElement.dataset.hdSeason=k;}catch(e){}})();</script>
+<script>(function(){try{var k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';var v=JSON.parse(localStorage.getItem('hd.festive.choice.2027')||'null');if(v&&v.period===k)k=v.value;if(k==='noel'||k==='tet')document.documentElement.dataset.hdSeason=k;}catch(e){}})();</script>
 </head>
 <body id="top">
 <div id="hd-landing" style="font-family:'HD Flow Sans',system-ui,sans-serif;color:#123B65;background:#F5F7FA;width:100%;line-height:1.5">
@@ -207,7 +207,7 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
       <div class="hd-season-switch" role="group" aria-label="Giao diện lễ hội">
         <button type="button" class="hd-season-btn" data-hd-season="noel" aria-pressed="false" title="Bật hoặc tắt giao diện Giáng sinh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2-6 8h3l-6 8h18l-6-8h3zM12 18v4"/></svg><span>Noel</span></button>
         <button type="button" class="hd-season-btn" data-hd-season="tet" aria-pressed="false" title="Bật hoặc tắt giao diện Tết 2027"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v3M8 5h8M8 19h8M12 19v3M10 6c-5 0-7 3-7 6s2 6 7 6m4-12c5 0 7 3 7 6s-2 6-7 6M10 6c-2 3-2 9 0 12m4-12c2 3 2 9 0 12"/></svg><span>Tết 2027</span></button>
-        <button type="button" class="hd-season-reset" id="hd-season-reset" hidden title="Trở về giao diện gốc" aria-label="Trở về giao diện gốc">×</button>
+        <button type="button" class="hd-season-btn" id="hd-season-auto" title="Tự động theo lịch">Tự động</button><button type="button" class="hd-season-reset" id="hd-season-reset" hidden title="Trở về giao diện gốc" aria-label="Trở về giao diện gốc">×</button>
       </div>
     </nav>
     <div class="hd-season-banner" id="hd-noel-banner" hidden>
@@ -708,6 +708,12 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
 <script id="hd-season-js">
 (function(){
  var root=document.documentElement,buttons=Array.from(document.querySelectorAll('[data-hd-season]')).filter(function(n){return n.tagName==='BUTTON';}),reset=document.getElementById('hd-season-reset'),snow=document.getElementById('hd-season-snow'),noel=document.getElementById('hd-noel-banner'),tet=document.getElementById('hd-tet-banner'),meta=document.querySelector('meta[name="theme-color"]'),hero=document.querySelector('.hero-glow');
+function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
+const hdSeasonKey='hd.festive.choice.2027';
+function hdChoice(){try{const v=JSON.parse(localStorage.getItem(hdSeasonKey)||'null');if(v&&v.period===hdPeriod())return v.value}catch(e){}return 'auto'}
+function hdSave(v){try{if(v==='auto')localStorage.removeItem(hdSeasonKey);else localStorage.setItem(hdSeasonKey,JSON.stringify({period:hdPeriod(),value:v}))}catch(e){}}
+function hdActive(){const v=hdChoice();return v==='auto'?hdPeriod():v}
+function hdWatch(fn){let p=hdPeriod();const check=()=>{if(p!==hdPeriod()){p=hdPeriod();fn()}};setInterval(check,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});}
  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function flakes(){
   if(snow.childElementCount)return;
@@ -723,12 +729,12 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
   buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hdSeason===k));});
   if(k==='noel'){flakes();resizeSnow();}else snow.replaceChildren();
   if(meta)meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':'#0E2F52';
-  if(save)try{localStorage.setItem('hd-bizflow.landing.season',k||'original');}catch(e){}
+  if(save)hdSave(k||'original');
  }
  buttons.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.hdSeason;apply(root.dataset.hdSeason===k?'':k,true);});});
- reset.addEventListener('click',function(){apply('',true);buttons[0].focus();});
+ document.getElementById('hd-season-auto').addEventListener('click',()=>{hdSave('auto');apply(hdActive(),false)});reset.addEventListener('click',function(){apply('',true);buttons[0].focus();});
  if('ResizeObserver' in window)new ResizeObserver(resizeSnow).observe(hero);else addEventListener('resize',resizeSnow,{passive:true});
- apply(root.dataset.hdSeason||'',false);
+ apply(hdActive(),false);hdWatch(()=>apply(hdActive(),false));
 })();
 </script>
 </body>
