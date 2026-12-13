@@ -32,7 +32,8 @@ const ERR = {
   INVOICE_NOT_PENDING: 'Hóa đơn này đã được xử lý.',
   INVOICE_PENDING: 'Thuê bao này đang có một hóa đơn chờ thanh toán. Duyệt hoặc từ chối hóa đơn đó trước.',
   PLAN_NOT_PRICED: 'Gói này chưa có giá cho kỳ đã chọn.',
-  INVALID_PLAN: 'Gói không hợp lệ cho ứng dụng này.',
+  INVALID_PLAN: 'Gói không hợp lệ: kiểm tra giá, số tài khoản và giới hạn (số nguyên dương).',
+  PLAN_NOT_FOUND: 'Không tìm thấy gói này.',
   SEAT_LIMIT: 'Số tài khoản đang dùng vượt giới hạn của gói. Chọn gói lớn hơn.',
   ADDON_FOLLOWS_HOST: 'Add-on đi theo hạn và trạng thái của app chính. Thao tác trên app chính.',
   INTERNAL_PRODUCT: 'ÚtBiz là sản phẩm nội bộ, không thao tác thuê bao.',
@@ -118,6 +119,7 @@ const daysLeft = (s) => s ? Math.ceil((new Date(s) - Date.now()) / 864e5) : null
 function statePill(s) { const x = ST[s] || ST.NONE; return h('span', { class: ('pill ' + x.cls).trim() }, x.label); }
 function errText(e) {
   const m = String(e && e.message || e);
+  if (/hd_core_pricing/.test(m)) return 'CSDL chưa có hàm bảng giá của Core. Chạy file SQL "buoc-gia-goi-core.sql" trong Supabase.';
   if (/hd_core_accounts/.test(m)) return 'CSDL chưa có hàm tài khoản của Core. Chạy file SQL "buoc-core-tai-khoan-2-lop.sql" trong Supabase.';
   return ERR[m] || m;
 }
@@ -270,6 +272,7 @@ async function load() {
     if (ui.view === 'overview' || ui.view === 'pending') ui.data.todos = await core('todos');
     if (ui.view === 'app') ui.data.tenants = await core('tenants', { product: ui.app });
     if (ui.view === 'audit') ui.data.audit = await core('audit');
+    if (ui.view === 'pricing') ui.data.pricing = await pricing('get');
     if (ui.view === 'security') ui.data.me = await myFactors();
     if (ui.view === 'app' && ui.sel) {
       ui.tenant = await core('tenant', { tenant_id: ui.sel });
@@ -314,6 +317,7 @@ function navView() {
     ORDER.map((c) => h('button', { 'aria-current': cur('app', c), onclick: () => go('app', c) },
       appIcon(c, 'xs'), appName(c), h('span', { class: 'n' }, counts[c] ?? ''))),
     h('div', { class: 'sec' }, 'Hệ thống'),
+    h('button', { 'aria-current': cur('pricing'), onclick: () => go('pricing') }, 'Bảng giá & thanh toán'),
     h('button', { 'aria-current': cur('security'), onclick: () => go('security') }, 'Bảo mật 2 lớp'),
     h('button', { 'aria-current': cur('audit'), onclick: () => go('audit') }, 'Nhật ký'),
     h('div', { class: 'grow' }),
@@ -593,6 +597,74 @@ async function removeFactor(f, last) {
   finally { ui.busy = false; render(); }
 }
 
+// ---------- Bảng giá & thanh toán (nguồn duy nhất cho Pilot và các App) ----------
+const pricing = (action, data) => rpc('hd_core_pricing', action, data);
+async function savePricing(action, data, okMsg) {
+  if (ui.busy) return;
+  ui.busy = true; render();
+  try { ui.data.pricing = await pricing(action, data); toast(okMsg || 'Đã lưu.'); }
+  catch (e) { toast(errText(e), true); }
+  finally { ui.busy = false; render(); }
+}
+const LIMIT_FIELDS = { HD_FLEET: [['vehicles', 'Số xe'], ['trips', 'Chuyến/tháng (trống = không giới hạn)']], HD_COFFEE: [['tables', 'Số bàn (trống = không giới hạn)']], HD_RETAIL: [['products', 'Số mặt hàng (trống = không giới hạn)']], HD_EMPLOYEES: [] };
+const LIMIT_KEY = { trips: 'trips_per_month' };
+function planForm(product, pl, addon) {
+  const fields = LIMIT_FIELDS[product] || [];
+  const inp = (name, val, label, type) => h('label', { class: 'f' }, label, h('input', { name, type: type || 'number', min: '0', value: val == null ? '' : val }));
+  const f = h('form', { class: 'box', onsubmit: (ev) => {
+    ev.preventDefault();
+    const d = new FormData(ev.target), ch = { display_name: String(d.get('name') || '').trim(), monthly_vnd: Number(d.get('month')), seats: Number(d.get('accounts')) };
+    for (const [k] of fields) { const v = String(d.get(k) || '').trim(); ch[LIMIT_KEY[k] || k] = v === '' ? null : Number(v); }
+    savePricing('plan_save', { product, code: pl.code, changes: ch }, 'Đã lưu gói ' + ch.display_name + '. Pilot và các App dùng giá mới.');
+  } },
+    h('div', { class: 'row spread' }, h('b', {}, (addon ? 'Add-on ' : '') + pl.name), h('span', { class: 'note' }, 'Mã ' + pl.code + ' · phiên bản ' + pl.version + ' · năm ' + money(pl.month * 10))),
+    h('div', { class: 'row' }, inp('name', pl.name, 'Tên gói', 'text'), inp('month', pl.month, 'Giá tháng (đ)'), inp('accounts', pl.accounts, 'Số tài khoản'),
+      fields.map(([k, lab]) => inp(k, pl[k], lab))),
+    h('div', { class: 'actions' }, h('button', { class: 'btn sm', type: 'submit', disabled: ui.busy }, 'Lưu gói')));
+  return f;
+}
+function pricingView() {
+  const d = ui.data.pricing;
+  if (!d) return h('p', { class: 'empty' }, 'Đang tải…');
+  const b = d.bank || {}, g = d.golive || {};
+  const bankForm = h('form', { class: 'box', onsubmit: (ev) => {
+    ev.preventDefault(); const x = new FormData(ev.target);
+    savePricing('bank_save', { bank_name: x.get('bank_name'), bank_bin: x.get('bank_bin'), account_no: x.get('account_no'), account_name: x.get('account_name'), note: x.get('note') }, 'Đã lưu tài khoản nhận. Mọi App dùng tài khoản này.');
+  } },
+    h('div', { class: 'row' },
+      h('label', { class: 'f' }, 'Ngân hàng', h('input', { name: 'bank_name', value: b.bank_name || '', required: true, placeholder: 'Vietcombank' })),
+      h('label', { class: 'f' }, 'Mã BIN (6 số, theo NAPAS)', h('input', { name: 'bank_bin', value: b.bank_bin || '', required: true, inputmode: 'numeric', pattern: '[0-9]{6}', placeholder: '970436' }))),
+    h('div', { class: 'row' },
+      h('label', { class: 'f' }, 'Số tài khoản', h('input', { name: 'account_no', value: b.account_no || '', required: true, inputmode: 'numeric', pattern: '[0-9]{6,19}' })),
+      h('label', { class: 'f' }, 'Tên chủ tài khoản (không dấu)', h('input', { name: 'account_name', value: b.account_name || '', required: true, pattern: '[A-Za-z0-9 ]{2,50}' }))),
+    h('label', { class: 'f' }, 'Ghi chú', h('input', { name: 'note', value: b.note || '', maxlength: '200' })),
+    h('div', { class: 'actions' }, h('button', { class: 'btn sm', type: 'submit', disabled: ui.busy }, 'Lưu tài khoản nhận')));
+  const goForm = h('form', { class: 'box', onsubmit: (ev) => {
+    ev.preventDefault(); const x = new FormData(ev.target);
+    savePricing('golive_save', { title: x.get('title'), slots: Number(x.get('slots')), go_live: x.get('go_live'), discount_vnd_month: Number(x.get('discount')), note: x.get('note'), active: x.get('active') === 'on' }, 'Đã lưu ưu đãi Go-live.');
+  } },
+    h('label', { class: 'f' }, 'Tên chương trình', h('input', { name: 'title', value: g.title || '', required: true })),
+    h('div', { class: 'row' },
+      h('label', { class: 'f' }, 'Số suất', h('input', { name: 'slots', type: 'number', min: '1', value: g.slots || 20, required: true })),
+      h('label', { class: 'f' }, 'Ngày Go-live', h('input', { name: 'go_live', type: 'date', value: g.go_live || '', required: true })),
+      h('label', { class: 'f' }, 'Giảm mỗi tháng (đ)', h('input', { name: 'discount', type: 'number', min: '0', value: g.discount_vnd_month ?? 10000, required: true }))),
+    h('label', { class: 'f' }, 'Nội dung hiển thị', h('input', { name: 'note', value: g.note || '', maxlength: '500' })),
+    h('label', { class: 'row' }, h('input', { name: 'active', type: 'checkbox', checked: g.active !== false, style: 'width:auto;min-height:0' }), 'Đang áp dụng'),
+    h('div', { class: 'actions' }, h('button', { class: 'btn sm', type: 'submit', disabled: ui.busy }, 'Lưu ưu đãi')));
+  return h('div', { class: 'stack' },
+    h('section', { class: 'card' }, h('h2', {}, 'Tài khoản nhận tiền chung'),
+      h('p', { class: 'note' }, 'Một tài khoản cho cả hệ sinh thái. Đổi ở đây là mọi App dùng ngay, không vào từng App sửa.'), bankForm),
+    ORDER.filter((c) => c !== 'HD_UTBIZ').map((c) => {
+      const a = (d.apps || []).find((x) => x.product === c);
+      if (!a) return null;
+      return h('section', { class: 'card' }, h('div', { class: 'row' }, appIcon(c, 'xs'), h('h2', {}, 'Bảng giá ' + appName(c))),
+        h('p', { class: 'note' }, 'Đổi giá hoặc giới hạn tạo phiên bản gói mới; thuê bao đang chạy giữ giá cũ tới khi đổi gói. Năm = 10 tháng.'),
+        a.plans.map((pl) => planForm(c, pl, false)), a.addonPlans.map((pl) => planForm(c, pl, true)));
+    }),
+    h('section', { class: 'card' }, h('h2', {}, 'Ưu đãi Go-live'),
+      h('p', { class: 'note' }, 'Chỉ nêu chi tiết ở chương trình này (HD Pilot và trang chủ). Trong App không có điều khoản giá sáng lập riêng.'), goForm));
+}
+
 // ---------- Nhật ký ----------
 function auditView() {
   const a = ui.data.audit;
@@ -604,8 +676,8 @@ function auditView() {
 // ---------- Khung ----------
 function render() {
   if (!sess || ui.mfa) return mount(loginView());
-  const title = { overview: 'Tổng quan hệ sinh thái', pending: 'Hóa đơn chờ duyệt', audit: 'Nhật ký', security: 'Bảo mật 2 lớp', app: appName(ui.app) }[ui.view];
-  const body = { overview: overviewView, pending: pendingView, audit: auditView, security: securityView, app: appView }[ui.view]();
+  const title = { overview: 'Tổng quan hệ sinh thái', pending: 'Hóa đơn chờ duyệt', audit: 'Nhật ký', security: 'Bảo mật 2 lớp', pricing: 'Bảng giá & thanh toán', app: appName(ui.app) }[ui.view];
+  const body = { overview: overviewView, pending: pendingView, audit: auditView, security: securityView, pricing: pricingView, app: appView }[ui.view]();
   const scroll = window.scrollY;
   mount(h('div', { class: 'shell' + (ui.sel ? ' locked' : '') }, navView(),
     h('main', {}, h('div', { class: 'head' }, h('h1', {}, title), h('span', { class: 'pill good' }, 'Đã xác thực 2 lớp'), themeTools(),

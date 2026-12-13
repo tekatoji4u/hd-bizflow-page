@@ -37,8 +37,64 @@
 
   var kbPromise = null;
   function loadKB() {
-    if (!kbPromise) kbPromise = fetch(BASE + 'kb.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    if (!kbPromise) kbPromise = fetch(BASE + 'kb.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (kb) {
+      return fetchPricing().then(function (pr) { return pr ? applyPricing(kb, pr) : kb; });
+    });
     return kbPromise;
+  }
+
+  /* Giá, tên gói, giới hạn và ưu đãi Go-live lấy từ Core (hàm công khai hd_public_pricing); mất mạng thì dùng bản gần nhất, rồi tới kb.json */
+  var SB_URL = 'https://hfwjcdswbeqpekyuqymp.supabase.co';
+  var SB_KEY = 'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5';
+  var APP_OF = { HD_FLEET: 'fleet', HD_RETAIL: 'retail', HD_COFFEE: 'coffee', HD_EMPLOYEES: 'employees' };
+  function fetchPricing() {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    return fetch(SB_URL + '/rest/v1/rpc/hd_public_pricing', {
+      method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}', signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      try { localStorage.setItem('hdpilot.pricing', JSON.stringify(j)); } catch (e) {}
+      return j;
+    }).catch(function () {
+      clearTimeout(timer);
+      try { return JSON.parse(localStorage.getItem('hdpilot.pricing') || 'null'); } catch (e) { return null; }
+    });
+  }
+  function planOf(appId, p) {
+    var o = { name: p.name, accounts: p.accounts, month: p.month };
+    if (appId === 'coffee') o.code = String(p.code || '').toLowerCase();
+    if (appId === 'fleet') {
+      o.vehicles = p.vehicles; if (p.trips != null) o.trips = p.trips;
+      o.limit = p.vehicles + ' xe' + (p.trips != null ? ', ' + p.trips + ' chuyến/tháng' : '');
+    } else if (appId === 'coffee') {
+      o.tables = p.tables == null ? null : p.tables;
+      o.limit = p.tables == null ? 'không giới hạn bàn' : p.tables + ' bàn';
+    } else if (appId === 'retail' && p.products != null) {
+      o.products = p.products; o.limit = p.products + ' sản phẩm';
+    }
+    return o;
+  }
+  function dmy(iso) { var a = String(iso).split('-'); return a[2] + '/' + a[1] + '/' + a[0]; }
+  function applyPricing(kb, pr) {
+    try {
+      (pr.apps || []).forEach(function (a) {
+        var id = APP_OF[a.product], app = id && kb.apps.filter(function (x) { return x.id === id; })[0];
+        if (!app || !a.plans || !a.plans.length) return;
+        app.plans = a.plans.map(function (p) { return planOf(id, p); });
+        if (id === 'employees' && a.addonPlans && a.addonPlans.length) app.addonPlans = a.addonPlans.map(function (p) { return planOf(id, p); });
+      });
+      if (pr.policy) { kb.policy.yearMonths = pr.policy.yearMonths; kb.policy.addonDiscount = pr.policy.addonDiscount; }
+      var g = pr.golive;
+      if (g && g.active) {
+        var end = new Date(g.go_live + 'T00:00:00+07:00'); end.setDate(end.getDate() + 1);
+        kb.promo = { title: g.title, slots: g.slots, goLive: dmy(g.go_live), endsISO: end.toISOString(), note: g.note,
+          bullets: ['Dành cho ' + g.slots + ' khách hàng đầu tiên của HD BizFlow™.', 'Áp dụng duy nhất trong ngày Go-live ' + dmy(g.go_live) + '.',
+            'Giảm ' + Number(g.discount_vnd_month).toLocaleString('vi-VN') + 'đ mỗi tháng so với giá niêm yết ở mọi App.',
+            'Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™ và HD Employees™.'] };
+      } else if (g) kb.promo = null;
+    } catch (e) { /* giữ kb.json */ }
+    return kb;
   }
 
   function copyText(t) {
