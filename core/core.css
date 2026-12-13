@@ -222,3 +222,4 @@ h2{margin:0 0 12px;font-size:16px;font-weight:700}
 @media (max-width:640px){main{padding:16px 12px}nav{max-width:none;margin:12px 12px 0}}
 .enroll input.code{max-width:260px}
 .acc .grow1>b{display:block}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 140px}.f input{color:var(--ink)}
