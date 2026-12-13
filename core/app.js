@@ -13,9 +13,10 @@ const APPS = {
   HD_RETAIL: { name: 'HD Retail', color: '#22C55E', icon: '/assets/logo/hd-retail-icon.svg', url: '/retail/', desc: 'Quản lý bán lẻ, kho, công nợ', detail: 'hàng hóa, giá bán, kho, công nợ' },
   HD_COFFEE: { name: 'HD Coffee', color: '#C08552', icon: '/assets/logo/hd-coffee-icon.svg', url: '/coffee/', desc: 'Quản lý quán cà phê, trà sữa', detail: 'thực đơn, bàn, ca, kho' },
   HD_EMPLOYEES: { name: 'HD Employees', color: '#F472B6', icon: '/assets/logo/hd-employees-icon.svg', url: '/employees/', desc: 'Chấm công, tính lương, nhân sự', detail: 'ca làm, chấm công, lương' },
+  HD_SPORTHUB: { name: 'HD SportHub', color: '#1976D2', icon: '/assets/logo/hd-sporthub-icon.svg', url: '/sporthub/', desc: 'Quản lý sân thể thao thông minh', detail: 'cụm sân, sân, lịch đặt, tài khoản' },
   HD_UTBIZ: { name: 'ÚtBiz', color: '#A78BFA', icon: '/assets/logo/hd-bizflow-icon.svg', url: '/utbiz/', desc: 'Sản phẩm nội bộ, không bán', detail: 'kho, mua bán, sản xuất' }
 };
-const ORDER = ['HD_FLEET', 'HD_RETAIL', 'HD_COFFEE', 'HD_EMPLOYEES', 'HD_UTBIZ'];
+const ORDER = ['HD_FLEET', 'HD_RETAIL', 'HD_COFFEE', 'HD_EMPLOYEES', 'HD_SPORTHUB', 'HD_UTBIZ'];
 const ST = {
   ACTIVE: { label: 'Đang dùng', color: 'var(--good)', cls: 'good' },
   TRIAL: { label: 'Dùng thử', color: 'var(--info)', cls: 'info' },
@@ -606,7 +607,7 @@ async function savePricing(action, data, okMsg) {
   catch (e) { toast(errText(e), true); }
   finally { ui.busy = false; render(); }
 }
-const LIMIT_FIELDS = { HD_FLEET: [['vehicles', 'Số xe'], ['trips', 'Chuyến/tháng (trống = không giới hạn)']], HD_COFFEE: [['tables', 'Số bàn (trống = không giới hạn)']], HD_RETAIL: [['products', 'Số mặt hàng (trống = không giới hạn)']], HD_EMPLOYEES: [] };
+const LIMIT_FIELDS = { HD_FLEET: [['vehicles', 'Số xe'], ['trips', 'Chuyến/tháng (trống = không giới hạn)']], HD_COFFEE: [['tables', 'Số bàn (trống = không giới hạn)']], HD_RETAIL: [['products', 'Số mặt hàng (trống = không giới hạn)']], HD_EMPLOYEES: [], HD_SPORTHUB: [] };
 const LIMIT_KEY = { trips: 'trips_per_month' };
 function planForm(product, pl, addon) {
   const fields = LIMIT_FIELDS[product] || [];

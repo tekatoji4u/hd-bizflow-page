@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>HD SportHub — app_icon — color</title><defs>
+<linearGradient id="hd" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0D47A1"/><stop offset=".45" stop-color="#073A80"/><stop offset="1" stop-color="#087EF0"/></linearGradient>
+<linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00D4FF"/><stop offset=".5" stop-color="#00BCEB"/><stop offset="1" stop-color="#00D4E8"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#35C8CF" stop-opacity="0"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#51C631"/><stop offset="1" stop-color="#169B22"/></linearGradient>
+<linearGradient id="ball" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#C3F700"/><stop offset="1" stop-color="#32B514"/></linearGradient>
+<linearGradient id="paddle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087EF0"/><stop offset="1" stop-color="#063D83"/></linearGradient>
+<linearGradient id="tile" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#082E71"/><stop offset=".52" stop-color="#0D47A1"/><stop offset="1" stop-color="#00ACD9"/></linearGradient>
+</defs><rect x="18" y="18" width="476" height="476" rx="105" fill="url(#tile)"/><g transform="translate(35 119) scale(.90)"><g transform="translate(-100 -12)">
+ <path fill="url(#beam)"  d="M301 55 465 16 465 99Z"/>
+ <path fill="#FFFFFF" d="M239 52 269 31Q266 25 273 25Q280 26 276 32L306 51V56H239Z"/>
+ <path fill="#FFFFFF" d="M247 55H254V78H247ZM269 54H276V74H269ZM291 54H298V79H291Z"/>
+ <path fill="#FFFFFF" d="M234 82Q268 67 309 79V88Q274 74 234 91Z"/>
+ <path fill="#FFFFFF" fill-rule="evenodd" d="M248 95Q273 85 297 94L288 169 321 169 330 116 376 116C424 116 454 137 452 179C451 232 411 260 350 260H307L316 202H281L271 257Q241 253 214 245Z M365 142 350 232C388 232 406 212 408 183C410 156 394 142 365 142Z M270 110 278 108 252 209Z"/>
+ <path fill="url(#swoosh)" d="M233 140C166 154 112 192 112 224C111 267 180 289 276 288C324 287 366 278 399 259C340 273 286 276 236 265C186 254 164 230 164 208C164 186 191 160 233 140Z"/>
+ <path fill="#007EF0" opacity=".34" d="M233 140C181 161 143 194 142 221C141 251 181 269 236 276C191 261 164 238 164 208C164 186 191 160 233 140Z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M482 115Q489 102 506 105L535 112Q555 119 548 139L531 165Q524 176 507 179Q494 182 489 191L474 218Q469 228 458 222Q452 219 457 211L474 181Q477 174 471 167Q462 159 466 147Z M492.35 117a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M505.35 119a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M518.35 122a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M529.35 126a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M486.35 128a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M498.35 131a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M511.35 135a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M523.35 138a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M480.35 140a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M493.35 143a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M505.35 147a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M517.35 150a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M475.35 151a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M487.35 155a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M499.35 159a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z M511.35 162a3.65 3.65 0 1 0 7.3 0a3.65 3.65 0 1 0 -7.3 0Z"/>
+ <path fill="url(#ball)" fill-rule="evenodd" d="M555 165A23 23 0 1 1 554.99 211A23 23 0 1 1 555 165Z M553 171C535 178 537 198 550 202C558 204 560 206 559 211L562 210C563 203 558 201 552 199C542 196 541 181 553 175Z M553 170C569 167 580 183 570 196L573 197C584 181 569 165 553 167Z"/>
+ <g fill="url(#green)">
+ <path d="M484 215 588 215 580 223 478 223Z"/>
+ <path d="M447 228 462 228 440 249 422 249Z M466 228 511 228 489 249 445 249Z M516 228 562 228 541 249 494 249Z M567 228 578 228 560 249 546 249Z M419 253 436 253 407 277 387 277Z M441 253 485 253 466 277 413 277Z M490 253 537 253 519 277 473 277Z M542 253 557 253 539 277 524 277Z"/>
+ </g></g></g></svg>
