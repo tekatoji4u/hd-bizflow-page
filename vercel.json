@@ -47,6 +47,11 @@
       "permanent": false
     },
     {
+      "source": "/sporthub",
+      "destination": "/sporthub/",
+      "permanent": false
+    },
+    {
       "source": "/hd-qrnova",
       "destination": "/hd-qrnova/",
       "permanent": true
@@ -92,6 +97,14 @@
     {
       "source": "/utbiz/:path*",
       "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path*"
+    },
+    {
+      "source": "/sporthub/",
+      "destination": "https://hd-sporthub-staging.pages.dev/sporthub/"
+    },
+    {
+      "source": "/sporthub/:path*",
+      "destination": "https://hd-sporthub-staging.pages.dev/sporthub/:path*"
     },
     {
       "source": "/hd-qrnova/",
