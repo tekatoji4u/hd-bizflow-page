@@ -18,7 +18,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/pilot/pilot.css">
-<link rel="stylesheet" href="assets/theme/hd-theme.css">
 <link rel="preload" href="assets/fonts/hdflow-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hdflow-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -155,13 +154,11 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 <style id="hd-season-css">
 /* HD BizFlow seasonal appearance — landing only, no changes to product apps. */
 [hidden]{display:none!important}
-.hd-season-switch{display:flex;align-items:center;gap:7px;flex:none;margin-left:auto;}
-.hd-season-btn,.hd-season-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff55;color:#fff;background:#ffffff14;border-radius:999px;padding:9px 12px;min-height:42px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
-.hd-season-btn:hover,.hd-season-reset:hover{background:#ffffff29;}
-.hd-season-btn[data-hd-season="noel"][aria-pressed="true"]{background:#eaf8ef;color:#135b42;border-color:#eaf8ef;}
-.hd-season-btn[data-hd-season="tet"][aria-pressed="true"]{background:#ffda80;color:#7d2029;border-color:#ffda80;}
-.hd-season-btn:focus-visible,.hd-season-reset:focus-visible{outline:3px solid #f8dc8c;outline-offset:3px;}
-.hd-season-reset{width:34px;min-height:34px;padding:0;font-size:22px;}
+/* Nút Core nhỏ ở góc phải header. Màu, Sáng/Tối, Noel/Tết do Core quyết định (sau đăng nhập), khách không còn nút chỉnh. */
+.hd-navlinks{margin-left:auto;}
+.hd-core-btn{display:inline-flex;align-items:center;gap:6px;flex:none;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;min-height:36px;border-radius:999px;border:1px solid #ffffff73;background:#ffffff12;}
+.hd-core-btn:hover{background:#ffffff29;}
+.hd-core-btn:focus-visible{outline:3px solid #f8dc8c;outline-offset:3px;}
 .hero-glow{position:relative;isolation:isolate;overflow:hidden;}
 .hero-glow>div:not(#hd-season-snow){position:relative;z-index:1;}
 .hd-season-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 0 0;padding:14px clamp(16px,3vw,28px);border:1px solid #ffffff35;border-radius:22px;background:#ffffff0d;overflow:hidden;}
@@ -195,10 +192,9 @@ html[data-hd-season] #hd-landing footer{border-color:var(--hd-season-line)!impor
 html[data-hd-season] #hd-landing .hd-applink:hover{color:var(--hd-season-accent);}
 html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
 @media(max-width:760px){
- .hd-season-switch{margin-left:0;gap:6px;flex:1 1 100%;flex-wrap:wrap;}
  .hero-glow nav{gap:12px!important;padding-bottom:16px!important;}
- .hero-glow nav>div:not(.hd-season-switch){gap:12px!important;font-size:13px!important;}
- .hd-season-btn{padding:8px 10px;min-height:40px;}
+ .hd-core-btn{order:1;margin-left:auto;}
+ .hd-navlinks{order:2;flex:1 1 100%;margin-left:0;gap:12px!important;font-size:13px!important;}
  .hd-season-banner{gap:8px;padding:14px 12px;}
  .hd-season-art{width:40%;}
  .hd-season-copy>span:last-child{font-size:12px;}
@@ -207,7 +203,7 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
 @media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start;}.hd-season-art{width:100%;max-width:280px;align-self:center;}.hd-season-copy strong{font-size:24px;}.hd-season-kicker{font-size:10px;}}
 @media(prefers-reduced-motion:reduce){.hd-snowflake{animation:none;top:var(--still);}}
 </style>
-<script>(function(){try{var k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';var v=JSON.parse(localStorage.getItem('hd-bizflow-page.festive.choice.2027')||'null');if(v&&v.period===k)k=v.value;var r=document.documentElement,m=localStorage.getItem('hd-bizflow-page.mode')||'auto';if(k==='noel'||k==='tet')r.dataset.hdSeason=k;else{if(['slate','blossom','violet','lagoon','forest','mono','crimson'].indexOf(k)>=0)r.dataset.hdPalette=k;if(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.hdMode='dark';}}catch(e){}})();</script>
+<script>(function(){try{var a={};try{a=JSON.parse(localStorage.getItem('hd-bizflow-page.appearance')||'{}')||{}}catch(e){}var k=a.palette||'auto',m=a.mode||'auto',r=document.documentElement;if(k==='auto')k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';if(k==='noel'||k==='tet')r.dataset.hdSeason=k;else{if(['slate','blossom','violet','lagoon','forest','mono','crimson'].indexOf(k)>=0)r.dataset.hdPalette=k;if(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.hdMode='dark';}}catch(e){}})();</script>
 </head>
 <body id="top">
 <div id="hd-landing" style="font-family:'HD Flow Sans',system-ui,sans-serif;color:var(--pg-ink);background:var(--pg-bg);width:100%;line-height:1.5">
@@ -218,20 +214,14 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
   <div style="max-width:1200px;margin:0 auto">
     <nav aria-label="Điều hướng chính" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0">
       <a href="#top" style="display:flex"><img src="assets/logo/hd-bizflow-white.svg" alt="HD BizFlow" style="height:44px;width:auto"></a>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500">
+      <div class="hd-navlinks" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500">
         <a href="#san-pham" style="color:var(--pg-nav);text-decoration:none">Sản phẩm</a>
         <a href="#nen-tang" style="color:var(--pg-nav);text-decoration:none">Nền tảng</a>
         <a href="#goi-dich-vu" style="color:var(--pg-nav);text-decoration:none">Gói dịch vụ</a>
         <a href="#ve-chung-toi" style="color:var(--pg-nav);text-decoration:none">Về chúng tôi</a>
         <a href="#lien-he" style="background:#FFFFFF;color:var(--pg-hero);text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px">Nhận demo</a>
-        <a href="/core/" title="HD BizFlow Core: đăng nhập quản trị toàn hệ sinh thái (Platform Admin)" aria-label="Đăng nhập HD BizFlow Core" style="display:inline-flex;align-items:center;gap:8px;color:#FFFFFF;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Core</a>
       </div>
-      <div class="hd-season-switch" role="group" aria-label="Giao diện lễ hội">
-        <span id="hd-theme"></span>
-        <button type="button" class="hd-season-btn" data-hd-season="noel" aria-pressed="false" title="Bật hoặc tắt giao diện Giáng sinh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2-6 8h3l-6 8h18l-6-8h3zM12 18v4"/></svg><span>Noel</span></button>
-        <button type="button" class="hd-season-btn" data-hd-season="tet" aria-pressed="false" title="Bật hoặc tắt giao diện Tết 2027"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v3M8 5h8M8 19h8M12 19v3M10 6c-5 0-7 3-7 6s2 6 7 6m4-12c5 0 7 3 7 6s-2 6-7 6M10 6c-2 3-2 9 0 12m4-12c2 3 2 9 0 12"/></svg><span>Tết 2027</span></button>
-        <button type="button" class="hd-season-btn" id="hd-season-auto" title="Tự động theo lịch">Tự động</button><button type="button" class="hd-season-reset" id="hd-season-reset" hidden title="Trở về giao diện gốc" aria-label="Trở về giao diện gốc">×</button>
-      </div>
+      <a href="/core/" class="hd-core-btn" title="HD BizFlow Core: đăng nhập quản trị (giao diện trang, bảng giá, thuê bao)" aria-label="Đăng nhập HD BizFlow Core"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Core</a>
     </nav>
     <div class="hd-season-banner" id="hd-noel-banner" hidden>
       <div class="hd-season-copy"><span class="hd-season-kicker">MERRY CHRISTMAS</span><strong>Giáng sinh an lành</strong><span>HD BizFlow chúc bạn một mùa lễ hội ấm áp và hạnh phúc.</span></div>
@@ -764,16 +754,14 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
 <script src="assets/pilot/engine.js" defer></script>
 <script src="assets/pilot/pilot.js" defer></script>
 <script>window.addEventListener('DOMContentLoaded',function(){HDPilot.widget();});</script>
-<script src="assets/theme/hd-theme.js"></script>
 <script id="hd-season-js">
+/* Giao diện trang chủ do Platform Admin chọn trong Core (hàm công khai hd_public_appearance); lưu bản gần nhất để trang mở không bị nháy màu. */
 (function(){
- var root=document.documentElement,buttons=Array.from(document.querySelectorAll('[data-hd-season]')).filter(function(n){return n.tagName==='BUTTON';}),reset=document.getElementById('hd-season-reset'),snow=document.getElementById('hd-season-snow'),noel=document.getElementById('hd-noel-banner'),tet=document.getElementById('hd-tet-banner'),meta=document.querySelector('meta[name="theme-color"]'),hero=document.querySelector('.hero-glow');
-function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
-const hdSeasonKey='hd-bizflow-page.festive.choice.2027';
-function hdChoice(){try{const v=JSON.parse(localStorage.getItem(hdSeasonKey)||'null');if(v&&v.period===hdPeriod())return v.value}catch(e){}return 'auto'}
-function hdSave(v){try{if(v==='auto')localStorage.removeItem(hdSeasonKey);else localStorage.setItem(hdSeasonKey,JSON.stringify({period:hdPeriod(),value:v}))}catch(e){}}
-function hdActive(){const v=hdChoice();return v==='auto'?hdPeriod():v}
-function hdWatch(fn){let p=hdPeriod();const check=()=>{if(p!==hdPeriod()){p=hdPeriod();fn()}};setInterval(check,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});}
+ var root=document.documentElement,snow=document.getElementById('hd-season-snow'),noel=document.getElementById('hd-noel-banner'),tet=document.getElementById('hd-tet-banner'),meta=document.querySelector('meta[name="theme-color"]'),hero=document.querySelector('.hero-glow');
+ var KEY='hd-bizflow-page.appearance',STD=['slate','blossom','violet','lagoon','forest','mono','crimson'],mq=matchMedia('(prefers-color-scheme: dark)');
+ function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
+ var look={palette:'auto',mode:'auto'};
+ try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c)look=c;}catch(e){}
  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function flakes(){
   if(snow.childElementCount)return;
@@ -782,34 +770,26 @@ function hdWatch(fn){let p=hdPeriod();const check=()=>{if(p!==hdPeriod()){p=hdPe
   snow.appendChild(frag);
  }
  function resizeSnow(){if(root.dataset.hdSeason==='noel')snow.style.setProperty('--fall',(hero.offsetHeight+50)+'px');}
- var STD=['slate','blossom','violet','lagoon','forest','mono','crimson'],modeKey='hd-bizflow-page.mode';
- function getMode(){try{return localStorage.getItem(modeKey)||'auto'}catch(e){return 'auto'}}
- function apply(k,save){
+ function apply(){
+  var k=look.palette==='auto'?hdPeriod():look.palette,m=look.mode;
   var pal=STD.indexOf(k)>=0?k:'';
   if(k!=='noel'&&k!=='tet')k='';
   if(k)root.dataset.hdSeason=k;else delete root.dataset.hdSeason;
   if(pal)root.dataset.hdPalette=pal;else delete root.dataset.hdPalette;
-  if(!k&&HDTheme.isDark(getMode()))root.dataset.hdMode='dark';else delete root.dataset.hdMode;
-  noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';reset.hidden=!k;
-  buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.hdSeason===k));});
+  if(!k&&(m==='dark'||(m!=='light'&&mq.matches)))root.dataset.hdMode='dark';else delete root.dataset.hdMode;
+  noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';
   if(k==='noel'){flakes();resizeSnow();}else snow.replaceChildren();
   if(meta)meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':getComputedStyle(root).getPropertyValue('--pg-hero').trim()||'#0E2F52';
-  if(save)hdSave(k||pal||'original');
  }
- buttons.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.hdSeason;apply(root.dataset.hdSeason===k?'':k,true);});});
- document.getElementById('hd-season-auto').addEventListener('click',()=>{hdSave('auto');apply(hdActive(),false)});reset.addEventListener('click',function(){apply('',true);buttons[0].focus();});
  if('ResizeObserver' in window)new ResizeObserver(resizeSnow).observe(hero);else addEventListener('resize',resizeSnow,{passive:true});
- apply(hdActive(),false);hdWatch(()=>apply(hdActive(),false));
- var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){apply(hdActive(),false);});
- HDTheme.mount(document.getElementById('hd-theme'),{
-  ids:{slate:'slate',blossom:'blossom',violet:'violet',lagoon:'lagoon',forest:'forest',mono:'mono',crimson:'crimson'},
-  before:[{id:'auto',name:'Tự động theo lịch',note:'Giáng sinh đến hết 31/12, sau đó Tết 2027',sw:['#124735','#176048','#f6d99c','#a12b39','#ffdc85']}],
-  after:[{id:'noel',name:'Giáng sinh',sw:['#0a3026','#12533e','#176048','#f1f7f3','#f6d99c']},
-   {id:'tet',name:'Tết 2027',sw:['#8d1d35','#b5283c','#a82a39','#fff5e4','#ffdc85']},
-   {id:'original',name:'HD BizFlow (màu gốc)',sw:['#0E2F52','#123B65','#087EF0','#35C8CF','#F5F7FA']}],
-  get:function(){return {palette:hdChoice(),mode:getMode()};},
-  set:function(x){try{localStorage.setItem(modeKey,x.mode)}catch(e){}if(x.palette==='auto'){hdSave('auto');apply(hdActive(),false);}else apply(x.palette,true);}
- });
+ apply();
+ (function(){var p=hdPeriod();function check(){if(p!==hdPeriod()){p=hdPeriod();apply();}}setInterval(check,1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});})();
+ if(mq.addEventListener)mq.addEventListener('change',apply);
+ fetch('https://hfwjcdswbeqpekyuqymp.supabase.co/rest/v1/rpc/hd_public_appearance',{method:'POST',headers:{apikey:'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5','Content-Type':'application/json'},body:'{}'})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){if(!j||!j.palette)return;look={palette:j.palette,mode:j.mode||'auto'};try{localStorage.setItem(KEY,JSON.stringify(look));}catch(e){}apply();})
+  .catch(function(){});
+ try{localStorage.removeItem('hd-bizflow-page.festive.choice.2027');localStorage.removeItem('hd-bizflow-page.mode');}catch(e){}
 })();
 </script>
 </body>

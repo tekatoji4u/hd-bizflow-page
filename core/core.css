@@ -157,6 +157,7 @@ h2{margin:0 0 12px;font-size:16px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);font-size:13px}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card .chips{margin-top:12px}.chip .sw{display:inline-flex;border-radius:99px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}.chip .sw i{display:block;width:8px;height:14px}
 .search{max-width:320px;flex:1 1 220px}
 .subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
 .sub{display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--ink);padding:16px;transition:transform .15s}

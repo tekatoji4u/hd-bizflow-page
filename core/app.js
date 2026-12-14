@@ -121,6 +121,7 @@ function statePill(s) { const x = ST[s] || ST.NONE; return h('span', { class: ('
 function errText(e) {
   const m = String(e && e.message || e);
   if (/hd_core_pricing/.test(m)) return 'CSDL chưa có hàm bảng giá của Core. Chạy file SQL "buoc-gia-goi-core.sql" trong Supabase.';
+  if (/hd_core_appearance/.test(m)) return 'CSDL chưa có hàm giao diện trang chủ. Chạy file SQL "buoc-giao-dien-trang-chu.sql" trong Supabase.';
   if (/hd_core_accounts/.test(m)) return 'CSDL chưa có hàm tài khoản của Core. Chạy file SQL "buoc-core-tai-khoan-2-lop.sql" trong Supabase.';
   return ERR[m] || m;
 }
@@ -231,7 +232,7 @@ function loginView() {
     h('div', {}, h('b', {}, 'HD BizFlow Core'), h('small', {}, 'Cài đặt toàn hệ sinh thái · chỉ Platform Admin')));
   const err = ui.loginErr ? h('p', { class: 'err', role: 'alert' }, ui.loginErr) : null;
   const apps = h('div', { class: 'loginapps', 'aria-hidden': 'true' }, ORDER.map((c) => appIcon(c, 'sm')));
-  const top = h('div', { class: 'logintop' }, h('a', { href: '/', class: 'back' }, '← Trang chủ HD BizFlow'), themeTools());
+  const top = h('div', { class: 'logintop' }, h('a', { href: '/', class: 'back' }, '← Trang chủ HD BizFlow'));
   let form;
   if (ui.mfa && !ui.mfa.factors.length) {
     form = h('div', { class: 'card loginbox' }, brand,
@@ -274,6 +275,7 @@ async function load() {
     if (ui.view === 'app') ui.data.tenants = await core('tenants', { product: ui.app });
     if (ui.view === 'audit') ui.data.audit = await core('audit');
     if (ui.view === 'pricing') ui.data.pricing = await pricing('get');
+    if (ui.view === 'look') ui.data.look = await appearance('get');
     if (ui.view === 'security') ui.data.me = await myFactors();
     if (ui.view === 'app' && ui.sel) {
       ui.tenant = await core('tenant', { tenant_id: ui.sel });
@@ -319,6 +321,7 @@ function navView() {
       appIcon(c, 'xs'), appName(c), h('span', { class: 'n' }, counts[c] ?? ''))),
     h('div', { class: 'sec' }, 'Hệ thống'),
     h('button', { 'aria-current': cur('pricing'), onclick: () => go('pricing') }, 'Bảng giá & thanh toán'),
+    h('button', { 'aria-current': cur('look'), onclick: () => go('look') }, 'Giao diện trang chủ'),
     h('button', { 'aria-current': cur('security'), onclick: () => go('security') }, 'Bảo mật 2 lớp'),
     h('button', { 'aria-current': cur('audit'), onclick: () => go('audit') }, 'Nhật ký'),
     h('div', { class: 'grow' }),
@@ -666,6 +669,39 @@ function pricingView() {
       h('p', { class: 'note' }, 'Chỉ nêu chi tiết ở chương trình này (HD Pilot và trang chủ). Trong App không có điều khoản giá sáng lập riêng.'), goForm));
 }
 
+// ---------- Giao diện trang chủ hd-bizflow.vn (khách không tự chỉnh; Core chọn cho mọi khách) ----------
+const appearance = (action, data) => rpc('hd_core_appearance', action, data);
+const LOOKS = [
+  { id: 'auto', name: 'Tự động theo lịch', note: 'Giáng sinh đến hết 31/12, sau đó Tết 2027', sw: ['#124735', '#176048', '#f6d99c', '#a12b39', '#ffdc85'] },
+  { id: 'noel', name: 'Giáng sinh', sw: ['#0a3026', '#12533e', '#176048', '#f1f7f3', '#f6d99c'] },
+  { id: 'tet', name: 'Tết 2027', sw: ['#8d1d35', '#b5283c', '#a82a39', '#fff5e4', '#ffdc85'] },
+  { id: 'original', name: 'HD BizFlow (màu gốc)', sw: ['#0E2F52', '#123B65', '#087EF0', '#35C8CF', '#F5F7FA'] }
+];
+async function saveLook(change) {
+  if (ui.busy) return;
+  ui.busy = true; render();
+  try { ui.data.look = await appearance('save', change); toast('Đã lưu. Khách mở trang chủ sẽ thấy giao diện mới.'); }
+  catch (e) { toast(errText(e), true); }
+  finally { ui.busy = false; render(); }
+}
+function lookView() {
+  const d = ui.data.look;
+  if (!d) return h('p', { class: 'empty' }, 'Đang tải…');
+  const all = LOOKS.concat((window.HDTheme ? HDTheme.PALETTES : []).map((p) => ({ id: p.id, name: p.name, sw: p.sw })));
+  const festive = d.palette === 'auto' || d.palette === 'noel' || d.palette === 'tet';
+  const chip = (x) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(d.palette === x.id), disabled: ui.busy, title: x.note || null, onclick: () => saveLook({ palette: x.id }) },
+    h('span', { class: 'sw', 'aria-hidden': 'true' }, x.sw.slice(0, 5).map((c) => h('i', { style: 'background:' + c }))), x.name);
+  const modes = [['auto', 'Theo thiết bị của khách'], ['light', 'Luôn sáng'], ['dark', 'Luôn tối']];
+  return h('div', { class: 'stack' },
+    h('section', { class: 'card' }, h('h2', {}, 'Bộ màu'),
+      h('p', { class: 'note' }, 'Trang chủ không còn nút chỉnh giao diện cho khách. Chọn ở đây là áp cho mọi khách. Mặc định Tự động theo lịch.'),
+      h('div', { class: 'chips' }, all.map(chip))),
+    h('section', { class: 'card' }, h('h2', {}, 'Sáng / Tối'),
+      h('p', { class: 'note' }, festive ? 'Giao diện lễ hội luôn dùng nền sáng. Lựa chọn này áp khi chọn màu gốc hoặc một trong 7 bộ màu.' : 'Theo thiết bị: máy khách đang để tối thì trang tối.'),
+      h('div', { class: 'chips' }, modes.map(([id, name]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(d.mode === id), disabled: ui.busy, onclick: () => saveLook({ mode: id }) }, name)))),
+    h('p', { class: 'note' }, h('a', { href: '/', target: '_blank', rel: 'noopener' }, 'Mở trang chủ để xem ↗'), d.updated_at ? ' · Lưu lần cuối ' + dtime(d.updated_at) : ''));
+}
+
 // ---------- Nhật ký ----------
 function auditView() {
   const a = ui.data.audit;
@@ -677,8 +713,8 @@ function auditView() {
 // ---------- Khung ----------
 function render() {
   if (!sess || ui.mfa) return mount(loginView());
-  const title = { overview: 'Tổng quan hệ sinh thái', pending: 'Hóa đơn chờ duyệt', audit: 'Nhật ký', security: 'Bảo mật 2 lớp', pricing: 'Bảng giá & thanh toán', app: appName(ui.app) }[ui.view];
-  const body = { overview: overviewView, pending: pendingView, audit: auditView, security: securityView, pricing: pricingView, app: appView }[ui.view]();
+  const title = { overview: 'Tổng quan hệ sinh thái', pending: 'Hóa đơn chờ duyệt', audit: 'Nhật ký', security: 'Bảo mật 2 lớp', pricing: 'Bảng giá & thanh toán', look: 'Giao diện trang chủ', app: appName(ui.app) }[ui.view];
+  const body = { overview: overviewView, pending: pendingView, audit: auditView, security: securityView, pricing: pricingView, look: lookView, app: appView }[ui.view]();
   const scroll = window.scrollY;
   mount(h('div', { class: 'shell' + (ui.sel ? ' locked' : '') }, navView(),
     h('main', {}, h('div', { class: 'head' }, h('h1', {}, title), h('span', { class: 'pill good' }, 'Đã xác thực 2 lớp'), themeTools(),
