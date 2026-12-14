@@ -94,7 +94,7 @@
         kb.promo = { title: g.title, slots: g.slots, goLive: dmy(g.go_live), endsISO: end.toISOString(), note: g.note,
           bullets: ['Dành cho ' + g.slots + ' khách hàng đầu tiên của HD BizFlow™.', 'Áp dụng duy nhất trong ngày Go-live ' + dmy(g.go_live) + '.',
             'Giảm ' + Number(g.discount_vnd_month).toLocaleString('vi-VN') + 'đ mỗi tháng so với giá niêm yết ở mọi App.',
-            'Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™ và HD Employees™.'] };
+            'Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™, HD Employees™ và HD SportHub™.'] };
       } else if (g) kb.promo = null;
     } catch (e) { /* giữ kb.json */ }
     return kb;
