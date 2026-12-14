@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HD BizFlow – Hệ sinh thái quản lý kinh doanh thông minh</title>
-<meta name="description" content="HD BizFlow – hệ sinh thái phần mềm quản lý kinh doanh: HD Retail (bán lẻ), HD Coffee (quán cà phê), HD Fleet (đội xe), HD Employees (nhân sự). Dùng trên điện thoại, tablet, laptop.">
+<meta name="description" content="HD BizFlow – hệ sinh thái phần mềm quản lý kinh doanh: HD Retail (bán lẻ), HD Coffee (quán cà phê), HD Fleet (đội xe), HD Employees (nhân sự), HD SportHub (sân thể thao). Dùng trên điện thoại, tablet, laptop.">
 <meta name="theme-color" content="#0E2F52">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HD BizFlow – Hệ sinh thái quản lý kinh doanh thông minh">
-<meta property="og:description" content="HD BizFlow – hệ sinh thái phần mềm quản lý kinh doanh: HD Retail (bán lẻ), HD Coffee (quán cà phê), HD Fleet (đội xe), HD Employees (nhân sự). Dùng trên điện thoại, tablet, laptop.">
+<meta property="og:description" content="HD BizFlow – hệ sinh thái phần mềm quản lý kinh doanh: HD Retail (bán lẻ), HD Coffee (quán cà phê), HD Fleet (đội xe), HD Employees (nhân sự), HD SportHub (sân thể thao). Dùng trên điện thoại, tablet, laptop.">
 <meta property="og:image" content="https://www.hd-bizflow.vn/assets/og-image.jpg">
 <meta property="og:url" content="https://www.hd-bizflow.vn/">
 <link rel="canonical" href="https://www.hd-bizflow.vn/">
@@ -18,16 +18,38 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/pilot/pilot.css">
-<link rel="preload" href="assets/fonts/hdflow-display-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hdflow-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hdflow-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'HD Flow Display';src:url(assets/fonts/hdflow-display-800.woff2) format('woff2');font-weight:800;font-display:swap}
+.hd-applink{color:inherit;text-decoration:none;letter-spacing:inherit;white-space:nowrap}
+.hd-applink:hover,.hd-applink:focus-visible{color:var(--pg-accent)}
 @font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'HD Flow Mono';src:url(assets/fonts/hdflow-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
-body{margin:0;background:#F5F7FA}
-a{color:#087EF0}a:hover{color:#0A5FB8}
+@font-face{font-family:'HD Flow Sans';src:url(assets/fonts/hdflow-sans-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--pg-bg:#F5F7FA;--pg-panel:#FFFFFF;--pg-ink:#123B65;--pg-body:#334155;--pg-muted:#475569;--pg-faint:#64748B;--pg-line:#DCE5EF;--pg-line2:#E8EEF5;--pg-box:#9FB3C8;--pg-gdot:#C3D2E3;--pg-accent:#087EF0;--pg-accent-h:#0A5FB8;--pg-band:#087EF0;--pg-band-ink:#FFFFFF;--pg-band-soft:#E3F1FE;--pg-band-h:#0A6FD6;--pg-hero:#0E2F52;--pg-deep:#123B65;--pg-mid:#1B4A7A;--pg-soft:#C6DFF2;--pg-nav:#DCEBFA;--pg-hi:#7FE3E8;--pg-dot:#35C8CF;--pg-edge:#4F7BA6;--pg-cta:#087EF0;--pg-cta-ink:#FFFFFF;--app-retail:#15803D;--app-coffee:#8B5A2B;--app-fleet:#047857;--app-emp:#BE185D;--app-emp-soft:#FCE7F3;--app-emp-deep:#9D174D;--app-sport:#1565C0}
+/* Bộ màu chuẩn hệ sinh thái (như HD Employees) + Sáng/Tối. Không đặt thuộc tính nào = màu gốc HD BizFlow. */
+html[data-hd-mode="dark"]{color-scheme:dark;--pg-bg:#071A2E;--pg-panel:#0F2A47;--pg-ink:#E3F1FE;--pg-muted:#B9D3EC;--pg-accent:#35C8CF;--pg-accent-h:#7FE3E8;--app-retail:#4ADE80;--app-coffee:#D9A877;--app-fleet:#34D399;--app-emp:#F9A8D4;--app-emp-deep:#F9A8D4;--app-sport:#60A5FA}
+html[data-hd-mode="dark"],html[data-hd-palette]{--pg-body:var(--pg-ink);--pg-faint:color-mix(in srgb,var(--pg-muted) 82%,var(--pg-panel));--pg-line:color-mix(in srgb,var(--pg-ink) 14%,var(--pg-panel));--pg-line2:color-mix(in srgb,var(--pg-ink) 8%,var(--pg-panel));--pg-box:color-mix(in srgb,var(--pg-ink) 35%,var(--pg-panel));--pg-gdot:color-mix(in srgb,var(--pg-ink) 22%,var(--pg-panel));--pg-band-soft:color-mix(in srgb,var(--pg-band-ink) 85%,var(--pg-band));--pg-band-h:color-mix(in srgb,var(--pg-band) 85%,#000);--app-emp-soft:color-mix(in srgb,#F472B6 16%,var(--pg-panel))}
+html[data-hd-palette]{--pg-accent-h:color-mix(in srgb,var(--pg-accent) 75%,var(--pg-ink))}
+html[data-hd-palette="slate"]{--pg-bg:#E9ECEB;--pg-panel:#FFFFFF;--pg-ink:#06141B;--pg-muted:#4A5C6A;--pg-accent:#253745;--pg-band:#253745;--pg-band-ink:#FFFFFF;--pg-hero:#06141B;--pg-deep:#11212D;--pg-mid:#253745;--pg-soft:#9BA8AB;--pg-nav:#E3E7E6;--pg-hi:#9BA8AB;--pg-dot:#9BA8AB;--pg-edge:#9BA8AB;--pg-cta:#9BA8AB;--pg-cta-ink:#06141B;}
+html[data-hd-palette="slate"][data-hd-mode="dark"]{--pg-bg:#06141B;--pg-panel:#11212D;--pg-ink:#E3E7E6;--pg-muted:#9BA8AB;--pg-accent:#9BA8AB;--pg-band:#9BA8AB;--pg-band-ink:#06141B;}
+html[data-hd-palette="blossom"]{--pg-bg:#F1F7F7;--pg-panel:#FFFFFF;--pg-ink:#2E3636;--pg-muted:#5D6B6B;--pg-accent:#5D6B6B;--pg-band:#5D6B6B;--pg-band-ink:#FFFFFF;--pg-hero:#1C2222;--pg-deep:#2E3A3A;--pg-mid:#3B4848;--pg-soft:#BDD7D8;--pg-nav:#F1F7F7;--pg-hi:#F7CBCA;--pg-dot:#F7CBCA;--pg-edge:#BDD7D8;--pg-cta:#F7CBCA;--pg-cta-ink:#2E3636;}
+html[data-hd-palette="blossom"][data-hd-mode="dark"]{--pg-bg:#1C2222;--pg-panel:#263030;--pg-ink:#F1F7F7;--pg-muted:#BDD7D8;--pg-accent:#F7CBCA;--pg-band:#F7CBCA;--pg-band-ink:#2E3636;}
+html[data-hd-palette="violet"]{--pg-bg:#F2E9FF;--pg-panel:#FFFFFF;--pg-ink:#0B0720;--pg-muted:#5B4A85;--pg-accent:#6A2FC8;--pg-band:#6A2FC8;--pg-band-ink:#FFFFFF;--pg-hero:#0B0720;--pg-deep:#25134D;--pg-mid:#2E1A5E;--pg-soft:#D1B8FF;--pg-nav:#F2E9FF;--pg-hi:#9D71E8;--pg-dot:#9D71E8;--pg-edge:#D1B8FF;--pg-cta:#9D71E8;--pg-cta-ink:#0B0720;}
+html[data-hd-palette="violet"][data-hd-mode="dark"]{--pg-bg:#0B0720;--pg-panel:#1A0F3A;--pg-ink:#F2E9FF;--pg-muted:#D1B8FF;--pg-accent:#9D71E8;--pg-band:#9D71E8;--pg-band-ink:#0B0720;}
+html[data-hd-palette="lagoon"]{--pg-bg:#E6F1F4;--pg-panel:#FFFFFF;--pg-ink:#05161A;--pg-muted:#294D61;--pg-accent:#0C7075;--pg-band:#0C7075;--pg-band-ink:#FFFFFF;--pg-hero:#05161A;--pg-deep:#072E33;--pg-mid:#294D61;--pg-soft:#6DA5C0;--pg-nav:#E6F1F4;--pg-hi:#0F969C;--pg-dot:#0F969C;--pg-edge:#6DA5C0;--pg-cta:#0F969C;--pg-cta-ink:#05161A;}
+html[data-hd-palette="lagoon"][data-hd-mode="dark"]{--pg-bg:#05161A;--pg-panel:#072E33;--pg-ink:#E6F1F4;--pg-muted:#6DA5C0;--pg-accent:#0F969C;--pg-band:#0F969C;--pg-band-ink:#05161A;}
+html[data-hd-palette="forest"]{--pg-bg:#EAF6EC;--pg-panel:#FFFFFF;--pg-ink:#051F20;--pg-muted:#235347;--pg-accent:#235347;--pg-band:#235347;--pg-band-ink:#FFFFFF;--pg-hero:#051F20;--pg-deep:#0B2B26;--pg-mid:#163832;--pg-soft:#8EB69B;--pg-nav:#DAF1DE;--pg-hi:#8EB69B;--pg-dot:#8EB69B;--pg-edge:#8EB69B;--pg-cta:#8EB69B;--pg-cta-ink:#051F20;}
+html[data-hd-palette="forest"][data-hd-mode="dark"]{--pg-bg:#051F20;--pg-panel:#0B2B26;--pg-ink:#DAF1DE;--pg-muted:#8EB69B;--pg-accent:#8EB69B;--pg-band:#8EB69B;--pg-band-ink:#051F20;}
+html[data-hd-palette="mono"]{--pg-bg:#F2F2F2;--pg-panel:#FFFFFF;--pg-ink:#0B0B0B;--pg-muted:#6B6B6B;--pg-accent:#1A1A1A;--pg-band:#1A1A1A;--pg-band-ink:#FFFFFF;--pg-hero:#0B0B0B;--pg-deep:#1A1A1A;--pg-mid:#333333;--pg-soft:#9A9A9A;--pg-nav:#FFFFFF;--pg-hi:#D9D9D9;--pg-dot:#D9D9D9;--pg-edge:#9A9A9A;--pg-cta:#D9D9D9;--pg-cta-ink:#0B0B0B;}
+html[data-hd-palette="mono"][data-hd-mode="dark"]{--pg-bg:#0B0B0B;--pg-panel:#1A1A1A;--pg-ink:#FFFFFF;--pg-muted:#9A9A9A;--pg-accent:#D9D9D9;--pg-band:#D9D9D9;--pg-band-ink:#0B0B0B;}
+html[data-hd-palette="crimson"]{--pg-bg:#FFF1EA;--pg-panel:#FFFFFF;--pg-ink:#3A0010;--pg-muted:#881144;--pg-accent:#881144;--pg-band:#881144;--pg-band-ink:#FFFFFF;--pg-hero:#1E0008;--pg-deep:#3A0014;--pg-mid:#4A0A22;--pg-soft:#FF9CC9;--pg-nav:#FFE4D8;--pg-hi:#FF69B4;--pg-dot:#FF69B4;--pg-edge:#FF9CC9;--pg-cta:#FF69B4;--pg-cta-ink:#3A0010;}
+html[data-hd-palette="crimson"][data-hd-mode="dark"]{--pg-bg:#1E0008;--pg-panel:#2E0512;--pg-ink:#FFE4D8;--pg-muted:#FF9CC9;--pg-accent:#FF69B4;--pg-band:#FF69B4;--pg-band-ink:#3A0010;}
+body{margin:0;background:var(--pg-bg)}
+a{color:var(--pg-accent)}a:hover{color:var(--pg-accent-h)}
+html[data-hd-mode="dark"] .hd-foot-logo{content:url(assets/logo/hd-bizflow-white.svg)}
+.hero-glow .hd-applink:hover,.hero-glow .hd-applink:focus-visible{color:var(--pg-hi)}
 .hero-glow{background:url(assets/logo/hd-bizflow-symbol.svg) no-repeat right -60px top 40px/620px auto}
 @media (max-width:760px){.hero-glow{background-image:none}}
 @media (prefers-reduced-motion: reduce){.hd-track{transition:none!important}}
@@ -35,7 +57,7 @@ a{color:#087EF0}a:hover{color:#0A5FB8}
 .hd-icon img{display:block;width:52px;height:52px;border-radius:12px}
 .hd-icon.is-on{border-color:var(--c);transform:translateY(-4px)}
 .hd-dot{width:28px;height:28px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.hd-dot span{display:block;height:8px;width:8px;border-radius:999px;background:#4F7BA6;transition:all .3s}
+.hd-dot span{display:block;height:8px;width:8px;border-radius:999px;background:var(--pg-edge);transition:all .3s}
 .hd-dot.is-on span{width:26px;background:var(--c)}
 .hd-icon:focus-visible,.hd-dot:focus-visible,a:focus-visible{outline:3px solid #35C8CF;outline-offset:2px}
 html{scroll-behavior:smooth}
@@ -44,10 +66,10 @@ html{scroll-behavior:smooth}
 .hd-gal-view{overflow:hidden;border-radius:24px}
 .hd-gal-track{display:flex;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
 .hd-gal-track img{flex:0 0 100%;width:100%;height:350px;object-fit:cover;object-position:top center;display:block}
-.hd-gal-cap{margin:0;min-height:36px;font-size:13px;line-height:1.4;color:#475569;text-align:center}
+.hd-gal-cap{margin:0;min-height:36px;font-size:13px;line-height:1.4;color:var(--pg-muted);text-align:center}
 .hd-gal-dots{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
 .hd-gdot{width:28px;height:28px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.hd-gdot span{display:block;height:7px;width:7px;border-radius:999px;background:#C3D2E3;transition:all .3s}
+.hd-gdot span{display:block;height:7px;width:7px;border-radius:999px;background:var(--pg-gdot);transition:all .3s}
 .hd-gdot.is-on span{width:22px;background:var(--c)}
 .hd-gdot:focus-visible{outline:3px solid #087EF0;outline-offset:1px}
 @media (prefers-reduced-motion: reduce){.hd-gal-track{transition:none}}
@@ -55,36 +77,39 @@ html{scroll-behavior:smooth}
 .hd-round{flex-shrink:0;width:56px;height:56px;border-radius:14px;border:0;background:var(--bg);color:#06213A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,filter .2s}
 .hd-round:hover{transform:translateY(-2px);filter:brightness(1.08);color:#06213A}
 .hd-round:focus-visible,.hd-send:focus-visible,.hd-x:focus-visible,.hd-chip input:focus-visible+.hd-chip-box{outline:3px solid #087EF0;outline-offset:2px}
-.hd-dialog{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);color:#123B65;font-family:'HD Flow Sans',system-ui,sans-serif;box-shadow:0 30px 80px rgba(3,18,38,.35)}
+.hd-dialog{border:0;border-radius:22px;padding:0;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--pg-panel);color:var(--pg-ink);font-family:'HD Flow Sans',system-ui,sans-serif;box-shadow:0 30px 80px rgba(3,18,38,.35)}
 .hd-dialog::backdrop{background:rgba(9,25,44,.6)}
 .hd-dialog form{padding:24px;display:flex;flex-direction:column;gap:16px}
 .hd-dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hd-dlg-head h2{margin:0;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:24px}
-.hd-x{width:44px;height:44px;border-radius:12px;border:1px solid #DCE5EF;background:#fff;font-size:26px;line-height:1;color:#475569;cursor:pointer}
+.hd-dlg-head h2{margin:0;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:24px}
+.hd-x{width:44px;height:44px;border-radius:12px;border:1px solid var(--pg-line);background:var(--pg-panel);font-size:26px;line-height:1;color:var(--pg-muted);cursor:pointer}
 .hd-dialog fieldset{border:0;margin:0;padding:0}
 .hd-dialog legend{padding:0;margin-bottom:10px;font-weight:700;font-size:16px}
-.hd-dialog legend span{font-weight:400;color:#64748B;font-size:14px}
+.hd-dialog legend span{font-weight:400;color:var(--pg-faint);font-size:14px}
 .hd-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
-.hd-chip{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #DCE5EF;border-radius:14px;cursor:pointer;min-height:44px}
+.hd-chip{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--pg-line);border-radius:14px;cursor:pointer;min-height:44px}
 .hd-chip input{position:absolute;opacity:0;width:1px;height:1px}
-.hd-chip-box{flex-shrink:0;width:22px;height:22px;border-radius:7px;border:2px solid #9FB3C8;display:flex;align-items:center;justify-content:center}
-.hd-chip strong{display:block;font-size:15px}.hd-chip small{display:block;font-size:13px;color:#64748B}
-.hd-chip:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
+.hd-chip-box{flex-shrink:0;width:22px;height:22px;border-radius:7px;border:2px solid var(--pg-box);display:flex;align-items:center;justify-content:center}
+.hd-chip strong{display:block;font-size:15px}.hd-chip small{display:block;font-size:13px;color:var(--pg-faint)}
+.hd-chip:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--pg-panel))}
 .hd-chip input:checked+.hd-chip-box{background:var(--c);border-color:var(--c)}
 .hd-chip input:checked+.hd-chip-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .hd-err{margin:-6px 0 0;color:#B91C1C;font-size:14px;font-weight:500}
-.hd-preview-wrap{background:#F5F7FA;border-radius:14px;padding:12px 14px}
-.hd-preview-label{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#64748B;font-weight:700}
+.hd-preview-wrap{background:var(--pg-bg);border-radius:14px;padding:12px 14px}
+.hd-preview-label{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pg-faint);font-weight:700}
 .hd-preview{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
-.hd-send{border:0;border-radius:12px;background:#087EF0;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px 20px;cursor:pointer}
-.hd-send:hover{background:#0A6FD6}
-.hd-note{margin:-4px 0 0;font-size:13px;color:#64748B;text-align:center}
-.hd-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#123B65;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);text-align:center;transition:all .3s;z-index:10}
+.hd-send{border:0;border-radius:12px;background:var(--pg-band);color:var(--pg-band-ink);font:inherit;font-weight:700;font-size:16px;padding:15px 20px;cursor:pointer}
+.hd-send:hover{background:var(--pg-band-h)}
+.hd-sendrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hd-via{background:var(--v);color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;font-size:15px;min-height:64px}
+.hd-via:hover{background:var(--v);filter:brightness(.92)}
+.hd-note{margin:-4px 0 0;font-size:13px;color:var(--pg-faint);text-align:center}
+.hd-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--pg-deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);text-align:center;transition:all .3s;z-index:10}
 .hd-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:420px){.hd-cta-main{padding:16px 16px!important;font-size:15px!important;flex:1 1 auto;justify-content:center}.hd-round{width:52px;height:56px}.hd-cta-row{width:100%}}
-.hd-top{position:fixed;right:21px;bottom:calc(88px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:#123B65;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(3,18,38,.35);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:9}
+.hd-top{position:fixed;right:21px;bottom:calc(88px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:var(--pg-deep);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(3,18,38,.35);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:9}
 .hd-top.show{opacity:1;transform:none;pointer-events:auto}
-.hd-top:hover{background:#087EF0;color:#fff}
+.hd-top:hover{background:var(--pg-band);color:#fff}
 .hd-top:focus-visible{outline:3px solid #35C8CF;outline-offset:2px}
 sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:700}
 .hd-promo{border:0;padding:0;background:transparent;max-width:min(520px,calc(100% - 24px));width:100%;overflow:visible;color:#fff;font-family:'HD Flow Sans',system-ui,sans-serif}
@@ -104,17 +129,17 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 .pm-x:focus-visible,.pm-cta:focus-visible,.pm-call:focus-visible{outline:3px solid #FBBF24;outline-offset:3px}
 .pm-body{position:relative;z-index:2}
 .pm-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(90deg,#FBBF24,#F59E0B);color:#3B2300;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 20px rgba(251,191,36,.35)}
-.pm-title{margin:18px 0 4px;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.15}
+.pm-title{margin:18px 0 4px;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.15}
 .pm-big{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px}
-.pm-num{font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(84px,24vw,120px);line-height:.9;background:linear-gradient(180deg,#FFFFFF 10%,#7FE3E8 55%,#087EF0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(53,200,207,.5));animation:pmPop 2.4s ease-in-out infinite}
+.pm-num{font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(84px,24vw,120px);line-height:.9;background:linear-gradient(180deg,#FFFFFF 10%,#7FE3E8 55%,#087EF0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(53,200,207,.5));animation:pmPop 2.4s ease-in-out infinite}
 @keyframes pmPop{50%{transform:scale(1.06)}}
 .pm-numlab{text-align:left;font-size:17px;font-weight:700;line-height:1.3}
 .pm-numlab span{display:block;font-weight:400;font-size:14px;color:#B9D3EC}
 .pm-date{margin:14px auto 0;display:inline-block;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px dashed rgba(127,227,232,.6);font-size:15px}
-.pm-date b{color:#7FE3E8;font-family:'HD Flow Mono',monospace;font-weight:500;font-size:17px}
+.pm-date b{color:#7FE3E8;font-family:'HD Flow Sans',sans-serif;font-weight:500;font-size:17px}
 .pm-cd{display:flex;justify-content:center;gap:8px;margin:18px 0 0}
 .pm-cd div{min-width:62px;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-.pm-cd b{display:block;font-family:'HD Flow Mono',monospace;font-weight:500;font-size:24px}
+.pm-cd b{display:block;font-family:'HD Flow Sans',sans-serif;font-variant-numeric:tabular-nums;font-weight:500;font-size:24px}
 .pm-cd span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B9D3EC}
 .pm-today{margin:18px 0 0;font-size:18px;font-weight:700;color:#FDE68A}
 .pm-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
@@ -123,43 +148,124 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 .pm-call{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:15px 20px;min-height:52px;border:1.5px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:700}
 .pm-call:hover{color:#fff;background:rgba(255,255,255,.1)}
 .pm-foot{margin:16px 0 0;font-size:12px;color:#8FB0CF}
+@media (max-width:420px){.pm-card{padding:62px 16px 22px}.pm-badge{letter-spacing:.02em;font-size:11px;padding:7px 12px;white-space:nowrap}.pm-cd{gap:6px}.pm-cd div{flex:1 1 0;min-width:0;padding:8px 2px}.pm-cd b{font-size:21px}.pm-cd span{letter-spacing:.02em;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.hd-promo[open],.pm-ring,.pm-beam,.pm-spark,.pm-num,.pm-cta{animation:none}}
 </style>
+<style id="hd-season-css">
+/* HD BizFlow seasonal appearance — landing only, no changes to product apps. */
+[hidden]{display:none!important}
+/* Nút Core nhỏ ở góc phải header. Màu, Sáng/Tối, Noel/Tết do Core quyết định (sau đăng nhập), khách không còn nút chỉnh. */
+.hd-navlinks{margin-left:auto;}
+.hd-core-btn{display:inline-flex;align-items:center;gap:6px;flex:none;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 12px;min-height:36px;border-radius:999px;border:1px solid #ffffff73;background:#ffffff12;}
+.hd-core-btn:hover{background:#ffffff29;}
+.hd-core-btn:focus-visible{outline:3px solid #f8dc8c;outline-offset:3px;}
+.hero-glow{position:relative;isolation:isolate;overflow:hidden;}
+.hero-glow>div:not(#hd-season-snow){position:relative;z-index:1;}
+.hd-season-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 0 0;padding:14px clamp(16px,3vw,28px);border:1px solid #ffffff35;border-radius:22px;background:#ffffff0d;overflow:hidden;}
+.hd-season-copy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;}
+.hd-season-kicker{font-family:'HD Flow Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:#ffdf9b;}
+.hd-season-copy strong{font-family:'HD Flow Sans',sans-serif;font-size:clamp(23px,3.5vw,38px);line-height:1.16;color:#fff;}
+.hd-season-copy>span:last-child{font-size:14px;color:#fff5dd;line-height:1.5;}
+.hd-season-art{display:block;width:min(42%,350px);height:auto;flex:none;}
+html[data-hd-season] .hd-hero-content{padding-top:36px!important;}
+#hd-season-snow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.hd-snowflake{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--opacity);animation:hdSnowFall var(--duration) linear var(--delay) infinite;box-shadow:0 0 5px #e9f7ff80;}
+@keyframes hdSnowFall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(var(--drift),var(--fall),0)}}
+html[data-hd-season="noel"]{--hd-season-bg:#f1f7f3;--hd-season-ink:#204534;--hd-season-accent:#176048;--hd-season-line:#d6e6da;--hd-season-panel:#fff;--hd-season-dark:#124735;--hd-season-mid:#246349;--hd-season-bright:#176048;--hd-season-gold:#f6d99c;}
+html[data-hd-season="tet"]{--hd-season-bg:#fff5e4;--hd-season-ink:#68252b;--hd-season-accent:#a82a39;--hd-season-line:#f0d5a7;--hd-season-panel:#fffdf7;--hd-season-dark:#a12b39;--hd-season-mid:#b63b45;--hd-season-bright:#a72c3c;--hd-season-gold:#ffdc85;}
+html[data-hd-season="noel"] .hero-glow{background:radial-gradient(ellipse at 85% 15%,#286c54,transparent 55%),linear-gradient(135deg,#0a3026,#12533e 65%,#1f6550)!important;}
+html[data-hd-season="tet"] .hero-glow{background:radial-gradient(ellipse at 90% 10%,#d85a43,transparent 60%),linear-gradient(135deg,#8d1d35,#b5283c 60%,#c64a32)!important;}
+html[data-hd-season] body,html[data-hd-season] #hd-landing{background:var(--hd-season-bg)!important;color:var(--hd-season-ink)!important;}
+html[data-hd-season] .hero-glow nav a[href^="#"]:not(:first-child){color:#fff5e5!important;}
+html[data-hd-season] .hero-glow nav a[href="#lien-he"]:not(:first-child){color:var(--hd-season-dark)!important;}
+html[data-hd-season] .hero-glow [style*="color:var(--pg-soft)"],html[data-hd-season] #nen-tang [style*="color:var(--pg-soft)"]{color:#fff2de!important;}
+html[data-hd-season] .hero-glow [style*="color:var(--pg-hi)"],html[data-hd-season] #nen-tang [style*="color:var(--pg-hi)"]{color:var(--hd-season-gold)!important;}
+html[data-hd-season] .hero-glow .hd-cta-main{background:var(--hd-season-bright)!important;border:1px solid #ffffff60!important;}
+html[data-hd-season="tet"] .hero-glow .hd-cta-main{background:#ffda80!important;color:#74222c!important;}
+html[data-hd-season] #san-pham article,html[data-hd-season] #goi-dich-vu [style*="background:var(--pg-panel)"],html[data-hd-season] #ve-chung-toi>div{background:var(--hd-season-panel)!important;border-color:var(--hd-season-line)!important;}
+html[data-hd-season] #ve-chung-toi [style*="background:var(--pg-bg)"]{background:var(--hd-season-bg)!important;}
+html[data-hd-season] #nen-tang>div{background:var(--hd-season-dark)!important;}
+html[data-hd-season] #nen-tang [style*="background:var(--pg-mid)"]{background:var(--hd-season-mid)!important;}
+html[data-hd-season] #lien-he>div{background:var(--hd-season-bright)!important;}
+html[data-hd-season] #hd-landing section [style*="color:var(--pg-accent)"]:not([style*="background"]){color:var(--hd-season-accent)!important;}
+html[data-hd-season] #hd-landing footer{border-color:var(--hd-season-line)!important;}
+html[data-hd-season] #hd-landing .hd-applink:hover{color:var(--hd-season-accent);}
+html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
+@media(max-width:760px){
+ .hero-glow nav{gap:12px!important;padding-bottom:16px!important;}
+ .hd-core-btn{order:1;margin-left:auto;}
+ .hd-navlinks{order:2;flex:1 1 100%;margin-left:0;gap:12px!important;font-size:13px!important;}
+ .hd-season-banner{gap:8px;padding:14px 12px;}
+ .hd-season-art{width:40%;}
+ .hd-season-copy>span:last-child{font-size:12px;}
+ html[data-hd-season] .hd-hero-content{padding-top:26px!important;}
+}
+@media(max-width:420px){.hd-season-banner{flex-direction:column;align-items:flex-start;}.hd-season-art{width:100%;max-width:280px;align-self:center;}.hd-season-copy strong{font-size:24px;}.hd-season-kicker{font-size:10px;}}
+@media(prefers-reduced-motion:reduce){.hd-snowflake{animation:none;top:var(--still);}}
+</style>
+<script>(function(){try{var a={};try{a=JSON.parse(localStorage.getItem('hd-bizflow-page.appearance')||'{}')||{}}catch(e){}var k=a.palette||'auto',m=a.mode||'auto',r=document.documentElement;if(k==='auto')k=Date.now()<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';if(k==='noel'||k==='tet')r.dataset.hdSeason=k;else{if(['slate','blossom','violet','lagoon','forest','mono','crimson'].indexOf(k)>=0)r.dataset.hdPalette=k;if(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.hdMode='dark';}}catch(e){}})();</script>
 </head>
 <body id="top">
-<div style="font-family:'HD Flow Sans',system-ui,sans-serif;color:#123B65;background:#F5F7FA;width:100%;line-height:1.5">
+<div id="hd-landing" style="font-family:'HD Flow Sans',system-ui,sans-serif;color:var(--pg-ink);background:var(--pg-bg);width:100%;line-height:1.5">
 
 <!-- HERO -->
-<header class="hero-glow" style="background-color:#0E2F52;color:#FFFFFF;padding:0 24px 88px">
+<header class="hero-glow" style="background-color:var(--pg-hero);color:#FFFFFF;padding:0 24px 88px">
+  <div id="hd-season-snow" aria-hidden="true" hidden></div>
   <div style="max-width:1200px;margin:0 auto">
     <nav aria-label="Điều hướng chính" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 0">
       <a href="#top" style="display:flex"><img src="assets/logo/hd-bizflow-white.svg" alt="HD BizFlow" style="height:44px;width:auto"></a>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500">
-        <a href="#san-pham" style="color:#DCEBFA;text-decoration:none">Sản phẩm</a>
-        <a href="#nen-tang" style="color:#DCEBFA;text-decoration:none">Nền tảng</a>
-        <a href="#goi-dich-vu" style="color:#DCEBFA;text-decoration:none">Gói dịch vụ</a>
-        <a href="#ve-chung-toi" style="color:#DCEBFA;text-decoration:none">Về chúng tôi</a>
-        <a href="#lien-he" style="background:#FFFFFF;color:#0E2F52;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px">Nhận demo</a>
+      <div class="hd-navlinks" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500">
+        <a href="#san-pham" style="color:var(--pg-nav);text-decoration:none">Sản phẩm</a>
+        <a href="#nen-tang" style="color:var(--pg-nav);text-decoration:none">Nền tảng</a>
+        <a href="#goi-dich-vu" style="color:var(--pg-nav);text-decoration:none">Gói dịch vụ</a>
+        <a href="#ve-chung-toi" style="color:var(--pg-nav);text-decoration:none">Về chúng tôi</a>
+        <a href="#lien-he" style="background:#FFFFFF;color:var(--pg-hero);text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px">Nhận demo</a>
       </div>
+      <a href="/core/" class="hd-core-btn" title="HD BizFlow Core: đăng nhập quản trị (giao diện trang, bảng giá, thuê bao)" aria-label="Đăng nhập HD BizFlow Core"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Core</a>
     </nav>
+    <div class="hd-season-banner" id="hd-noel-banner" hidden>
+      <div class="hd-season-copy"><span class="hd-season-kicker">MERRY CHRISTMAS</span><strong>Giáng sinh an lành</strong><span>HD BizFlow chúc bạn một mùa lễ hội ấm áp và hạnh phúc.</span></div>
+      <svg class="hd-season-art" viewBox="0 0 410 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="hd-tree" x2="0" y2="1"><stop stop-color="#41b87a"/><stop offset="1" stop-color="#0a6748"/></linearGradient><linearGradient id="hd-santa" x2="1" y2="1"><stop stop-color="#f35c60"/><stop offset="1" stop-color="#b51e35"/></linearGradient></defs>
+        <path d="M4 140Q80 119 155 137T300 133T406 136V155H4Z" fill="#eaf7ff" opacity=".96"/>
+        <g fill="#fff" opacity=".8"><circle cx="35" cy="30" r="2"/><circle cx="187" cy="20" r="3"/><circle cx="300" cy="13" r="2"/><circle cx="381" cy="38" r="3"/><circle cx="220" cy="67" r="2"/><path d="M59 15v14m-7-7h14M357 8v16m-8-8h16M191 90v12m-6-6h12" stroke="#fff" stroke-width="2"/></g>
+        <g transform="translate(12 2)"><rect x="90" y="117" width="16" height="28" rx="4" fill="#985c35"/><path d="M98 15 54 68h18l-38 43h24l-35 28h150l-35-28h24l-38-43h18Z" fill="url(#hd-tree)" stroke="#65c98e" stroke-width="1.5"/><path d="M65 73Q94 91 135 75M48 112q54 24 99-1" fill="none" stroke="#f3ce78" stroke-width="3.5" stroke-linecap="round"/><path d="m98 2 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffda79"/><g fill="#ed626d"><circle cx="78" cy="57" r="5"/><circle cx="123" cy="93" r="5"/><circle cx="70" cy="119" r="5"/></g><g fill="#fff4cb"><circle cx="114" cy="54" r="4"/><circle cx="83" cy="94" r="5"/><circle cx="133" cy="124" r="4"/></g></g>
+        <g transform="translate(227 10)"><path d="M28 141v-19h24v19m27 0v-19h24v19" fill="#243043" stroke="#243043" stroke-width="8" stroke-linecap="round"/><path d="M19 111Q8 66 64 68q54 0 47 43l-8 16H27Z" fill="url(#hd-santa)"/><path d="M24 111h82" stroke="#29303c" stroke-width="12"/><rect x="58" y="105" width="17" height="13" rx="2" fill="#f6d47c"/><rect x="63" y="109" width="7" height="5" fill="#29303c"/><path d="M24 83 8 105M104 82l20-21" stroke="#d92e43" stroke-width="19" stroke-linecap="round"/><path d="M7 105l-5 6M123 60l5-9" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="64" cy="48" r="31" fill="#ffceaf"/><path d="M33 47Q29 81 64 91q35-10 31-44-9 11-17 7-8 11-14 8-10-10-16-8-7 2-15-7" fill="#fff"/><circle cx="53" cy="45" r="3" fill="#30333f"/><circle cx="76" cy="45" r="3" fill="#30333f"/><circle cx="65" cy="53" r="5" fill="#ee9b88"/><path d="M58 67q7 7 14 0" fill="none" stroke="#c64a50" stroke-width="2" stroke-linecap="round"/><path d="M32 34Q34 3 66 4q30 0 40 24L84 20 94 36Z" fill="url(#hd-santa)"/><rect x="29" y="29" width="68" height="13" rx="6.5" fill="#fff"/><circle cx="105" cy="28" r="9" fill="#fff"/></g>
+        <g transform="translate(154 110)"><rect width="40" height="36" rx="3" fill="#c92d4a"/><path d="M20 0v36M0 12h40" stroke="#ffd67d" stroke-width="6"/><path d="M20 0q-22-20-14-3 7 5 14 3q22-20 14-3-7 5-14 3" fill="none" stroke="#ffd67d" stroke-width="3"/></g><g transform="translate(359 117)"><rect width="34" height="30" rx="3" fill="#eac06b"/><path d="M17 0v30M0 10h34" stroke="#b92c45" stroke-width="5"/></g>
+      </svg>
+    </div>
+    <div class="hd-season-banner" id="hd-tet-banner" hidden>
+      <div class="hd-season-copy"><span class="hd-season-kicker">XUÂN ĐINH MÙI · 2027</span><strong>Chúc mừng năm mới!</strong><span>Chúc quý khách an khang, thịnh vượng và kinh doanh phát đạt.</span></div>
+      <svg class="hd-season-art" viewBox="0 0 410 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><radialGradient id="hd-lantern"><stop stop-color="#ffb64a"/><stop offset="1" stop-color="#ca2439"/></radialGradient><g id="hd-mai"><g fill="#ffd96a"><ellipse cy="-8" rx="6" ry="9"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-8" rx="6" ry="9" transform="rotate(288)"/></g><circle r="4" fill="#dc7832"/></g></defs>
+        <g stroke="#e5a45f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M4 12q71 11 143 96M22 18 30 78M55 34l58-13M92 66l-5 53M410 5q-86 14-138 85M372 24l-4 49M340 41l-58-21"/></g>
+        <g><use href="#hd-mai" x="28" y="70"/><use href="#hd-mai" x="58" y="35"/><use href="#hd-mai" x="113" y="20"/><use href="#hd-mai" x="92" y="112"/><use href="#hd-mai" x="142" y="102"/><use href="#hd-mai" x="370" y="70"/><use href="#hd-mai" x="339" y="39"/><use href="#hd-mai" x="282" y="20"/><use href="#hd-mai" x="277" y="85"/></g>
+        <g transform="translate(161 0)"><path d="M23 0v24" stroke="#f8d585" stroke-width="2"/><ellipse cx="23" cy="54" rx="31" ry="27" fill="url(#hd-lantern)" stroke="#ffcf75" stroke-width="2"/><ellipse cx="23" cy="54" rx="15" ry="27" fill="none" stroke="#ffd388" stroke-width="1.5"/><path d="M23 28v52M8 24h30M8 83h30M23 84v24m-5-17v16m10-16v16" stroke="#f9d077" stroke-width="3" stroke-linecap="round"/></g>
+        <g transform="translate(230 17) scale(.8)"><path d="M23 0v24" stroke="#f8d585" stroke-width="2"/><ellipse cx="23" cy="54" rx="31" ry="27" fill="url(#hd-lantern)" stroke="#ffcf75" stroke-width="2"/><ellipse cx="23" cy="54" rx="15" ry="27" fill="none" stroke="#ffd388" stroke-width="1.5"/><path d="M23 28v52M8 24h30M8 83h30M23 84v24m-5-17v16m10-16v16" stroke="#f9d077" stroke-width="3" stroke-linecap="round"/></g>
+        <g transform="translate(54 102) rotate(-12)"><rect width="48" height="56" rx="5" fill="#d82f42" stroke="#ffd679" stroke-width="2"/><path d="M1 1 24 20 47 1" fill="none" stroke="#ffd679" stroke-width="2"/><circle cx="24" cy="33" r="10" fill="#ffd679"/><path d="M24 27v12m-6-6h12" stroke="#d82f42" stroke-width="2"/></g>
+        <g transform="translate(326 104) rotate(13)"><rect width="45" height="52" rx="5" fill="#d82f42" stroke="#ffd679" stroke-width="2"/><path d="M1 1 22 19 44 1" fill="none" stroke="#ffd679" stroke-width="2"/><circle cx="22" cy="33" r="9" fill="#ffd679"/><path d="M22 27v12m-6-6h12" stroke="#d82f42" stroke-width="2"/></g>
+        <g fill="#ffd679" opacity=".9"><path d="m124 25 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="m307 91 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="15" cy="118" r="3"/><circle cx="399" cy="91" r="3"/><circle cx="145" cy="135" r="3"/></g>
+        <text x="213" y="146" font-family="system-ui,sans-serif" font-size="41" font-weight="800" text-anchor="middle" fill="#ffdc85">2027</text>
+      </svg>
+    </div>
 
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:64px">
+    <div class="hd-hero-content" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:64px">
       <div style="flex:1 1 520px;min-width:0">
-        <p style="margin:0 0 20px;display:inline-flex;align-items:center;gap:10px;font-family:'HD Flow Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7FE3E8">
-          <span style="width:8px;height:8px;border-radius:50%;background:#35C8CF"></span>Smart Business Solutions · Sắp ra mắt
+        <p style="margin:0 0 20px;display:inline-flex;align-items:center;gap:10px;font-family:'HD Flow Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-hi)">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--pg-dot)"></span>Smart Business Solutions · Sắp ra mắt
         </p>
-        <h1 style="margin:0;font-family:'HD Flow Display','HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(40px,5.2vw,68px);line-height:1.08;letter-spacing:-.01em">Một hệ sinh thái.<br>Mọi mô hình kinh doanh.</h1>
-        <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#C6DFF2;max-width:560px">HD BizFlow gom bán hàng, kho, công nợ, đội xe và nhân sự vào cùng một nền tảng — trực quan, dễ dùng trên điện thoại, máy tính bảng và laptop.</p>
+        <h1 style="margin:0;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(40px,5.2vw,68px);line-height:1.08;letter-spacing:-.01em">Một hệ sinh thái.<br>Mọi mô hình kinh doanh.</h1>
+        <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:var(--pg-soft);max-width:560px">HD BizFlow gom bán hàng, kho, công nợ, đội xe, nhân sự và sân thể thao vào cùng một nền tảng — trực quan, dễ dùng trên điện thoại, máy tính bảng và laptop.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
           <div class="hd-cta-row">
-          <span class="hd-cta-main" style="background:#087EF0;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;border:0;font-family:inherit;cursor:default">
+          <span class="hd-cta-main" style="background:var(--pg-cta);color:var(--pg-cta-ink);text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;border:0;font-family:inherit;cursor:default">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
             Nhận demo &amp; tư vấn
           </span>
           <a href="tel:0907704429" class="hd-round" style="--bg:#22C55E" aria-label="Gọi điện 0907.704.429" title="Gọi 0907.704.429"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
           <button type="button" class="hd-round" style="--bg:#35C8CF" aria-label="Nhắn tin tư vấn qua Zalo" title="Nhắn tin qua Zalo" data-open-msg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/><path d="M8 10h8M8 14h5"/></svg></button>
           </div>
-          <a href="#san-pham" style="border:1.5px solid #4F7BA6;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px">Xem 4 sản phẩm</a>
+          <a href="#san-pham" style="border:1.5px solid var(--pg-edge);color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 28px;border-radius:12px">Xem 5 sản phẩm</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:44px">
           
@@ -167,6 +273,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
             <button type="button" class="hd-pick hd-icon" data-i="1" style="--c:#C08552" aria-label="Xem giao diện HD Coffee" aria-pressed="false"><img src="assets/logo/hd-coffee-icon.svg" alt="" width="52" height="52"></button>
             <button type="button" class="hd-pick hd-icon" data-i="2" style="--c:#10B981" aria-label="Xem giao diện HD Fleet" aria-pressed="false"><img src="assets/logo/hd-fleet-icon.svg" alt="" width="52" height="52"></button>
             <button type="button" class="hd-pick hd-icon" data-i="3" style="--c:#F472B6" aria-label="Xem giao diện HD Employees" aria-pressed="false"><img src="assets/logo/hd-employees-icon.svg" alt="" width="52" height="52"></button>
+            <button type="button" class="hd-pick hd-icon" data-i="4" style="--c:#1976D2" aria-label="Xem giao diện HD SportHub" aria-pressed="false"><img src="assets/logo/hd-sporthub-icon.svg" alt="" width="52" height="52"></button>
         </div>
       </div>
 
@@ -180,16 +287,18 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
                 <img src="assets/screens/coffee.jpg" alt="Ảnh màn hình HD Coffee: Tổng quan quán" draggable="false" loading="lazy" style="flex:0 0 100%;width:100%;height:400px;object-fit:cover;object-position:top center;display:block">
                 <img src="assets/screens/fleet.jpg" alt="Ảnh màn hình HD Fleet: Hồ sơ tài xế &amp; phương tiện" draggable="false" loading="lazy" style="flex:0 0 100%;width:100%;height:400px;object-fit:cover;object-position:top center;display:block">
                 <img src="assets/screens/employees.jpg" alt="Ảnh màn hình HD Employees: Chấm công &amp; tính lương" draggable="false" loading="lazy" style="flex:0 0 100%;width:100%;height:400px;object-fit:cover;object-position:top center;display:block">
+                <img src="assets/screens/sporthub-calendar.jpg" alt="Ảnh màn hình HD SportHub: Lịch sân &amp; đặt sân" draggable="false" loading="lazy" style="flex:0 0 100%;width:100%;height:400px;object-fit:cover;object-position:top center;display:block">
             </div>
           </div>
         </div>
-        <p aria-live="polite" style="margin:0;font-size:15px;color:#C6DFF2;text-align:center"><strong id="hd-cap-name" style="color:#FFFFFF;font-weight:700">HD Retail</strong> · <span id="hd-cap-text">Trang chủ cửa hàng</span></p>
+        <p aria-live="polite" style="margin:0;font-size:15px;color:var(--pg-soft);text-align:center"><strong style="color:#FFFFFF;font-weight:700"><a id="hd-cap-name" class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail</a></strong> · <span id="hd-cap-text">Trang chủ cửa hàng</span></p>
         <div style="display:flex;gap:6px">
           
             <button type="button" class="hd-pick hd-dot is-on" data-i="0" style="--c:#22C55E" aria-label="Màn hình HD Retail"><span></span></button>
             <button type="button" class="hd-pick hd-dot" data-i="1" style="--c:#C08552" aria-label="Màn hình HD Coffee"><span></span></button>
             <button type="button" class="hd-pick hd-dot" data-i="2" style="--c:#10B981" aria-label="Màn hình HD Fleet"><span></span></button>
             <button type="button" class="hd-pick hd-dot" data-i="3" style="--c:#F472B6" aria-label="Màn hình HD Employees"><span></span></button>
+            <button type="button" class="hd-pick hd-dot" data-i="4" style="--c:#1976D2" aria-label="Màn hình HD SportHub"><span></span></button>
         </div>
       </div>
     </div>
@@ -199,28 +308,28 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 <!-- PRODUCTS -->
 <section id="san-pham" style="padding:96px 24px 40px">
   <div style="max-width:1200px;margin:0 auto">
-    <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#087EF0">Bốn sản phẩm · một hệ sinh thái</p>
-    <h2 style="margin:10px 0 14px;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.15">Chọn đúng công cụ cho mô hình của bạn</h2>
-    <p style="margin:0 0 48px;font-size:17px;color:#475569;max-width:680px">Mỗi sản phẩm được thiết kế riêng cho một ngành, cùng chung ngôn ngữ giao diện, cùng cách đăng nhập và cùng chuẩn bảo mật.</p>
+    <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-accent)">Năm sản phẩm · một hệ sinh thái</p>
+    <h2 style="margin:10px 0 14px;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.15">Chọn đúng công cụ cho mô hình của bạn</h2>
+    <p style="margin:0 0 48px;font-size:17px;color:var(--pg-muted);max-width:680px">Mỗi sản phẩm được thiết kế riêng cho một ngành, cùng chung ngôn ngữ giao diện, cùng cách đăng nhập và cùng chuẩn bảo mật.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:24px">
       <!-- Retail -->
-      <article style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <article style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
         <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px;align-self:stretch">
         <div style="display:flex;align-items:center;gap:16px">
           <img src="assets/logo/hd-retail-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px">
-          <div><h3 style="margin:0;font-size:24px;font-weight:700">HD Retail<sup class="tm">™</sup></h3><p style="margin:2px 0 0;color:#15803D;font-weight:700;font-size:15px">Phần mềm quản lý bán lẻ</p></div>
+          <div><h3 style="margin:0;font-size:24px;font-weight:700"><a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail<sup class="tm">™</sup></a></h3><p style="margin:2px 0 0;color:var(--app-retail);font-weight:700;font-size:15px">Phần mềm quản lý bán lẻ</p></div>
         </div>
-        <p style="margin:0;color:#475569;font-size:16px">Bán hàng nhanh, quản lý hàng hóa, tồn kho và công nợ hai chiều cho cửa hàng.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:16px">Bán hàng nhanh, quản lý hàng hóa, tồn kho và công nợ hai chiều cho cửa hàng.</p>
         <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:15px">
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>POS bán hàng &amp; ghi nợ</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Quy đổi thùng – lốc – chai</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Nhập hàng, kho &amp; kiểm kê</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Công nợ khách &amp; nhà cung cấp</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Giá vốn bình quân tự động</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo doanh thu, lãi gộp</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>POS bán hàng &amp; ghi nợ</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Quy đổi thùng – lốc – chai</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Nhập hàng, kho &amp; kiểm kê</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Công nợ khách &amp; nhà cung cấp</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Giá vốn bình quân tự động</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-retail);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo doanh thu, lãi gộp</li>
         </ul>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: tạp hóa · mini mart · thực phẩm, hải sản · mỹ phẩm · thời trang</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid var(--pg-line2);font-size:14px;color:var(--pg-faint)">Phù hợp: tạp hóa · mini mart · thực phẩm, hải sản · mỹ phẩm · thời trang</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#22C55E">
           <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Retail"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/retail.jpg" alt="Ảnh màn hình HD Retail: Trang chủ: bán hàng, nhập hàng, công nợ" draggable="false" loading="lazy" data-cap="Trang chủ: bán hàng, nhập hàng, công nợ"><img src="assets/screens/retail-debt.jpg" alt="Ảnh màn hình HD Retail: Công nợ, cảnh báo tồn kho, giao dịch gần đây" draggable="false" loading="lazy" data-cap="Công nợ, cảnh báo tồn kho, giao dịch gần đây"><img src="assets/screens/retail-menu.jpg" alt="Ảnh màn hình HD Retail: Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng" draggable="false" loading="lazy" data-cap="Menu đầy đủ: kho, lô &amp; hạn dùng, trả hàng"></div></div></div>
@@ -230,22 +339,22 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
       </article>
 
       <!-- Coffee -->
-      <article style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <article style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
         <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px;align-self:stretch">
         <div style="display:flex;align-items:center;gap:16px">
           <img src="assets/logo/hd-coffee-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px">
-          <div><h3 style="margin:0;font-size:24px;font-weight:700">HD Coffee<sup class="tm">™</sup></h3><p style="margin:2px 0 0;color:#8B5A2B;font-weight:700;font-size:15px">Quản lý quán cà phê thông minh</p></div>
+          <div><h3 style="margin:0;font-size:24px;font-weight:700"><a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee<sup class="tm">™</sup></a></h3><p style="margin:2px 0 0;color:var(--app-coffee);font-weight:700;font-size:15px">Quản lý quán cà phê thông minh</p></div>
         </div>
-        <p style="margin:0;color:#475569;font-size:16px">Từ gọi món, pha chế đến thu ngân và kho nguyên liệu — chạy mượt trên mọi thiết bị trong quán.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:16px">Từ gọi món, pha chế đến thu ngân và kho nguyên liệu — chạy mượt trên mọi thiết bị trong quán.</p>
         <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:15px">
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>POS &amp; sơ đồ bàn trực quan</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Màn hình pha chế riêng</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Thực đơn, công thức, kho</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Khách hàng thân thiết</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Ca làm &amp; phân quyền vai trò</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8B5A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo món bán chạy</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>POS &amp; sơ đồ bàn trực quan</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Màn hình pha chế riêng</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Thực đơn, công thức, kho</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Khách hàng thân thiết</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Ca làm &amp; phân quyền vai trò</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-coffee);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo món bán chạy</li>
         </ul>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: quán cà phê · trà sữa · take-away · F&amp;B nhỏ và vừa</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid var(--pg-line2);font-size:14px;color:var(--pg-faint)">Phù hợp: quán cà phê · trà sữa · take-away · F&amp;B nhỏ và vừa</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#C08552">
           <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Coffee"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/coffee.jpg" alt="Ảnh màn hình HD Coffee: Tổng quan doanh thu theo ngày" draggable="false" loading="lazy" data-cap="Tổng quan doanh thu theo ngày"><img src="assets/screens/coffee-pos.jpg" alt="Ảnh màn hình HD Coffee: Bán hàng POS: chọn món, giỏ hàng, mang đi" draggable="false" loading="lazy" data-cap="Bán hàng POS: chọn món, giỏ hàng, mang đi"><img src="assets/screens/coffee-bill.jpg" alt="Ảnh màn hình HD Coffee: Chi tiết hóa đơn, in phiếu / lưu PDF" draggable="false" loading="lazy" data-cap="Chi tiết hóa đơn, in phiếu / lưu PDF"><img src="assets/screens/coffee-menu.jpg" alt="Ảnh màn hình HD Coffee: Menu: POS, sơ đồ bàn, pha chế, kho" draggable="false" loading="lazy" data-cap="Menu: POS, sơ đồ bàn, pha chế, kho"></div></div></div>
@@ -255,22 +364,22 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
       </article>
 
       <!-- Fleet -->
-      <article style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <article style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
         <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px;align-self:stretch">
         <div style="display:flex;align-items:center;gap:16px">
           <img src="assets/logo/hd-fleet-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px">
-          <div><h3 style="margin:0;font-size:24px;font-weight:700">HD Fleet<sup class="tm">™</sup></h3><p style="margin:2px 0 0;color:#047857;font-weight:700;font-size:15px">Quản lý &amp; điều phối đội xe</p></div>
+          <div><h3 style="margin:0;font-size:24px;font-weight:700"><a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet<sup class="tm">™</sup></a></h3><p style="margin:2px 0 0;color:var(--app-fleet);font-weight:700;font-size:15px">Quản lý &amp; điều phối đội xe</p></div>
         </div>
-        <p style="margin:0;color:#475569;font-size:16px">Theo dõi tài xế, phương tiện và từng cuốc xe; doanh thu, chi phí và sổ khoán rõ ràng mỗi ngày.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:16px">Theo dõi tài xế, phương tiện và từng cuốc xe; doanh thu, chi phí và sổ khoán rõ ràng mỗi ngày.</p>
         <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:15px">
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Tài xế &amp; phương tiện</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Điều phối cuốc xe</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Bảng giá &amp; tính cước</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Doanh thu &amp; chi phí</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Sổ khoán &amp; đánh giá</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo &amp; xuất Excel</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Tài xế &amp; phương tiện</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Điều phối cuốc xe</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Bảng giá &amp; tính cước</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Doanh thu &amp; chi phí</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Sổ khoán &amp; đánh giá</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-fleet);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo &amp; xuất Excel</li>
         </ul>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: taxi · xe dịch vụ · xe hợp đồng · xe công nghệ · đội xe doanh nghiệp</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid var(--pg-line2);font-size:14px;color:var(--pg-faint)">Phù hợp: taxi · xe dịch vụ · xe hợp đồng · xe công nghệ · đội xe doanh nghiệp</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#10B981">
           <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Fleet"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/fleet-overview.jpg" alt="Ảnh màn hình HD Fleet: Tổng quan: cuốc hoàn thành, doanh số, khoán" draggable="false" loading="lazy" data-cap="Tổng quan: cuốc hoàn thành, doanh số, khoán"><img src="assets/screens/fleet.jpg" alt="Ảnh màn hình HD Fleet: Hồ sơ tài xế &amp; phương tiện" draggable="false" loading="lazy" data-cap="Hồ sơ tài xế &amp; phương tiện"><img src="assets/screens/fleet-queue.jpg" alt="Ảnh màn hình HD Fleet: Hàng chờ &amp; tạo cuốc xe" draggable="false" loading="lazy" data-cap="Hàng chờ &amp; tạo cuốc xe"><img src="assets/screens/fleet-pricing.jpg" alt="Ảnh màn hình HD Fleet: Đơn giá theo km và khung giờ" draggable="false" loading="lazy" data-cap="Đơn giá theo km và khung giờ"><img src="assets/screens/fleet-booking.jpg" alt="Ảnh màn hình HD Fleet: Lịch đặt xe trước" draggable="false" loading="lazy" data-cap="Lịch đặt xe trước"></div></div></div>
@@ -280,24 +389,49 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
       </article>
 
       <!-- Employees -->
-      <article style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+      <article style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
         <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px;align-self:stretch">
         <div style="display:flex;align-items:center;gap:16px">
           <img src="assets/logo/hd-employees-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px">
-          <div><h3 style="margin:0;font-size:24px;font-weight:700">HD Employees<sup class="tm">™</sup></h3><p style="margin:2px 0 0;color:#BE185D;font-weight:700;font-size:15px">Quản trị đội ngũ toàn diện</p></div>
+          <div><h3 style="margin:0;font-size:24px;font-weight:700"><a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees<sup class="tm">™</sup></a></h3><p style="margin:2px 0 0;color:var(--app-emp);font-weight:700;font-size:15px">Quản trị đội ngũ toàn diện</p></div>
         </div>
-        <p style="margin:0;color:#475569;font-size:16px">Một nơi cho hồ sơ nhân sự, chấm công và báo cáo đội ngũ — dùng được cho mọi mô hình trong hệ sinh thái.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:16px">Một nơi cho hồ sơ nhân sự, chấm công và báo cáo đội ngũ — dùng được cho mọi mô hình trong hệ sinh thái.</p>
         <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:15px">
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BE185D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Hồ sơ nhân sự</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BE185D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Chấm công</li>
-          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BE185D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo đội ngũ</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-emp);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Hồ sơ nhân sự</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-emp);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Chấm công</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-emp);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Báo cáo đội ngũ</li>
         </ul>
-        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid #E8EEF5;font-size:14px;color:#64748B">Phù hợp: cửa hàng, quán, đội xe và doanh nghiệp có nhân viên</p>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid var(--pg-line2);font-size:14px;color:var(--pg-faint)">Phù hợp: cửa hàng, quán, đội xe và doanh nghiệp có nhân viên</p>
       </div>
         <div class="hd-gal" data-gal style="--c:#F472B6">
           <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD Employees"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/employees.jpg" alt="Ảnh màn hình HD Employees: Tổng quan lương &amp; tạm ứng tháng" draggable="false" loading="lazy" data-cap="Tổng quan lương &amp; tạm ứng tháng"><img src="assets/screens/emp-attendance.jpg" alt="Ảnh màn hình HD Employees: Chấm công theo ngày, ± phút, vắng" draggable="false" loading="lazy" data-cap="Chấm công theo ngày, ± phút, vắng"><img src="assets/screens/emp-shifts.jpg" alt="Ảnh màn hình HD Employees: Ca làm hiện tại &amp; lịch tuần" draggable="false" loading="lazy" data-cap="Ca làm hiện tại &amp; lịch tuần"><img src="assets/screens/emp-payroll.jpg" alt="Ảnh màn hình HD Employees: Bảng lương, xuất Excel" draggable="false" loading="lazy" data-cap="Bảng lương, xuất Excel"><img src="assets/screens/emp-payslip.jpg" alt="Ảnh màn hình HD Employees: Phiếu lương gửi qua Zalo" draggable="false" loading="lazy" data-cap="Phiếu lương gửi qua Zalo"><img src="assets/screens/emp-staff.jpg" alt="Ảnh màn hình HD Employees: Hồ sơ nhân viên &amp; lịch làm việc" draggable="false" loading="lazy" data-cap="Hồ sơ nhân viên &amp; lịch làm việc"><img src="assets/screens/emp-admin.jpg" alt="Ảnh màn hình HD Employees: Tài khoản &amp; phân quyền theo chức năng" draggable="false" loading="lazy" data-cap="Tài khoản &amp; phân quyền theo chức năng"></div></div></div>
           <p class="hd-gal-cap" aria-live="polite">Tổng quan lương &amp; tạm ứng tháng</p>
           <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 4 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 5 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 6 của HD Employees"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 7 của HD Employees"><span></span></button></div>
+        </div>
+      </article>
+
+      <!-- SportHub -->
+      <article style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+        <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:18px;align-self:stretch">
+        <div style="display:flex;align-items:center;gap:16px">
+          <img src="assets/logo/hd-sporthub-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px">
+          <div><h3 style="margin:0;font-size:24px;font-weight:700"><a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub<sup class="tm">™</sup></a></h3><p style="margin:2px 0 0;color:var(--app-sport);font-weight:700;font-size:15px">Quản lý sân thể thao thông minh</p></div>
+        </div>
+        <p style="margin:0;color:var(--pg-muted);font-size:16px">Lịch sân, đặt sân, cọc và giá theo khung giờ cho cụm sân một hay nhiều cơ sở — không lo trùng lịch, chủ sân nắm rõ từng ca.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;font-size:15px">
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Lịch sân &amp; sơ đồ sân theo ngày</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Đặt sân online, giữ chỗ, nhận cọc</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Lịch cố định hằng tuần</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Giá theo khung giờ, phụ thu tự động</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Bán hàng POS &amp; kho hàng</li>
+          <li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--app-sport);flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"/></svg>Thu chi, ca &amp; báo cáo</li>
+        </ul>
+        <p style="margin:auto 0 0;padding-top:16px;border-top:1px solid var(--pg-line2);font-size:14px;color:var(--pg-faint)">Phù hợp: pickleball · bóng chuyền · cầu lông · tennis · sân bóng mini · cụm sân nhiều cơ sở</p>
+      </div>
+        <div class="hd-gal" data-gal style="--c:#1976D2">
+          <div class="hd-gal-phone" role="region" aria-roledescription="carousel" aria-label="Ảnh màn hình HD SportHub"><div class="hd-gal-view"><div class="hd-gal-track"><img src="assets/screens/sporthub.jpg" alt="Ảnh màn hình HD SportHub: Tổng quan vận hành: lượt đặt, sân hoạt động, cọc" draggable="false" loading="lazy" data-cap="Tổng quan vận hành: lượt đặt, sân hoạt động, cọc"><img src="assets/screens/sporthub-calendar.jpg" alt="Ảnh màn hình HD SportHub: Lịch sân: đặt sân, bảo trì, trạng thái từng khung giờ" draggable="false" loading="lazy" data-cap="Lịch sân: đặt sân, bảo trì, trạng thái từng khung giờ"><img src="assets/screens/sporthub-courts.jpg" alt="Ảnh màn hình HD SportHub: Quản lý sân: bảng giá theo khung giờ, phụ thu tự động" draggable="false" loading="lazy" data-cap="Quản lý sân: bảng giá theo khung giờ, phụ thu tự động"><img src="assets/screens/sporthub-menu.jpg" alt="Ảnh màn hình HD SportHub: Menu đầy đủ: lịch cố định, POS, kho, thu chi, báo cáo" draggable="false" loading="lazy" data-cap="Menu đầy đủ: lịch cố định, POS, kho, thu chi, báo cáo"></div></div></div>
+          <p class="hd-gal-cap" aria-live="polite">Tổng quan vận hành: lượt đặt, sân hoạt động, cọc</p>
+          <div class="hd-gal-dots"><button type="button" class="hd-gdot is-on" aria-label="Ảnh 1 của HD SportHub"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 2 của HD SportHub"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 3 của HD SportHub"><span></span></button><button type="button" class="hd-gdot" aria-label="Ảnh 4 của HD SportHub"><span></span></button></div>
         </div>
       </article>
     </div>
@@ -306,39 +440,39 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 
 <!-- PLATFORM -->
 <section id="nen-tang" style="padding:80px 24px">
-  <div style="max-width:1200px;margin:0 auto;background:#123B65;color:#FFFFFF;border-radius:28px;padding:clamp(32px,5vw,64px)">
-    <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7FE3E8">Nền tảng dùng chung</p>
-    <h2 style="margin:10px 0 40px;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.15;max-width:720px">Vận hành trên cùng một chuẩn, dù bạn dùng một hay nhiều sản phẩm</h2>
+  <div style="max-width:1200px;margin:0 auto;background:var(--pg-deep);color:#FFFFFF;border-radius:28px;padding:clamp(32px,5vw,64px)">
+    <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-hi)">Nền tảng dùng chung</p>
+    <h2 style="margin:10px 0 40px;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.15;max-width:720px">Vận hành trên cùng một chuẩn, dù bạn dùng một hay nhiều sản phẩm</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Cài như app, dùng mọi thiết bị</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Ứng dụng web (PWA) thêm thẳng ra màn hình chính điện thoại, chạy tốt trên tablet và laptop.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Ứng dụng web (PWA) thêm thẳng ra màn hình chính điện thoại, chạy tốt trên tablet và laptop.</p>
       </div>
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Dữ liệu tách riêng từng doanh nghiệp</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Lưu trên cloud, mỗi doanh nghiệp một vùng dữ liệu riêng, kiểm soát truy cập ở phía máy chủ.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Lưu trên cloud, mỗi doanh nghiệp một vùng dữ liệu riêng, kiểm soát truy cập ở phía máy chủ.</p>
       </div>
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Phân quyền theo vai trò</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Chủ, quản lý, thu ngân, thủ kho, điều phối, tài xế — mỗi người chỉ thấy phần việc của mình.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Chủ, quản lý, thu ngân, thủ kho, điều phối, tài xế — mỗi người chỉ thấy phần việc của mình.</p>
       </div>
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Thanh toán VietQR</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Mã QR chuyển khoản theo từng đơn, đối chiếu và xác nhận ngay trong hệ thống.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Mã QR chuyển khoản theo từng đơn, đối chiếu và xác nhận ngay trong hệ thống.</p>
       </div>
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Báo cáo &amp; xuất Excel</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Doanh thu, chi phí, tồn kho, công nợ theo ngày và kỳ; xuất file khi cần gửi kế toán.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Doanh thu, chi phí, tồn kho, công nợ theo ngày và kỳ; xuất file khi cần gửi kế toán.</p>
       </div>
-      <div style="background:#1B4A7A;border-radius:16px;padding:26px">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#35C8CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <div style="background:var(--pg-mid);border-radius:16px;padding:26px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-dot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         <h3 style="margin:14px 0 6px;font-size:19px;font-weight:700">Tùy chỉnh theo vận hành</h3>
-        <p style="margin:0;font-size:15px;color:#C6DFF2">Bảng giá, hạn mức và phân hệ được cấu hình theo nhu cầu thực tế của từng đơn vị.</p>
+        <p style="margin:0;font-size:15px;color:var(--pg-soft)">Bảng giá, hạn mức và phân hệ được cấu hình theo nhu cầu thực tế của từng đơn vị.</p>
       </div>
     </div>
   </div>
@@ -347,22 +481,22 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 <!-- STEPS -->
 <section style="padding:40px 24px 80px">
   <div style="max-width:1200px;margin:0 auto">
-    <h2 style="margin:0 0 36px;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Bắt đầu trong 3 bước</h2>
+    <h2 style="margin:0 0 36px;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Bắt đầu trong 3 bước</h2>
     <ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-      <li style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:28px">
-        <div style="font-family:'HD Flow Mono',monospace;font-size:15px;color:#087EF0;font-weight:500">01</div>
+      <li style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:28px">
+        <div style="font-family:'HD Flow Sans',sans-serif;font-size:15px;color:var(--pg-accent);font-weight:500">01</div>
         <h3 style="margin:10px 0 6px;font-size:20px;font-weight:700">Liên hệ tư vấn</h3>
-        <p style="margin:0;color:#475569;font-size:15px">Gọi hotline, kể về mô hình kinh doanh. Chúng tôi gợi ý sản phẩm và gói phù hợp.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:15px">Gọi hotline, kể về mô hình kinh doanh. Chúng tôi gợi ý sản phẩm và gói phù hợp.</p>
       </li>
-      <li style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:28px">
-        <div style="font-family:'HD Flow Mono',monospace;font-size:15px;color:#087EF0;font-weight:500">02</div>
+      <li style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:28px">
+        <div style="font-family:'HD Flow Sans',sans-serif;font-size:15px;color:var(--pg-accent);font-weight:500">02</div>
         <h3 style="margin:10px 0 6px;font-size:20px;font-weight:700">Dùng thử thực tế</h3>
-        <p style="margin:0;color:#475569;font-size:15px">Nhận tài khoản dùng thử, nhập dữ liệu cửa hàng và trải nghiệm cùng nhân viên.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:15px">Nhận tài khoản dùng thử, nhập dữ liệu cửa hàng và trải nghiệm cùng nhân viên.</p>
       </li>
-      <li style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:28px">
-        <div style="font-family:'HD Flow Mono',monospace;font-size:15px;color:#087EF0;font-weight:500">03</div>
+      <li style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:28px">
+        <div style="font-family:'HD Flow Sans',sans-serif;font-size:15px;color:var(--pg-accent);font-weight:500">03</div>
         <h3 style="margin:10px 0 6px;font-size:20px;font-weight:700">Vận hành chính thức</h3>
-        <p style="margin:0;color:#475569;font-size:15px">Chọn gói tháng hoặc năm, giữ nguyên toàn bộ dữ liệu đã nhập khi chuyển từ dùng thử.</p>
+        <p style="margin:0;color:var(--pg-muted);font-size:15px">Chọn gói tháng hoặc năm, giữ nguyên toàn bộ dữ liệu đã nhập khi chuyển từ dùng thử.</p>
       </li>
     </ol>
   </div>
@@ -371,65 +505,72 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 <!-- PLANS -->
 <section id="goi-dich-vu" style="padding:0 24px 88px">
   <div style="max-width:1200px;margin:0 auto">
-    <h2 style="margin:0 0 10px;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Chi phí nhẹ nhàng, bắt đầu ngay</h2>
-    <p style="margin:0 0 36px;color:#475569;font-size:17px;max-width:640px">Thanh toán theo tháng hoặc theo năm. Nâng gói bất cứ lúc nào khi cửa hàng, đội xe hay đội ngũ lớn lên.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px">
-      <div style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-retail-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700">HD Retail</h3></div>
-        <p style="margin:10px 0 0;font-size:14px;color:#64748B">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#15803D">99.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
-        <p style="margin:0;font-size:14px;color:#475569">Gói Mini</p>
+    <h2 style="margin:0 0 10px;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Chi phí nhẹ nhàng, bắt đầu ngay</h2>
+    <p style="margin:0 0 36px;color:var(--pg-muted);font-size:17px;max-width:640px">Thanh toán theo tháng hoặc theo năm. Nâng gói bất cứ lúc nào khi cửa hàng, đội xe, cụm sân hay đội ngũ lớn lên.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px">
+      <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-retail-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail</a></h3></div>
+        <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-retail)">99.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Mini</p>
       </div>
-      <div style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-coffee-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700">HD Coffee</h3></div>
-        <p style="margin:10px 0 0;font-size:14px;color:#64748B">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#8B5A2B">79.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
-        <p style="margin:0;font-size:14px;color:#475569">Gói Starter</p>
+      <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-coffee-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee</a></h3></div>
+        <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-coffee)">79.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter</p>
       </div>
-      <div style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-fleet-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700">HD Fleet</h3></div>
-        <p style="margin:10px 0 0;font-size:14px;color:#64748B">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#047857">49.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
-        <p style="margin:0;font-size:14px;color:#475569">Gói Personal</p>
+      <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-fleet-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet</a></h3></div>
+        <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-fleet)">49.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Personal</p>
       </div>
-      <div style="background:#FFFFFF;border:1px solid #DCE5EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700">HD Employees</h3></div>
-        <p style="margin:10px 0 0;font-size:14px;color:#64748B">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:30px;font-weight:500;color:#BE185D">59.000đ<span style="font-size:15px;color:#64748B">/tháng</span></p>
-        <p style="margin:0;font-size:14px;color:#475569">Gói Starter · dùng độc lập</p>
-        <div style="margin-top:8px;padding:12px 14px;border-radius:12px;background:#FCE7F3;display:flex;flex-direction:column;gap:4px">
-          <p style="margin:0;font-size:13px;font-weight:700;color:#9D174D;letter-spacing:.04em;text-transform:uppercase">Gói Add-on</p>
-          <p style="margin:0;font-size:14px;color:#123B65"><strong>Giảm 50%</strong> khi dùng kèm HD Retail, HD Coffee hoặc HD Fleet</p>
+      <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees</a></h3></div>
+        <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-emp)">59.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter · dùng độc lập</p>
+        <div style="margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--app-emp-soft);display:flex;flex-direction:column;gap:4px">
+          <p style="margin:0;font-size:13px;font-weight:700;color:var(--app-emp-deep);letter-spacing:.04em;text-transform:uppercase">Gói Add-on</p>
+          <p style="margin:0;font-size:14px;color:var(--pg-ink)"><strong>Giảm 50%</strong> khi dùng kèm <a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail</a>, <a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee</a> hoặc <a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet</a></p>
         </div>
       </div>
+      <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-sporthub-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub</a></h3></div>
+        <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-sport)">239.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter · 3 sân</p>
+      </div>
     </div>
-    <p style="margin:18px 0 0;font-size:14px;color:#64748B">Gói năm chỉ tính 10 tháng phí. Bảng giá đầy đủ các gói được gửi khi tư vấn.</p>
+    <p style="margin:18px 0 0;font-size:14px;color:var(--pg-faint)">Gói năm chỉ tính 10 tháng phí. Bảng giá đầy đủ các gói được gửi khi tư vấn.</p>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="ve-chung-toi" style="padding:0 24px 88px;scroll-margin-top:16px">
-  <div style="max-width:1200px;margin:0 auto;background:#FFFFFF;border:1px solid #DCE5EF;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px">
+  <div style="max-width:1200px;margin:0 auto;background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:48px">
     <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px">
-      <p style="margin:0;font-family:'HD Flow Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#087EF0">Về chúng tôi</p>
-      <h2 style="margin:0;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Về HD BizFlow<sup class="tm">™</sup></h2>
-      <p style="margin:0;font-size:17px;line-height:1.65;color:#334155">HD BizFlow<sup class="tm">™</sup> là hệ sinh thái phần mềm quản lý kinh doanh do <strong>Huỳnh Hải Đăng</strong> sáng lập và phát triển. Chúng tôi làm phần mềm cho hộ kinh doanh, cửa hàng, quán và đội xe vừa và nhỏ: dễ dùng ngay trên điện thoại, giá vừa túi tiền, có người hỗ trợ bằng tiếng Việt.</p>
+      <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-accent)">Về chúng tôi</p>
+      <h2 style="margin:0;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.15">Về HD BizFlow<sup class="tm">™</sup></h2>
+      <p style="margin:0;font-size:17px;line-height:1.65;color:var(--pg-body)">HD BizFlow<sup class="tm">™</sup> là hệ sinh thái phần mềm quản lý kinh doanh do <strong>Huỳnh Hải Đăng</strong> sáng lập và phát triển. Chúng tôi làm phần mềm cho hộ kinh doanh, cửa hàng, quán, đội xe và cụm sân thể thao vừa và nhỏ: dễ dùng ngay trên điện thoại, giá vừa túi tiền, có người hỗ trợ bằng tiếng Việt.</p>
       <h3 style="margin:10px 0 0;font-size:18px;font-weight:700">Các sản phẩm trong hệ sinh thái</h3>
       <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px">
-          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-retail-icon.svg" alt="" width="40" height="40" style="border-radius:10px"><span><strong>HD Retail<sup class="tm">™</sup></strong> <span style="color:#475569">· quản lý bán lẻ, kho, công nợ</span></span></li>
-          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-coffee-icon.svg" alt="" width="40" height="40" style="border-radius:10px"><span><strong>HD Coffee<sup class="tm">™</sup></strong> <span style="color:#475569">· quản lý quán cà phê, trà sữa</span></span></li>
-          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-fleet-icon.svg" alt="" width="40" height="40" style="border-radius:10px"><span><strong>HD Fleet<sup class="tm">™</sup></strong> <span style="color:#475569">· quản lý và điều phối đội xe</span></span></li>
-          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" width="40" height="40" style="border-radius:10px"><span><strong>HD Employees<sup class="tm">™</sup></strong> <span style="color:#475569">· chấm công, tính lương, quản trị nhân sự, dùng riêng hoặc kèm các app trên</span></span></li>
+          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-retail-icon.svg" alt="" width="40" height="40" style="border-radius:10px;flex-shrink:0"><span style="min-width:0"><strong style="display:block;font-size:16px"><a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail<sup class="tm">™</sup></a></strong><span style="display:block;font-size:14px;line-height:1.45;color:var(--pg-muted);text-wrap:pretty">Quản lý bán lẻ, kho, công nợ</span></span></li>
+          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-coffee-icon.svg" alt="" width="40" height="40" style="border-radius:10px;flex-shrink:0"><span style="min-width:0"><strong style="display:block;font-size:16px"><a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee<sup class="tm">™</sup></a></strong><span style="display:block;font-size:14px;line-height:1.45;color:var(--pg-muted);text-wrap:pretty">Quản lý quán cà phê, trà sữa</span></span></li>
+          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-fleet-icon.svg" alt="" width="40" height="40" style="border-radius:10px;flex-shrink:0"><span style="min-width:0"><strong style="display:block;font-size:16px"><a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet<sup class="tm">™</sup></a></strong><span style="display:block;font-size:14px;line-height:1.45;color:var(--pg-muted);text-wrap:pretty">Quản lý và điều phối đội xe</span></span></li>
+          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" width="40" height="40" style="border-radius:10px;flex-shrink:0"><span style="min-width:0"><strong style="display:block;font-size:16px"><a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees<sup class="tm">™</sup></a></strong><span style="display:block;font-size:14px;line-height:1.45;color:var(--pg-muted);text-wrap:pretty">Chấm công, tính lương, nhân sự<br>Dùng riêng hoặc kèm app trên</span></span></li>
+          <li style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-sporthub-icon.svg" alt="" width="40" height="40" style="border-radius:10px;flex-shrink:0"><span style="min-width:0"><strong style="display:block;font-size:16px"><a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub<sup class="tm">™</sup></a></strong><span style="display:block;font-size:14px;line-height:1.45;color:var(--pg-muted);text-wrap:pretty">Quản lý sân thể thao, lịch &amp; đặt sân</span></span></li>
       </ul>
     </div>
-    <div style="flex:1 1 340px;min-width:0;background:#F5F7FA;border-radius:20px;padding:28px">
+    <div style="flex:1 1 340px;min-width:0;background:var(--pg-bg);border-radius:20px;padding:28px">
       <h3 style="margin:0 0 18px;font-size:18px;font-weight:700">Thông tin liên hệ</h3>
       <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px">
-          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/></svg></span><span><span style="display:block;font-size:13px;color:#64748B">Chủ sở hữu</span><span style="display:block;font-size:16px;font-weight:500">Huỳnh Hải Đăng</span></span></li>
-          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><span style="display:block;font-size:13px;color:#64748B">Địa chỉ</span><span style="display:block;font-size:16px;font-weight:500">Ấp 2, xã Gành Hào, tỉnh Cà Mau</span></span></li>
-          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span style="display:block;font-size:13px;color:#64748B">Hotline / Zalo / Telegram</span><span style="display:block;font-size:16px;font-weight:500"><a href="tel:0907704429" style="color:#123B65;text-decoration:none">0907.704.429</a></span><span style="display:flex;gap:14px;margin-top:4px;font-size:14px"><a href="tel:0907704429" style="color:#123B65">Gọi</a><a href="https://zalo.me/0907704429" target="_blank" rel="noopener" style="color:#123B65">Zalo</a><a href="https://t.me/HuynhHaiDang" target="_blank" rel="noopener" style="color:#123B65">Telegram @HuynhHaiDang</a></span></span></li>
-          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><span style="display:block;font-size:13px;color:#64748B">Email</span><span style="display:block;font-size:16px;font-weight:500"><a href="mailto:huynhhaidang@live.com" style="color:#123B65;word-break:break-all">huynhhaidang@live.com</a></span></span></li>
-          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><span style="display:block;font-size:13px;color:#64748B">Website</span><span style="display:block;font-size:16px;font-weight:500"><a href="https://www.hd-bizflow.vn" target="_blank" rel="noopener" style="color:#123B65">www.hd-bizflow.vn</a></span></span></li>
+          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--pg-accent);flex-shrink:0;margin-top:2px"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/></svg></span><span><span style="display:block;font-size:13px;color:var(--pg-faint)">Chủ sở hữu</span><span style="display:block;font-size:16px;font-weight:500">Huỳnh Hải Đăng</span></span></li>
+          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--pg-accent);flex-shrink:0;margin-top:2px"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><span style="display:block;font-size:13px;color:var(--pg-faint)">Địa chỉ</span><span style="display:block;font-size:16px;font-weight:500">Ấp 2, xã Gành Hào, tỉnh Cà Mau</span></span></li>
+          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--pg-accent);flex-shrink:0;margin-top:2px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span style="display:block;font-size:13px;color:var(--pg-faint)">Hotline / Zalo / Telegram</span><span style="display:block;font-size:16px;font-weight:500"><a href="tel:0907704429" style="color:var(--pg-ink);text-decoration:none">0907.704.429</a></span><span style="display:flex;gap:14px;margin-top:4px;font-size:14px"><a href="tel:0907704429" style="color:var(--pg-ink)">Gọi</a><a href="https://zalo.me/0907704429" target="_blank" rel="noopener" style="color:var(--pg-ink)">Zalo</a><a href="https://t.me/HuynhHaiDang" target="_blank" rel="noopener" style="color:var(--pg-ink)">Telegram @HuynhHaiDang</a></span></span></li>
+          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--pg-accent);flex-shrink:0;margin-top:2px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><span style="display:block;font-size:13px;color:var(--pg-faint)">Email</span><span style="display:block;font-size:16px;font-weight:500"><a href="mailto:huynhhaidang@live.com" style="color:var(--pg-ink);word-break:break-all">huynhhaidang@live.com</a></span></span></li>
+          <li style="display:flex;gap:12px"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--pg-accent);flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><span style="display:block;font-size:13px;color:var(--pg-faint)">Website</span><span style="display:block;font-size:16px;font-weight:500"><a href="https://www.hd-bizflow.vn" target="_blank" rel="noopener" style="color:var(--pg-ink)">www.hd-bizflow.vn</a></span></span></li>
       </ul>
     </div>
   </div>
@@ -437,32 +578,33 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 
 <!-- CTA -->
 <section id="lien-he" style="padding:0 24px 96px">
-  <div style="max-width:1200px;margin:0 auto;background:#087EF0;color:#FFFFFF;border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+  <div style="max-width:1200px;margin:0 auto;background:var(--pg-band);color:var(--pg-band-ink);border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
     <div style="flex:1 1 480px;min-width:0">
-      <h2 style="margin:0;font-family:'HD Flow Display',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.15">Sẵn sàng cho một chuẩn vận hành mới?</h2>
-      <p style="margin:14px 0 0;font-size:18px;color:#E3F1FE">Liên hệ để nhận demo và tư vấn triển khai, tùy chỉnh theo nhu cầu của bạn.</p>
+      <h2 style="margin:0;font-family:'HD Flow Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.15">Sẵn sàng cho một chuẩn vận hành mới?</h2>
+      <p style="margin:14px 0 0;font-size:18px;color:var(--pg-band-soft)">Liên hệ để nhận demo và tư vấn triển khai, tùy chỉnh theo nhu cầu của bạn.</p>
     </div>
-    <a href="tel:0907704429" style="background:#FFFFFF;color:#0E2F52;text-decoration:none;border-radius:16px;padding:18px 28px;display:flex;align-items:center;gap:14px">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#087EF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-      <span style="display:flex;flex-direction:column"><span style="font-size:13px;color:#475569;font-weight:500">Hotline</span><span style="font-family:'HD Flow Mono',monospace;font-size:26px;font-weight:500">0907.704.429</span></span>
+    <a href="tel:0907704429" style="background:#FFFFFF;color:var(--pg-hero);text-decoration:none;border-radius:16px;padding:18px clamp(16px,5vw,28px);display:flex;align-items:center;gap:clamp(10px,3vw,14px);max-width:100%;box-sizing:border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--pg-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span style="display:flex;flex-direction:column"><span style="font-size:13px;color:var(--pg-muted);font-weight:500">Hotline</span><span style="font-family:'HD Flow Sans',sans-serif;font-size:clamp(21px,6.5vw,26px);font-weight:500;white-space:nowrap">0907.704.429</span></span>
     </a>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer style="border-top:1px solid #DCE5EF;padding:36px 24px 44px">
+<footer style="border-top:1px solid var(--pg-line);padding:36px 24px 44px">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
-    <img src="assets/logo/hd-bizflow.svg" alt="HD BizFlow" style="height:38px;width:auto">
-    <p style="margin:0;font-size:14px;color:#64748B">HD BizFlow™ · HD Retail™ · HD Coffee™ · HD Fleet™ · HD Employees™</p>
-    <p style="margin:0;font-size:14px;color:#475569">© 2026 HD BizFlow™ · Powered by Hải Đăng</p>
+    <img class="hd-foot-logo" src="assets/logo/hd-bizflow.svg" alt="HD BizFlow" style="height:38px;width:auto">
+    <p style="margin:0;font-size:14px;color:var(--pg-faint)"><a class="hd-applink" href="https://www.hd-bizflow.vn">HD BizFlow™</a> · <a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail™</a> · <a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee™</a> · <a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet™</a> · <a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees™</a> · <a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub™</a></p>
+    <p style="margin:0;font-size:14px;color:var(--pg-muted)">© 2026 HD BizFlow™ · Powered By Hải Đăng</p>
   </div>
-  <p style="max-width:1200px;margin:16px auto 0;font-size:14px;color:#64748B;line-height:1.7"><a href="tel:0907704429" style="color:#475569">Hotline</a>/<a href="https://zalo.me/0907704429" target="_blank" rel="noopener" style="color:#475569">Zalo</a>/<a href="https://t.me/HuynhHaiDang" target="_blank" rel="noopener" style="color:#475569">Telegram</a>: <a href="tel:0907704429" style="color:#475569">0907.704.429</a></p>
+  <p style="max-width:1200px;margin:16px auto 0;font-size:14px;color:var(--pg-faint);line-height:1.7"><a href="tel:0907704429" style="color:var(--pg-muted)">Hotline</a>/<a href="https://zalo.me/0907704429" target="_blank" rel="noopener" style="color:var(--pg-muted)">Zalo</a>/<a href="https://t.me/HuynhHaiDang" target="_blank" rel="noopener" style="color:var(--pg-muted)">Telegram</a>: <a href="tel:0907704429" style="color:var(--pg-muted)">0907.704.429</a></p>
 </footer>
 </div>
 <dialog id="hd-msg" class="hd-dialog" aria-labelledby="hd-msg-title">
   <form method="dialog" id="hd-msg-form" novalidate>
     <div class="hd-dlg-head">
       <h2 id="hd-msg-title">Nhắn tin tư vấn</h2>
+      <p id="hd-promo-note" hidden>Tin nhắn là yêu cầu đăng ký, chưa xác nhận giữ suất.</p>
       <button type="submit" value="close" class="hd-x" aria-label="Đóng">×</button>
     </div>
     <fieldset>
@@ -472,6 +614,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
         <label class="hd-chip" style="--c:#8B5A2B"><input type="checkbox" name="app" value="HD Coffee"><span class="hd-chip-box" aria-hidden="true"></span><span><strong>HD Coffee</strong><small>Quán cà phê, trà sữa</small></span></label>
         <label class="hd-chip" style="--c:#047857"><input type="checkbox" name="app" value="HD Fleet"><span class="hd-chip-box" aria-hidden="true"></span><span><strong>HD Fleet</strong><small>Đội xe, taxi, xe dịch vụ</small></span></label>
         <label class="hd-chip" style="--c:#BE185D"><input type="checkbox" name="app" value="HD Employees"><span class="hd-chip-box" aria-hidden="true"></span><span><strong>HD Employees</strong><small>Chấm công, tính lương</small></span></label>
+        <label class="hd-chip" style="--c:#1565C0"><input type="checkbox" name="app" value="HD SportHub"><span class="hd-chip-box" aria-hidden="true"></span><span><strong>HD SportHub</strong><small>Sân thể thao, đặt sân</small></span></label>
       </div>
     </fieldset>
     <p class="hd-err" id="hd-msg-err" role="alert" hidden>Bạn chọn ít nhất 1 app nhé.</p>
@@ -479,8 +622,13 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
       <p class="hd-preview-label">Tin nhắn sẽ gửi</p>
       <p class="hd-preview" id="hd-msg-preview">Xin chào HD BizFlow, tôi muốn tư vấn sử dụng …</p>
     </div>
-    <button type="button" class="hd-send" id="hd-msg-send">Gửi tin nhắn qua Zalo</button>
-    <p class="hd-note">Tin nhắn được chép sẵn. Khi Zalo mở cuộc trò chuyện với <strong>0907.704.429</strong>, bạn chỉ cần dán và gửi.</p>
+    <p class="hd-preview-label" style="margin:0">Gửi qua</p>
+    <div class="hd-sendrow">
+      <button type="button" class="hd-send hd-via" data-via="zalo" style="--v:#0068FF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>Zalo</span></button>
+      <button type="button" class="hd-send hd-via" data-via="telegram" style="--v:#229ED9"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3 2 11l7 2.5M22 3l-4 18-9-7.5M22 3 9 13.5V20l3.5-3.5"/></svg><span>Telegram</span></button>
+      <button type="button" class="hd-send hd-via" data-via="sms" style="--v:#16A34A"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10h8M8 13h5"/></svg><span>SMS</span></button>
+    </div>
+    <p class="hd-note">Telegram và SMS mở sẵn tin nhắn trong khung chat, bạn chỉ cần kiểm tra rồi bấm gửi. Zalo không hỗ trợ điền sẵn nên tin nhắn được chép tự động: giữ ngón tay vào ô nhập → <strong>Dán</strong> → gửi.</p>
   </form>
 </dialog>
 <dialog class="hd-promo" id="hd-promo" aria-labelledby="pm-title">
@@ -501,7 +649,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
         <button type="button" class="pm-cta" id="pm-cta">Đăng ký giữ suất</button>
         <a class="pm-call" href="tel:0907704429"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0907.704.429</a>
       </div>
-      <p class="pm-foot">Áp dụng cho HD Retail™ · HD Coffee™ · HD Fleet™ · HD Employees™</p>
+      <p class="pm-foot">Áp dụng cho <a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail™</a> · <a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee™</a> · <a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet™</a> · <a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees™</a> · <a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub™</a></p>
     </div>
   </div></div>
 </dialog>
@@ -524,7 +672,7 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   document.getElementById('pm-x').addEventListener('click',close);
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
   document.getElementById('pm-cta').addEventListener('click',function(){
-    close(); var b=document.querySelector('[data-open-msg]'); if(b) setTimeout(function(){b.click();},60);
+    close(); setTimeout(function(){document.dispatchEvent(new Event('hd-promo-inquiry'));},60);
   });
   setTimeout(function(){ tick(); t=setInterval(tick,1000); dlg.showModal(); document.getElementById('pm-cta').focus(); },900);
 })();
@@ -535,10 +683,14 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   var dlg=document.getElementById('hd-msg'),form=document.getElementById('hd-msg-form'),prev=document.getElementById('hd-msg-preview'),err=document.getElementById('hd-msg-err'),toast=document.getElementById('hd-toast');
   var ZALO='https://zalo.me/0907704429';
   function picked(){return [].slice.call(form.querySelectorAll('input[name=app]:checked')).map(function(c){return c.value;});}
-  function msg(){var a=picked();return 'Xin chào HD BizFlow, tôi muốn tư vấn sử dụng '+(a.length?a.join(', '):'…')+'.';}
+  var promo=false,title=document.getElementById('hd-msg-title'),promoNote=document.getElementById('hd-promo-note');
+  function msg(){var a=picked(), apps=a.length?a.join(', '):'…';
+    return promo?'Xin chào HD BizFlow, tôi muốn đăng ký xét ưu đãi Khách hàng sáng lập ngày 01/01/2027 cho '+apps+'. Nhờ HD BizFlow kiểm tra và xác nhận suất.':'Xin chào HD BizFlow, tôi muốn tư vấn sử dụng '+apps+'.';}
   function upd(){prev.textContent=msg();if(picked().length)err.hidden=true;}
   form.addEventListener('change',upd);
-  document.querySelectorAll('[data-open-msg]').forEach(function(b){b.addEventListener('click',function(){err.hidden=true;upd();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});});
+  function openInquiry(isPromo){promo=isPromo;title.textContent=promo?'Đăng ký giữ suất ưu đãi':'Nhắn tin tư vấn';promoNote.hidden=!promo;err.hidden=true;upd();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+  document.querySelectorAll('[data-open-msg]').forEach(function(b){b.addEventListener('click',function(){openInquiry(false);});});
+  document.addEventListener('hd-promo-inquiry',function(){openInquiry(true);});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   function copy(t){
     if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){return legacy(t);});}
@@ -546,25 +698,31 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
   }
   function legacy(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
   function show(t){toast.textContent=t;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(function(){toast.classList.remove('show');},5000);}
-  document.getElementById('hd-msg-send').addEventListener('click',function(){
+  var PHONE='0907704429',TG='HuynhHaiDang';
+  function openTab(u){var w=window.open(u,'_blank');if(w){try{w.opener=null;}catch(e){}}else{location.href=u;}}
+  [].forEach.call(document.querySelectorAll('.hd-via'),function(b){b.addEventListener('click',function(){
     if(!picked().length){err.hidden=false;return;}
-    var t=msg();copy(t);
-    var w=window.open(ZALO,'_blank');if(w){try{w.opener=null;}catch(e){}}else{location.href=ZALO;}
-    dlg.close();show('Đã chép tin nhắn. Dán vào Zalo rồi bấm gửi nhé!');
-  });
+    var t=msg(),via=b.getAttribute('data-via'),e=encodeURIComponent(t);
+    copy(t);
+    if(via==='zalo'){openTab(ZALO);show('Đã chép tin nhắn. Trong Zalo: giữ ngón tay vào ô nhập → Dán → Gửi.');}
+    else if(via==='telegram'){openTab('https://t.me/'+TG+'?text='+e);show('Tin nhắn đã điền sẵn trong Telegram, kiểm tra rồi bấm Gửi.');}
+    else{location.href='sms:'+PHONE+'?&body='+e;show('Tin nhắn đã điền sẵn trong ứng dụng Tin nhắn, kiểm tra rồi bấm Gửi.');}
+    dlg.close();
+  });});
 })();
 </script>
 <script>
 (function(){
-  var S=[["HD Retail","Trang chủ cửa hàng"],["HD Coffee","Tổng quan quán"],["HD Fleet","Hồ sơ tài xế & phương tiện"],["HD Employees","Chấm công & tính lương"]];
+  var S=[["HD Retail","Trang chủ cửa hàng"],["HD Coffee","Tổng quan quán"],["HD Fleet","Hồ sơ tài xế & phương tiện"],["HD Employees","Chấm công & tính lương"],["HD SportHub","Lịch sân & đặt sân"]];
   var track=document.getElementById('hd-track'),phone=document.getElementById('hd-phone');
+  var U={'HD Retail':'/retail/','HD Coffee':'/coffee/','HD Fleet':'/fleet/','HD Employees':'/employees/','HD SportHub':'/sporthub/'};
   var nameEl=document.getElementById('hd-cap-name'),textEl=document.getElementById('hd-cap-text');
   var picks=document.querySelectorAll('.hd-pick'),i=0,pauseUntil=0,startX=null;
   function go(n,manual){
     i=(n+S.length)%S.length;
     if(manual)pauseUntil=Date.now()+9000;
     track.style.transform='translateX('+(-100*i)+'%)';
-    nameEl.textContent=S[i][0];textEl.textContent=S[i][1];
+    nameEl.textContent=S[i][0];nameEl.href=U[S[i][0]];textEl.textContent=S[i][1];
     picks.forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('is-on',on);if(b.classList.contains('hd-icon'))b.setAttribute('aria-pressed',on?'true':'false');});
   }
   picks.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i,true);});});
@@ -596,5 +754,43 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
 <script src="assets/pilot/engine.js" defer></script>
 <script src="assets/pilot/pilot.js" defer></script>
 <script>window.addEventListener('DOMContentLoaded',function(){HDPilot.widget();});</script>
+<script id="hd-season-js">
+/* Giao diện trang chủ do Platform Admin chọn trong Core (hàm công khai hd_public_appearance); lưu bản gần nhất để trang mở không bị nháy màu. */
+(function(){
+ var root=document.documentElement,snow=document.getElementById('hd-season-snow'),noel=document.getElementById('hd-noel-banner'),tet=document.getElementById('hd-tet-banner'),meta=document.querySelector('meta[name="theme-color"]'),hero=document.querySelector('.hero-glow');
+ var KEY='hd-bizflow-page.appearance',STD=['slate','blossom','violet','lagoon','forest','mono','crimson'],mq=matchMedia('(prefers-color-scheme: dark)');
+ function hdPeriod(now=Date.now()){return now<Date.parse('2027-01-01T00:00:00+07:00')?'noel':'tet';}
+ var look={palette:'auto',mode:'auto'};
+ try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c)look=c;}catch(e){}
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function flakes(){
+  if(snow.childElementCount)return;
+  var count=innerWidth<760?24:42,frag=document.createDocumentFragment();
+  for(var i=0;i<count;i++){var n=document.createElement('span');n.className='hd-snowflake';n.style.setProperty('--x',((i*37+11)%100)+'%');n.style.setProperty('--size',(2+i%4)+'px');n.style.setProperty('--opacity',(.30+(i%5)*.13).toFixed(2));n.style.setProperty('--duration',(8+i%9)+'s');n.style.setProperty('--delay',(-((i*2.7)%16))+'s');n.style.setProperty('--drift',((i%2?-1:1)*(12+i%7*8))+'px');n.style.setProperty('--still',((i*23+9)%100)+'%');frag.appendChild(n);}
+  snow.appendChild(frag);
+ }
+ function resizeSnow(){if(root.dataset.hdSeason==='noel')snow.style.setProperty('--fall',(hero.offsetHeight+50)+'px');}
+ function apply(){
+  var k=look.palette==='auto'?hdPeriod():look.palette,m=look.mode;
+  var pal=STD.indexOf(k)>=0?k:'';
+  if(k!=='noel'&&k!=='tet')k='';
+  if(k)root.dataset.hdSeason=k;else delete root.dataset.hdSeason;
+  if(pal)root.dataset.hdPalette=pal;else delete root.dataset.hdPalette;
+  if(!k&&(m==='dark'||(m!=='light'&&mq.matches)))root.dataset.hdMode='dark';else delete root.dataset.hdMode;
+  noel.hidden=k!=='noel';tet.hidden=k!=='tet';snow.hidden=k!=='noel';
+  if(k==='noel'){flakes();resizeSnow();}else snow.replaceChildren();
+  if(meta)meta.content=k==='noel'?'#124735':k==='tet'?'#a12b39':getComputedStyle(root).getPropertyValue('--pg-hero').trim()||'#0E2F52';
+ }
+ if('ResizeObserver' in window)new ResizeObserver(resizeSnow).observe(hero);else addEventListener('resize',resizeSnow,{passive:true});
+ apply();
+ (function(){var p=hdPeriod();function check(){if(p!==hdPeriod()){p=hdPeriod();apply();}}setInterval(check,1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});})();
+ if(mq.addEventListener)mq.addEventListener('change',apply);
+ fetch('https://hfwjcdswbeqpekyuqymp.supabase.co/rest/v1/rpc/hd_public_appearance',{method:'POST',headers:{apikey:'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5','Content-Type':'application/json'},body:'{}'})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){if(!j||!j.palette)return;look={palette:j.palette,mode:j.mode||'auto'};try{localStorage.setItem(KEY,JSON.stringify(look));}catch(e){}apply();})
+  .catch(function(){});
+ try{localStorage.removeItem('hd-bizflow-page.festive.choice.2027');localStorage.removeItem('hd-bizflow-page.mode');}catch(e){}
+})();
+</script>
 </body>
 </html>

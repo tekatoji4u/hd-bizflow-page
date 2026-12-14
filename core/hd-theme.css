@@ -1,0 +1,38 @@
+/* HD Theme 1.0 – kiểu cho bộ chọn bộ màu + công tắc Sáng/Tối (đi kèm hd-theme.js). Giống hệt nhau ở mọi repo. */
+.hdt-tools{display:inline-flex;align-items:center;gap:8px;flex:none}
+.hdt-pal{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 6%,transparent);border:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.hdt-pal:focus-visible,.hdt-sw input:focus-visible+.hdt-track{outline:2px solid var(--hdt-accent,currentColor);outline-offset:2px}
+.hdt-sw{position:relative;display:inline-flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hdt-sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hdt-track{position:relative;display:block;width:62px;height:34px;border-radius:999px;background:#d7e1ec;box-shadow:inset 0 1px 3px rgba(0,0,0,.18);transition:background .3s ease}
+.hdt-track svg{position:absolute;top:8px;width:18px;height:18px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdt-sun{right:8px;stroke:#f59e0b}
+.hdt-moon{left:8px;stroke:#fff;fill:#fff!important}
+.hdt-knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.1);transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.hdt-sw input:checked+.hdt-track{background:#0a84ff}
+.hdt-sw input:checked+.hdt-track .hdt-knob{transform:translateX(28px)}
+.hdt-scrim{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:hdt-fade .2s}
+.hdt-sheet{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--hdt-card);color:var(--hdt-ink);border-radius:26px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);font-family:"HD Flow Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;text-align:left;animation:hdt-up .28s cubic-bezier(.2,1,.3,1)}
+.hdt-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hdt-head h3{flex:1;margin:0;font-size:18px;font-weight:800;color:inherit}
+.hdt-x{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:12px;cursor:pointer;color:inherit;background:transparent;border:1px solid color-mix(in srgb,var(--hdt-ink) 14%,transparent)}
+.hdt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.hdt-opt{border:2px solid transparent;border-radius:18px;padding:10px;margin:0;background:color-mix(in srgb,var(--hdt-ink) 5%,transparent);color:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;font:inherit;font-weight:700}
+.hdt-opt.on{border-color:var(--hdt-accent)}
+.hdt-opt .hdt-swatch{display:flex;height:26px;border-radius:10px;overflow:hidden}
+.hdt-opt .hdt-swatch i{flex:1}
+.hdt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.hdt-auto{border:1px solid color-mix(in srgb,var(--hdt-ink) 16%,transparent);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.hdt-auto.on{background:var(--hdt-accent);color:var(--hdt-accent-ink);border-color:var(--hdt-accent)}
+.hdt-note{color:var(--hdt-muted);font-size:12.5px}
+@keyframes hdt-fade{from{opacity:0}
+}
+@keyframes hdt-up{from{transform:translateY(18px);opacity:0}
+}
+@media(max-width:760px){.hdt-scrim{align-items:flex-end;padding:0}
+.hdt-sheet{border-radius:26px 26px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh}
+.hdt-pal{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.hdt-knob,.hdt-track,.hdt-scrim,.hdt-sheet{transition:none;animation:none}
+}
+.hdt-opt .hdt-note{font-weight:500}

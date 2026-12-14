@@ -1,6 +1,150 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/core",
+      "destination": "/core/",
+      "permanent": false
+    },
+    {
+      "source": "/employees",
+      "destination": "/employees/",
+      "permanent": true
+    },
+    {
+      "source": "/coffee",
+      "destination": "/coffee/",
+      "permanent": false
+    },
+    {
+      "source": "/fleet",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet/",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet/:path*",
+      "destination": "/fleet/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/Fleet",
+      "destination": "/fleet/",
+      "permanent": false
+    },
+    {
+      "source": "/retail",
+      "destination": "/retail/",
+      "permanent": false
+    },
+    {
+      "source": "/utbiz",
+      "destination": "/utbiz/",
+      "permanent": false
+    },
+    {
+      "source": "/sporthub",
+      "destination": "/sporthub/",
+      "permanent": false
+    },
+    {
+      "source": "/hd-qrnova",
+      "destination": "/hd-qrnova/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/retail/",
+      "destination": "https://hd-retail-staging.pages.dev/"
+    },
+    {
+      "source": "/retail/:path*",
+      "destination": "https://hd-retail-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/employees/",
+      "destination": "https://hd-employees-staging.pages.dev/"
+    },
+    {
+      "source": "/employees/:path*",
+      "destination": "https://hd-employees-staging.pages.dev/:path*"
+    },
+    {
+      "source": "/coffee/",
+      "destination": "https://hd-coffee.pages.dev/"
+    },
+    {
+      "source": "/coffee/:path*",
+      "destination": "https://hd-coffee.pages.dev/:path*"
+    },
+    {
+      "source": "/fleet/",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/"
+    },
+    {
+      "source": "/fleet/:path*",
+      "destination": "https://hd-fleet.huynhhaidanggh.workers.dev/:path*"
+    },
+    {
+      "source": "/utbiz/",
+      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/"
+    },
+    {
+      "source": "/utbiz/:path*",
+      "destination": "https://utbiz.huynhhaidanggh.workers.dev/utbiz/:path*"
+    },
+    {
+      "source": "/sporthub/",
+      "destination": "https://hd-sporthub-staging.pages.dev/sporthub/"
+    },
+    {
+      "source": "/sporthub/:path*",
+      "destination": "https://hd-sporthub-staging.pages.dev/sporthub/:path*"
+    },
+    {
+      "source": "/hd-qrnova/",
+      "destination": "https://qr-nova-silk.vercel.app/"
+    },
+    {
+      "source": "/hd-qrnova/:path*",
+      "destination": "https://qr-nova-silk.vercel.app/:path*"
+    },
+    {
+      "source": "/ngocuthsgh-page",
+      "destination": "https://langding-page-ngoc-ut-hai-san-ganh.vercel.app/"
+    },
+    {
+      "source": "/ngocuthsgh-page/",
+      "destination": "https://langding-page-ngoc-ut-hai-san-ganh.vercel.app/"
+    }
+  ],
   "headers": [
+    {
+      "source": "/core/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://hfwjcdswbeqpekyuqymp.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -40,23 +184,6 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/retail",
-      "destination": "/retail/",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/retail/",
-      "destination": "https://hd-retail-staging.pages.dev/"
-    },
-    {
-      "source": "/retail/:path*",
-      "destination": "https://hd-retail-staging.pages.dev/:path*"
     }
   ]
 }
