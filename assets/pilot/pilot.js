@@ -46,7 +46,7 @@
   /* Giá, tên gói, giới hạn và ưu đãi Go-live lấy từ Core (hàm công khai hd_public_pricing); mất mạng thì dùng bản gần nhất, rồi tới kb.json */
   var SB_URL = 'https://hfwjcdswbeqpekyuqymp.supabase.co';
   var SB_KEY = 'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5';
-  var APP_OF = { HD_FLEET: 'fleet', HD_RETAIL: 'retail', HD_COFFEE: 'coffee', HD_EMPLOYEES: 'employees' };
+  var APP_OF = { HD_FLEET: 'fleet', HD_RETAIL: 'retail', HD_COFFEE: 'coffee', HD_EMPLOYEES: 'employees', HD_SPORTHUB: 'sporthub' };
   function fetchPricing() {
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
@@ -72,6 +72,9 @@
       o.limit = p.tables == null ? 'không giới hạn bàn' : p.tables + ' bàn';
     } else if (appId === 'retail' && p.products != null) {
       o.products = p.products; o.limit = p.products + ' sản phẩm';
+    } else if (appId === 'sporthub') {
+      o.courts = p.courts == null ? null : p.courts;
+      o.limit = p.courts == null ? 'không giới hạn sân' : p.courts + ' sân';
     }
     return o;
   }

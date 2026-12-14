@@ -17,18 +17,20 @@
     fleet: ['hd fleet', 'fleet', 'doi xe', 'tai xe', 'taxi', 'xe dich vu', 'xe hop dong', 'xe cong nghe', 'van tai', 'dieu phoi', 'cuoc xe', 'nha xe'],
     retail: ['hd retail', 'retail', 'ban le', 'tap hoa', 'mini mart', 'minimart', 'sieu thi', 'cua hang', 'shop', 'my pham', 'thoi trang', 'kho hang'],
     coffee: ['hd coffee', 'coffee', 'cafe', 'ca phe', 'cafe', 'quan nuoc', 'tra sua', 'fnb', 'f b', 'do uong', 'take away', 'takeaway', 'quan cafe'],
-    employees: ['hd employees', 'employees', 'employee', 'nhan su', 'cham cong', 'tinh luong', 'bang luong', 'phieu luong', 'tra luong', 'ca lam', 'tam ung', 'app nhan su']
+    employees: ['hd employees', 'employees', 'employee', 'nhan su', 'cham cong', 'tinh luong', 'bang luong', 'phieu luong', 'tra luong', 'ca lam', 'tam ung', 'app nhan su'],
+    sporthub: ['hd sporthub', 'sporthub', 'sport hub', 'san the thao', 'pickleball', 'bong chuyen', 'cau long', 'tennis', 'san bong', 'quan ly san', 'dat san', 'cum san', 'lich san', 'chu san']
   };
-  var PLAN_WORDS = ['personal', 'team', 'business', 'pro', 'mini', 'plus', 'starter'];
+  var PLAN_WORDS = ['personal', 'team', 'business', 'pro', 'mini', 'plus', 'starter', 'complex'];
   var UNITS = [
     [/(\d+)\s*(chiec xe|xe|oto|o to)\b/g, 'vehicles'],
     [/(\d+)\s*(chuyen|cuoc)\b/g, 'trips'],
     [/(\d+)\s*(ban)\b/g, 'tables'],
     [/(\d+)\s*(san pham|sp|mat hang|ma hang)\b/g, 'products'],
+    [/(\d+)\s*(san)\b(?! pham)/g, 'courts'],
     [/(\d+)\s*(nhan vien|nv|nguoi|tai khoan|tk|user)\b/g, 'accounts']
   ];
-  var UNIT_APP = { vehicles: 'fleet', trips: 'fleet', tables: 'coffee', products: 'retail' };
-  var UNIT_LABEL = { vehicles: 'xe', trips: 'chuyến/tháng', tables: 'bàn', products: 'sản phẩm', accounts: 'tài khoản' };
+  var UNIT_APP = { vehicles: 'fleet', trips: 'fleet', tables: 'coffee', products: 'retail', courts: 'sporthub' };
+  var UNIT_LABEL = { vehicles: 'xe', trips: 'chuyến/tháng', tables: 'bàn', products: 'sản phẩm', courts: 'sân', accounts: 'tài khoản' };
 
   var KW = {
     promo: ['sang lap', 'go live', 'golive', '20 khach', 'khach hang dau tien', 'dac quyen', 'uu dai dac biet', 'giu suat'],
@@ -119,6 +121,7 @@
     if (app.id === 'coffee') c.push('Quán 20 bàn dùng gói nào?');
     if (app.id === 'retail') c.push('Có trả theo năm không?');
     if (app.id === 'employees') c.push('Add-on kèm HD Coffee giá bao nhiêu?');
+    if (app.id === 'sporthub') c.push('Cụm 5 sân dùng gói nào?');
     return c;
   };
 
@@ -181,7 +184,7 @@
       if (!app && qty.accounts) useCtx();
       if (!app) {
         return { kind: 'ask', title: 'Bạn đang hỏi cho app nào?', bullets: ['Mình cần biết app để chọn đúng gói cho ' + qty.accounts + ' tài khoản.'],
-          chips: ['HD Retail ' + qty.accounts + ' nhân viên', 'HD Coffee ' + qty.accounts + ' nhân viên', 'HD Fleet ' + qty.accounts + ' tài khoản', 'HD Employees ' + qty.accounts + ' nhân viên'] };
+          chips: ['HD Retail ' + qty.accounts + ' nhân viên', 'HD Coffee ' + qty.accounts + ' nhân viên', 'HD Fleet ' + qty.accounts + ' tài khoản', 'HD Employees ' + qty.accounts + ' nhân viên', 'HD SportHub ' + qty.accounts + ' tài khoản'] };
       }
       return this.recommend(app, qty);
     }
@@ -235,16 +238,16 @@
     if (has(t, KW.price)) return this.overviewPrices();
     if (has(t, KW.ecosystem) || has(t, KW.features)) return this.ecosystem();
     if (has(t, KW.greet)) return this.help();
-    return { kind: 'fallback', title: 'Mình chưa tìm thấy thông tin này', bullets: ['Thử hỏi theo tên app (HD Retail, HD Coffee, HD Fleet, HD Employees) kèm điều cần biết: giá, gói, tính năng, số xe/bàn/nhân viên.', 'Hoặc liên hệ trực tiếp: ' + C.hotline + ' (Zalo).'],
+    return { kind: 'fallback', title: 'Mình chưa tìm thấy thông tin này', bullets: ['Thử hỏi theo tên app (HD Retail, HD Coffee, HD Fleet, HD Employees, HD SportHub) kèm điều cần biết: giá, gói, tính năng, số xe/bàn/sân/nhân viên.', 'Hoặc liên hệ trực tiếp: ' + C.hotline + ' (Zalo).'],
       chips: ['Bảng giá các app', 'Đội 8 xe dùng gói nào?', 'Liên hệ'] };
   };
 
   /* Câu hỏi gợi ý sẵn: mỗi lần mở hiện 6 câu, lấy đều từ các nhóm */
   var SUGGEST = [
-    ['Tiệm tạp hóa 2 người bán dùng gói nào?', 'Quán 8 bàn dùng gói nào?', 'Đội 3 xe dùng gói nào?', 'Công ty 15 nhân viên chấm công gói nào?', 'Quán 20 bàn dùng gói nào?'],
+    ['Tiệm tạp hóa 2 người bán dùng gói nào?', 'Quán 8 bàn dùng gói nào?', 'Đội 3 xe dùng gói nào?', 'Công ty 15 nhân viên chấm công gói nào?', 'Quán 20 bàn dùng gói nào?', 'Cụm 5 sân pickleball dùng gói nào?'],
     ['Fleet Team + Employees Starter', 'Coffee Small + Employees Starter', 'Retail Plus + Employees Starter'],
     ['Gói năm tính thế nào?', 'Có dùng thử không?', 'Dùng trên điện thoại được không?', 'Dữ liệu có an toàn không?', 'Thanh toán thế nào?'],
-    ['So sánh HD Retail và HD Coffee', 'So sánh các gói HD Coffee', 'So sánh Fleet Team và Business', 'Bảng giá các app', 'Gói rẻ nhất'],
+    ['So sánh HD Retail và HD Coffee', 'So sánh các gói HD Coffee', 'So sánh Fleet Team và Business', 'So sánh các gói HD SportHub', 'Bảng giá các app', 'Gói rẻ nhất'],
     ['Ưu đãi khách hàng sáng lập là gì?']
   ];
   function pick(list, n) { var a = list.slice(), out = []; while (a.length && out.length < n) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return out; }
@@ -269,7 +272,7 @@
   };
 
   Engine.prototype.help = function () {
-    return { kind: 'help', title: 'Xin chào, mình là HD Pilot', bullets: ['Tra cứu nhanh giá, gói, giới hạn và tính năng của HD Retail, HD Coffee, HD Fleet, HD Employees.', 'Chạm vào một câu hỏi gợi ý bên dưới, hoặc gõ / nói câu hỏi của bạn.'],
+    return { kind: 'help', title: 'Xin chào, mình là HD Pilot', bullets: ['Tra cứu nhanh giá, gói, giới hạn và tính năng của HD Retail, HD Coffee, HD Fleet, HD Employees, HD SportHub.', 'Chạm vào một câu hỏi gợi ý bên dưới, hoặc gõ / nói câu hỏi của bạn.'],
       chips: this.suggestions() };
   };
 
@@ -330,6 +333,9 @@
 
   Engine.prototype.addon = function (t, base) {
     var self = this, emp = this.apps.employees, d = this.kb.policy.addonDiscount;
+    if (base && base.id === 'sporthub') return { kind: 'addon', app: 'sporthub', title: 'HD SportHub chưa có Add-on HD Employees',
+      bullets: ['Add-on HD Employees giảm ' + d + '% hiện áp dụng khi dùng kèm HD Fleet, HD Retail hoặc HD Coffee.', 'HD SportHub có sẵn mục Nhân sự & tài khoản (chủ sân, quản lý, nhân viên) theo số tài khoản của gói.'],
+      chips: this.chipsFor(base) };
     var basePlan = base ? this.planAfter(t, base.id) : null;
     var empPlan = this.planAfter(t, 'employees', emp.addonPlans);
     if (!empPlan && has(t, ['add on starter', 'addon starter'])) empPlan = emp.addonPlans[0];
@@ -351,7 +357,7 @@
   };
 
   /* Khoảng giới hạn của một app, ví dụ "1 → 25 xe" */
-  var LIMIT_KEYS = [['vehicles', 'xe'], ['tables', 'bàn'], ['products', 'sản phẩm']];
+  var LIMIT_KEYS = [['vehicles', 'xe'], ['tables', 'bàn'], ['products', 'sản phẩm'], ['courts', 'sân']];
   Engine.prototype.limitRange = function (app) {
     for (var i = 0; i < LIMIT_KEYS.length; i++) {
       var k = LIMIT_KEYS[i][0], u = LIMIT_KEYS[i][1];
@@ -383,7 +389,7 @@
       ['Các gói', list.map(function (a) { return a.plans.map(function (p) { return p.name; }).join(', '); })],
       ['Tài khoản', list.map(accs)],
       ['Giới hạn', list.map(function (a) { return self.limitRange(a); })],
-      ['Kèm HD Employees', list.map(function (a) { return a.id === 'employees' ? 'Dùng riêng hoặc làm Add-on' : 'Add-on giảm ' + d + '%'; })],
+      ['Kèm HD Employees', list.map(function (a) { return a.id === 'employees' ? 'Dùng riêng hoặc làm Add-on' : a.id === 'sporthub' ? 'Chưa áp dụng Add-on' : 'Add-on giảm ' + d + '%'; })],
       ['Tính năng chính', list.map(function (a) { return a.features.slice(0, 3).join(', '); })],
       ['Phù hợp', list.map(function (a) { return a.fit.slice(0, 3).join(', '); })]
     ];

@@ -1,5 +1,5 @@
 {
-  "updated": "07/12/2026",
+  "updated": "14/12/2026",
   "policy": {
     "yearMonths": 10,
     "lifetime": false,
@@ -211,6 +211,53 @@
           "name": "Business",
           "accounts": 30,
           "month": 124500
+        }
+      ]
+    },
+    {
+      "id": "sporthub",
+      "name": "HD SportHub",
+      "tagline": "Quản lý sân thể thao thông minh",
+      "fit": [
+        "Pickleball",
+        "Bóng chuyền",
+        "Cầu lông",
+        "Tennis",
+        "Sân bóng mini",
+        "Cụm sân nhiều cơ sở"
+      ],
+      "features": [
+        "Lịch sân & sơ đồ sân theo ngày",
+        "Đặt sân online, giữ chỗ, nhận cọc",
+        "Lịch cố định hằng tuần",
+        "Giá theo khung giờ, phụ thu tự động",
+        "Chống trùng lịch sân",
+        "Bán hàng POS & kho hàng",
+        "Thu chi, ca & báo cáo",
+        "Nhiều cơ sở, phân quyền chủ sân / quản lý / nhân viên"
+      ],
+      "note": "Số tài khoản gồm cả chủ sân.",
+      "plans": [
+        {
+          "name": "Starter",
+          "accounts": 3,
+          "courts": 3,
+          "limit": "3 sân",
+          "month": 239000
+        },
+        {
+          "name": "Pro",
+          "accounts": 6,
+          "courts": 8,
+          "limit": "8 sân",
+          "month": 479000
+        },
+        {
+          "name": "Complex",
+          "accounts": 30,
+          "courts": 50,
+          "limit": "50 sân",
+          "month": 959000
         }
       ]
     }
