@@ -46,7 +46,7 @@
   /* Giá, tên gói, giới hạn và ưu đãi Go-live lấy từ Core (hàm công khai hd_public_pricing); mất mạng thì dùng bản gần nhất, rồi tới kb.json */
   var SB_URL = 'https://hfwjcdswbeqpekyuqymp.supabase.co';
   var SB_KEY = 'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5';
-  var APP_OF = { HD_FLEET: 'fleet', HD_RETAIL: 'retail', HD_COFFEE: 'coffee', HD_EMPLOYEES: 'employees' };
+  var APP_OF = { HD_FLEET: 'fleet', HD_RETAIL: 'retail', HD_COFFEE: 'coffee', HD_EMPLOYEES: 'employees', HD_SPORTHUB: 'sporthub' };
   function fetchPricing() {
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
@@ -72,6 +72,9 @@
       o.limit = p.tables == null ? 'không giới hạn bàn' : p.tables + ' bàn';
     } else if (appId === 'retail' && p.products != null) {
       o.products = p.products; o.limit = p.products + ' sản phẩm';
+    } else if (appId === 'sporthub') {
+      o.courts = p.courts == null ? null : p.courts;
+      o.limit = p.courts == null ? 'không giới hạn sân' : p.courts + ' sân';
     }
     return o;
   }
@@ -91,7 +94,7 @@
         kb.promo = { title: g.title, slots: g.slots, goLive: dmy(g.go_live), endsISO: end.toISOString(), note: g.note,
           bullets: ['Dành cho ' + g.slots + ' khách hàng đầu tiên của HD BizFlow™.', 'Áp dụng duy nhất trong ngày Go-live ' + dmy(g.go_live) + '.',
             'Giảm ' + Number(g.discount_vnd_month).toLocaleString('vi-VN') + 'đ mỗi tháng so với giá niêm yết ở mọi App.',
-            'Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™ và HD Employees™.'] };
+            'Áp dụng cho HD Retail™, HD Coffee™, HD Fleet™, HD Employees™ và HD SportHub™.'] };
       } else if (g) kb.promo = null;
     } catch (e) { /* giữ kb.json */ }
     return kb;
