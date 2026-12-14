@@ -607,7 +607,7 @@ async function savePricing(action, data, okMsg) {
   catch (e) { toast(errText(e), true); }
   finally { ui.busy = false; render(); }
 }
-const LIMIT_FIELDS = { HD_FLEET: [['vehicles', 'Số xe'], ['trips', 'Chuyến/tháng (trống = không giới hạn)']], HD_COFFEE: [['tables', 'Số bàn (trống = không giới hạn)']], HD_RETAIL: [['products', 'Số mặt hàng (trống = không giới hạn)']], HD_EMPLOYEES: [], HD_SPORTHUB: [] };
+const LIMIT_FIELDS = { HD_FLEET: [['vehicles', 'Số xe'], ['trips', 'Chuyến/tháng (trống = không giới hạn)']], HD_COFFEE: [['tables', 'Số bàn (trống = không giới hạn)']], HD_RETAIL: [['products', 'Số mặt hàng (trống = không giới hạn)']], HD_EMPLOYEES: [], HD_SPORTHUB: [['courts', 'Số sân (trống = không giới hạn)']] };
 const LIMIT_KEY = { trips: 'trips_per_month' };
 function planForm(product, pl, addon) {
   const fields = LIMIT_FIELDS[product] || [];
