@@ -150,6 +150,39 @@ sup.tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-w
 .pm-foot{margin:16px 0 0;font-size:12px;color:#8FB0CF}
 @media (max-width:420px){.pm-card{padding:62px 16px 22px}.pm-badge{letter-spacing:.02em;font-size:11px;padding:7px 12px;white-space:nowrap}.pm-cd{gap:6px}.pm-cd div{flex:1 1 0;min-width:0;padding:8px 2px}.pm-cd b{font-size:21px}.pm-cd span{letter-spacing:.02em;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.hd-promo[open],.pm-ring,.pm-beam,.pm-spark,.pm-num,.pm-cta{animation:none}}
+/* Bảng giá chi tiết từng App: giá, tên gói, giới hạn lấy từ Core (hd_public_pricing) */
+p:has(>.hd-detail){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.hd-detail{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;color:var(--pg-accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hd-detail:hover,.hd-detail:focus-visible{color:var(--pg-accent-h)}
+.hd-price{border:0;border-radius:22px;padding:0;width:min(1120px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--pg-bg);color:var(--pg-ink);font-family:'HD Flow Sans',system-ui,sans-serif;box-shadow:0 30px 80px rgba(3,18,38,.35)}
+.hd-price::backdrop{background:rgba(9,25,44,.6)}
+.hp-wrap{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:20px}
+.hp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hp-title{margin:0;font-weight:800;font-size:clamp(22px,3vw,32px);line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.hp-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.hp-tab{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);font:600 14px 'HD Flow Sans',system-ui,sans-serif;cursor:pointer}
+.hp-tab[aria-selected="true"]{border-color:var(--hp-c);background:var(--hp-c);color:var(--pg-panel)}
+.hp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;align-items:stretch}
+.hp-card{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(3,18,38,.06)}
+.hp-head{margin:0;padding:14px 16px;background:var(--hp-c);color:var(--pg-panel);text-align:center;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.hp-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hp-amt{margin:0;text-align:center;white-space:nowrap;font-weight:800;font-size:clamp(26px,2.6vw,34px);color:var(--hp-c);line-height:1.1}
+.hp-amt span{font-weight:400;font-size:16px;color:var(--pg-muted)}
+.hp-year{margin:-6px 0 0;text-align:center;font-size:14px;color:var(--pg-faint);border-bottom:1px solid var(--pg-line);padding-bottom:14px}
+.hp-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--pg-body);flex:1}
+.hp-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.hp-list li::before{content:"";flex:0 0 16px;height:9px;margin-top:4px;border-left:2.5px solid var(--hp-c);border-bottom:2.5px solid var(--hp-c);transform:rotate(-45deg) translate(1px,-1px)}
+.hp-cta{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1.5px solid var(--hp-c);color:var(--hp-c);background:transparent;font:800 15px 'HD Flow Sans',system-ui,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.hp-cta.is-main{background:var(--hp-c);color:var(--pg-panel)}
+.hp-cta:hover{filter:brightness(1.08);color:var(--hp-c)}.hp-cta.is-main:hover{color:var(--pg-panel)}
+.hp-sub{margin:4px 0 0;font-weight:800;font-size:18px}
+.hp-sub span{font-weight:400;font-size:14px;color:var(--pg-faint)}
+.hp-all{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:18px 20px}
+.hp-all h3{margin:0 0 12px;font-size:16px;font-weight:700}
+.hp-all .hp-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hp-note{margin:0;font-size:14px;color:var(--pg-faint);line-height:1.55}
+.hp-msg{margin:0;padding:18px;border-radius:14px;background:var(--pg-panel);border:1px solid var(--pg-line);color:var(--pg-muted)}
+.hp-tab:focus-visible,.hp-cta:focus-visible,.hd-detail:focus-visible{outline:3px solid #087EF0;outline-offset:2px}
 </style>
 <style id="hd-season-css">
 /* HD BizFlow seasonal appearance — landing only, no changes to product apps. */
@@ -511,25 +544,25 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
       <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-retail-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/retail/" target="_blank" rel="noopener">HD Retail</a></h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-retail)">99.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-retail)"><span style="white-space:nowrap"><span data-hp-from="HD_RETAIL">99.000đ</span><span style="font-size:15px;color:var(--pg-faint)">/tháng</span></span><a class="hd-detail" href="#bang-gia-retail">Chi tiết</a></p>
         <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Mini</p>
       </div>
       <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-coffee-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/coffee/" target="_blank" rel="noopener">HD Coffee</a></h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-coffee)">79.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-coffee)"><span style="white-space:nowrap"><span data-hp-from="HD_COFFEE">79.000đ</span><span style="font-size:15px;color:var(--pg-faint)">/tháng</span></span><a class="hd-detail" href="#bang-gia-coffee">Chi tiết</a></p>
         <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter</p>
       </div>
       <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-fleet-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/fleet/" target="_blank" rel="noopener">HD Fleet</a></h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-fleet)">49.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-fleet)"><span style="white-space:nowrap"><span data-hp-from="HD_FLEET">49.000đ</span><span style="font-size:15px;color:var(--pg-faint)">/tháng</span></span><a class="hd-detail" href="#bang-gia-fleet">Chi tiết</a></p>
         <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Personal</p>
       </div>
       <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-employees-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/employees/" target="_blank" rel="noopener">HD Employees</a></h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-emp)">59.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-emp)"><span style="white-space:nowrap"><span data-hp-from="HD_EMPLOYEES">59.000đ</span><span style="font-size:15px;color:var(--pg-faint)">/tháng</span></span><a class="hd-detail" href="#bang-gia-employees">Chi tiết</a></p>
         <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter · dùng độc lập</p>
         <div style="margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--app-emp-soft);display:flex;flex-direction:column;gap:4px">
           <p style="margin:0;font-size:13px;font-weight:700;color:var(--app-emp-deep);letter-spacing:.04em;text-transform:uppercase">Gói Add-on</p>
@@ -539,11 +572,11 @@ html[data-hd-season] .hero-glow .hd-applink:hover{color:var(--hd-season-gold);}
       <div style="background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:12px"><img src="assets/logo/hd-sporthub-icon.svg" alt="" style="width:44px;height:44px;border-radius:11px"><h3 style="margin:0;font-size:19px;font-weight:700"><a class="hd-applink" href="/sporthub/" target="_blank" rel="noopener">HD SportHub</a></h3></div>
         <p style="margin:10px 0 0;font-size:14px;color:var(--pg-faint)">Chỉ từ</p>
-        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-sport)">239.000đ<span style="font-size:15px;color:var(--pg-faint)">/tháng</span></p>
+        <p style="margin:0;font-family:'HD Flow Sans',sans-serif;font-size:30px;font-weight:500;color:var(--app-sport)"><span style="white-space:nowrap"><span data-hp-from="HD_SPORTHUB">239.000đ</span><span style="font-size:15px;color:var(--pg-faint)">/tháng</span></span><a class="hd-detail" href="#bang-gia-sporthub">Chi tiết</a></p>
         <p style="margin:0;font-size:14px;color:var(--pg-muted)">Gói Starter · 3 sân</p>
       </div>
     </div>
-    <p style="margin:18px 0 0;font-size:14px;color:var(--pg-faint)">Gói năm chỉ tính 10 tháng phí. Bảng giá đầy đủ các gói được gửi khi tư vấn.</p>
+    <p style="margin:18px 0 0;font-size:14px;color:var(--pg-faint)">Gói năm chỉ tính 10 tháng phí. Bấm <b>Chi tiết</b> để xem bảng giá đầy đủ các gói của từng App.</p>
   </div>
 </section>
 
@@ -750,6 +783,116 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
 <a href="#top" class="hd-top" id="hd-top" aria-label="Về đầu trang" title="Về đầu trang"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <script>
 (function(){var b=document.getElementById('hd-top');function f(){b.classList.toggle('show',window.scrollY>600);}window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
+<dialog class="hd-price" id="hd-price" aria-labelledby="hp-title">
+  <div class="hp-wrap">
+    <div class="hp-top">
+      <h2 class="hp-title" id="hp-title">Bảng giá</h2>
+      <button type="button" class="hd-x" id="hp-x" aria-label="Đóng bảng giá">&times;</button>
+    </div>
+    <div class="hp-tabs" role="tablist" aria-label="Chọn App" id="hp-tabs"></div>
+    <div id="hp-main" role="tabpanel" aria-labelledby="hp-title"></div>
+  </div>
+</dialog>
+<script>
+/* Bảng giá chi tiết từng App. Tên gói, giá, giới hạn và ưu đãi Go-live lấy từ Core (hàm công khai hd_public_pricing),
+   dùng chung bản lưu với HD Pilot. Không có giá gõ tay ở đây; danh sách tính năng lấy từ HD Pilot (kb.json). */
+(function(){
+  var SB='https://hfwjcdswbeqpekyuqymp.supabase.co',KEY='sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5',CACHE='hdpilot.pricing';
+  var APPS=[
+    {id:'retail',code:'HD_RETAIL',name:'HD Retail',url:'/retail/',c:'--app-retail'},
+    {id:'coffee',code:'HD_COFFEE',name:'HD Coffee',url:'/coffee/',c:'--app-coffee'},
+    {id:'fleet',code:'HD_FLEET',name:'HD Fleet',url:'/fleet/',c:'--app-fleet'},
+    {id:'employees',code:'HD_EMPLOYEES',name:'HD Employees',url:'/employees/',c:'--app-emp'},
+    {id:'sporthub',code:'HD_SPORTHUB',name:'HD SportHub',url:'/sporthub/',c:'--app-sport'}];
+  var dlg=document.getElementById('hd-price'),tabs=document.getElementById('hp-tabs'),main=document.getElementById('hp-main'),title=document.getElementById('hp-title');
+  if(!dlg)return;
+  var pricing=null,kb=null,cur=null;
+  try{pricing=JSON.parse(localStorage.getItem(CACHE)||'null');}catch(e){}
+  function vnd(n){return Number(n).toLocaleString('vi-VN')+'đ';}
+  function fmt(n){return Number(n).toLocaleString('vi-VN');}
+  function el(t,a,k){var n=document.createElement(t);if(a)for(var x in a){if(x==='text')n.textContent=a[x];else n.setAttribute(x,a[x]);}(k||[]).forEach(function(c){if(c)n.appendChild(typeof c==='string'?document.createTextNode(c):c);});return n;}
+  function appData(code){return pricing&&(pricing.apps||[]).filter(function(a){return a.product===code;})[0];}
+  /* Giá "Chỉ từ" trên trang chủ = gói rẻ nhất trong Core */
+  function fillFrom(){
+    document.querySelectorAll('[data-hp-from]').forEach(function(s){
+      var a=appData(s.getAttribute('data-hp-from'));if(!a||!a.plans||!a.plans.length)return;
+      var m=Math.min.apply(null,a.plans.map(function(p){return p.month;}));if(isFinite(m))s.textContent=vnd(m);
+    });
+  }
+  function limits(app,p){
+    var L=[];
+    if(app.id==='fleet'){L.push('Tối đa '+fmt(p.vehicles)+' xe');L.push(p.trips!=null?fmt(p.trips)+' chuyến/tháng':'Không giới hạn số chuyến');}
+    if(app.id==='coffee')L.push(p.tables!=null?'Tối đa '+fmt(p.tables)+' bàn':'Không giới hạn số bàn');
+    if(app.id==='retail')L.push(p.products!=null?'Tối đa '+fmt(p.products)+' sản phẩm':'Không giới hạn sản phẩm');
+    if(app.id==='sporthub')L.push(p.courts!=null?'Tối đa '+fmt(p.courts)+' sân':'Không giới hạn số sân');
+    if(app.id==='employees')L.push(fmt(p.accounts)+' nhân viên chấm công (mỗi người 1 tài khoản)');
+    else L.push(fmt(p.accounts)+' tài khoản đăng nhập'+(app.id==='sporthub'?' (gồm chủ sân)':''));
+    L.push('Đầy đủ tính năng '+app.name);
+    return L;
+  }
+  function card(app,p,i,n,addon){
+    var ym=(pricing.policy&&pricing.policy.yearMonths)||10;
+    var cta=i===0?el('a',{class:'hp-cta',href:app.url,target:'_blank',rel:'noopener',text:'Dùng thử miễn phí'})
+      :i===n-1?el('button',{type:'button',class:'hp-cta','data-hp-ask':app.name,text:'Liên hệ tư vấn'})
+      :el('a',{class:'hp-cta is-main',href:app.url,target:'_blank',rel:'noopener',text:'Đăng ký ngay'});
+    return el('article',{class:'hp-card'},[
+      el('h3',{class:'hp-head',text:'Gói '+p.name}),
+      el('div',{class:'hp-body'},[
+        el('p',{class:'hp-amt'},[vnd(p.month),el('span',{text:' / tháng'})]),
+        el('p',{class:'hp-year',text:'Gói năm '+vnd(p.year!=null?p.year:p.month*ym)+' (chỉ tính '+ym+' tháng)'}),
+        el('ul',{class:'hp-list'},limits(app,p).map(function(t){return el('li',{text:t});})),
+        cta])]);
+  }
+  function render(){
+    var app=cur;
+    dlg.style.setProperty('--hp-c','var('+app.c+')');
+    title.textContent='Bảng giá '+app.name;
+    tabs.querySelectorAll('.hp-tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===app.id?'true':'false');});
+    main.replaceChildren();
+    var a=appData(app.code);
+    if(!a||!a.plans||!a.plans.length){main.appendChild(el('p',{class:'hp-msg',text:'Chưa tải được bảng giá. Kiểm tra kết nối mạng rồi mở lại, hoặc gọi hotline 0907.704.429 để được báo giá.'}));return;}
+    main.appendChild(el('div',{class:'hp-grid'},a.plans.map(function(p,i){return card(app,p,i,a.plans.length);})));
+    var extra=el('div',{style:'display:flex;flex-direction:column;gap:14px;margin-top:20px'});
+    if(app.id==='employees'&&a.addonPlans&&a.addonPlans.length){
+      var d=(pricing.policy&&pricing.policy.addonDiscount)||50;
+      extra.appendChild(el('p',{class:'hp-sub'},['Gói Add-on ',el('span',{text:'dùng kèm HD Retail, HD Coffee hoặc HD Fleet, giảm '+d+'%'})]));
+      extra.appendChild(el('div',{class:'hp-grid'},a.addonPlans.map(function(p,i){return card(app,p,i,a.addonPlans.length);})));
+    }
+    var k=kb&&(kb.apps||[]).filter(function(x){return x.id===app.id;})[0];
+    if(k&&k.features&&k.features.length)extra.appendChild(el('div',{class:'hp-all'},[el('h3',{text:'Mọi gói '+app.name+' đều có'}),el('ul',{class:'hp-list'},k.features.map(function(t){return el('li',{text:t});}))]));
+    var notes=['Gói năm chỉ tính '+((pricing.policy&&pricing.policy.yearMonths)||10)+' tháng phí. Thanh toán chuyển khoản qua mã QR, nâng gói bất cứ lúc nào.'];
+    if(k&&k.note)notes.push(k.note);
+    var g=pricing.golive;
+    if(g&&g.active&&g.go_live){var t=g.go_live.split('-');notes.push((g.title||'Ưu đãi Go-live')+': giảm '+vnd(g.discount_vnd_month)+' mỗi tháng so với giá trên cho '+g.slots+' khách hàng đầu tiên, duy nhất ngày '+t[2]+'/'+t[1]+'/'+t[0]+'.');}
+    notes.forEach(function(t){extra.appendChild(el('p',{class:'hp-note',text:t}));});
+    main.appendChild(extra);
+  }
+  APPS.forEach(function(app){
+    var b=el('button',{type:'button',class:'hp-tab',role:'tab','data-id':app.id,text:app.name});
+    b.addEventListener('click',function(){cur=app;history.replaceState(null,'','#bang-gia-'+app.id);render();});
+    tabs.appendChild(b);
+  });
+  function fromHash(){var m=/^#bang-gia-([a-z]+)$/.exec(location.hash);return m&&APPS.filter(function(a){return a.id===m[1];})[0];}
+  function open(app){cur=app;render();if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}}
+  function check(){var a=fromHash();if(a)open(a);}
+  window.addEventListener('hashchange',check);
+  dlg.addEventListener('close',function(){if(fromHash())history.replaceState(null,'',location.pathname+location.search+'#goi-dich-vu');});
+  document.getElementById('hp-x').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){
+    if(e.target===dlg){dlg.close();return;}
+    var ask=e.target.closest&&e.target.closest('[data-hp-ask]');if(!ask)return;
+    var name=ask.getAttribute('data-hp-ask'),btn=document.querySelector('[data-open-msg]');dlg.close();
+    if(btn){btn.click();document.querySelectorAll('#hd-msg-form input[name=app]').forEach(function(c){c.checked=c.value===name;});document.getElementById('hd-msg-form').dispatchEvent(new Event('change'));}
+  });
+  fillFrom();
+  fetch('assets/pilot/kb.json').then(function(r){return r.ok?r.json():null;}).then(function(j){kb=j;if(dlg.open)render();}).catch(function(){});
+  fetch(SB+'/rest/v1/rpc/hd_public_pricing',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(!j||!j.apps)return;pricing=j;try{localStorage.setItem(CACHE,JSON.stringify(j));}catch(e){}fillFrom();if(dlg.open)render();})
+    .catch(function(){});
+  check();
+})();
 </script>
 <script src="assets/pilot/engine.js" defer></script>
 <script src="assets/pilot/pilot.js" defer></script>
