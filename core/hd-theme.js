@@ -1,4 +1,4 @@
-/* HD Theme 1.0 – bộ chọn bộ màu + công tắc Sáng/Tối dùng chung cho các app HD BizFlow.
+/* HD Theme 1.1 – bộ chọn bộ màu + công tắc Sáng/Tối + kiểu giao diện (Chuẩn / Soft UI) dùng chung cho các app HD BizFlow.
    Chuẩn hệ sinh thái = HD Employees: 7 bộ màu (Đá phiến mặc định) + công tắc Sáng/Tối kiểu iOS (như HD-QRNova) + "Theo thiết bị".
    Cần nạp kèm hd-theme.css. Hai tệp giống hệt nhau ở mọi repo; sửa ở đâu thì chép sang các repo khác.
    Không dùng style nội tuyến trong HTML, nên chạy được với CSP style-src 'self'.
@@ -8,7 +8,11 @@
      after : (tùy chọn) [{id, name, note, sw}] hiện sau, ví dụ Giáng sinh, Tết 2027, màu cũ của app
      get() : trả {palette:'id-của-app', mode:'auto'|'light'|'dark'}
      set(x): nhận {palette, mode}; app tự lưu và tô màu
-     HDTheme.isDark(mode) cho biết đang tối hay sáng. */
+     HDTheme.isDark(mode) cho biết đang tối hay sáng.
+   Kiểu giao diện (1.1): 'std' (Chuẩn) hoặc 'soft' (Soft UI), lưu ở localStorage khóa 'hd.ui.style'.
+     Các app cùng chạy dưới www.hd-bizflow.vn nên dùng chung khóa này: bật ở một app là mọi app trên máy đổi theo.
+     Tệp tự gắn <html data-hd-style="soft"> khi nạp; mỗi app tự viết CSS cho [data-hd-style="soft"] bằng các biến --hds-* trong hd-theme.css.
+     HDTheme.getStyle() / HDTheme.setStyle('std'|'soft'). */
 (function () {
   'use strict';
   var PALETTES = [
@@ -42,6 +46,18 @@
     live = live.filter(function (x) { return x.wrap.isConnected; });
     live.forEach(function (x) { x.sync(); });
   });
+  var STYLE_KEY = 'hd.ui.style';
+  function getStyle() { try { return localStorage.getItem(STYLE_KEY) === 'soft' ? 'soft' : 'std'; } catch (e) { return 'std'; } }
+  function applyStyle() {
+    var root = document.documentElement;
+    if (getStyle() === 'soft') root.setAttribute('data-hd-style', 'soft'); else root.removeAttribute('data-hd-style');
+  }
+  function setStyle(v) {
+    try { if (v === 'soft') localStorage.setItem(STYLE_KEY, 'soft'); else localStorage.removeItem(STYLE_KEY); } catch (e) {}
+    applyStyle();
+  }
+  applyStyle();
+  window.addEventListener('storage', function (e) { if (e.key === STYLE_KEY || e.key === null) applyStyle(); });
   function isDark(mode) { return mode === 'dark' || (mode !== 'light' && !!mq.matches); }
   function el(tag, cls, html) { var x = document.createElement(tag); if (cls) x.className = cls; if (html != null) x.innerHTML = html; return x; }
   function mount(target, o) {
@@ -67,7 +83,11 @@
         var k = cur();
         sh.innerHTML = '<div class="hdt-head"><h3>Chọn bộ màu</h3><button type="button" class="hdt-x" data-x aria-label="Đóng"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
           '<div class="hdt-grid"></div><div class="hdt-foot"><button type="button" class="hdt-auto' + (k.c.mode === 'auto' ? ' on' : '') + '" data-auto>Theo thiết bị</button><span class="hdt-note">' +
-          (k.c.mode === 'auto' ? 'Sáng/tối đang theo cài đặt của thiết bị' : 'Sáng/tối đang chọn tay bằng công tắc') + '</span></div>';
+          (k.c.mode === 'auto' ? 'Sáng/tối đang theo cài đặt của thiết bị' : 'Sáng/tối đang chọn tay bằng công tắc') + '</span></div>' +
+          '<div class="hdt-foot"><b class="hdt-lbl">Kiểu giao diện</b><span class="hdt-seg" role="group" aria-label="Kiểu giao diện">' +
+          '<button type="button" data-style="std" aria-pressed="' + (getStyle() === 'std') + '">Chuẩn</button>' +
+          '<button type="button" data-style="soft" aria-pressed="' + (getStyle() === 'soft') + '">Soft UI</button></span>' +
+          '<span class="hdt-note">Áp dụng cho mọi app HD BizFlow trên máy này</span></div>';
         var grid = sh.querySelector('.hdt-grid');
         list.forEach(function (x) {
           var b = el('button', 'hdt-opt' + (x === k.p ? ' on' : '')), swatch = el('span', 'hdt-swatch');
@@ -88,7 +108,9 @@
         if (e.target === sc || e.target.closest('[data-x]')) return close();
         var b = e.target.closest('[data-id]');
         if (b) { o.set({ palette: b.getAttribute('data-id'), mode: o.get().mode }); draw(); sync(); return; }
-        if (e.target.closest('[data-auto]')) { o.set({ palette: o.get().palette, mode: 'auto' }); draw(); sync(); }
+        if (e.target.closest('[data-auto]')) { o.set({ palette: o.get().palette, mode: 'auto' }); draw(); sync(); return; }
+        var s = e.target.closest('[data-style]');
+        if (s) { setStyle(s.getAttribute('data-style')); draw(); var f = sh.querySelector('[data-style="' + getStyle() + '"]'); if (f) f.focus(); }
       });
       var first = sh.querySelector('.hdt-opt.on') || sh.querySelector('button'); if (first) first.focus();
     }
@@ -99,5 +121,5 @@
     sync();
     return { el: wrap, sync: sync };
   }
-  window.HDTheme = { PALETTES: PALETTES, isDark: isDark, mount: mount };
+  window.HDTheme = { PALETTES: PALETTES, isDark: isDark, mount: mount, getStyle: getStyle, setStyle: setStyle };
 })();
