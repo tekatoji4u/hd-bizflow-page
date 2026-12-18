@@ -1,4 +1,4 @@
-/* HD Theme 1.0 – kiểu cho bộ chọn bộ màu + công tắc Sáng/Tối (đi kèm hd-theme.js). Giống hệt nhau ở mọi repo. */
+/* HD Theme 1.1 – kiểu cho bộ chọn bộ màu + công tắc Sáng/Tối + Soft UI (đi kèm hd-theme.js). Giống hệt nhau ở mọi repo. */
 .hdt-tools{display:inline-flex;align-items:center;gap:8px;flex:none}
 .hdt-pal{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;color:inherit;background:color-mix(in srgb,currentColor 6%,transparent);border:1px solid color-mix(in srgb,currentColor 14%,transparent)}
 .hdt-pal:focus-visible,.hdt-sw input:focus-visible+.hdt-track{outline:2px solid var(--hdt-accent,currentColor);outline-offset:2px}
@@ -36,3 +36,22 @@
 @media(prefers-reduced-motion:reduce){.hdt-knob,.hdt-track,.hdt-scrim,.hdt-sheet{transition:none;animation:none}
 }
 .hdt-opt .hdt-note{font-weight:500}
+
+/* Kiểu giao diện: Chuẩn / Soft UI (1.1) */
+.hdt-lbl{font-weight:700}
+.hdt-seg{display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--hdt-ink) 7%,transparent)}
+.hdt-seg button{border:0;background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.hdt-seg button[aria-pressed=true]{background:var(--hdt-accent);color:var(--hdt-accent-ink)}
+/* Soft UI dùng chung. Mỗi app đặt --hds-bg = màu nền của nó (mặc định var(--bg)); ở chế độ tối đặt --hds-lo:50%;--hds-hi:7%.
+   Màu bóng tính từ màu nền nên chạy với mọi bộ màu. Biến đặt ở body để theo đúng màu nền khi app đổi biến ở body (ví dụ body.dark).
+   --hds-raise: khối nổi (thẻ), --hds-raise-sm: nút, --hds-press: lõm (ô nhập, mục đang chọn), --hds-r: bo góc. */
+:root[data-hd-style=soft] body{
+  --hds-base:var(--hds-bg,var(--bg,#E6EBF0));
+  --hds-dark:color-mix(in srgb,var(--hds-base),#000 var(--hds-lo,16%));
+  --hds-light:color-mix(in srgb,var(--hds-base),#fff var(--hds-hi,75%));
+  --hds-raise:7px 7px 16px var(--hds-dark),-7px -7px 16px var(--hds-light);
+  --hds-raise-sm:3px 3px 7px var(--hds-dark),-3px -3px 7px var(--hds-light);
+  --hds-press:inset 3px 3px 7px var(--hds-dark),inset -3px -3px 7px var(--hds-light);
+  --hds-r:20px}
+:root[data-hd-style=soft] .hdt-pal{border-color:transparent;background:var(--hds-base);box-shadow:var(--hds-raise-sm)}
+:root[data-hd-style=soft] .hdt-pal:active{box-shadow:var(--hds-press)}

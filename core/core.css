@@ -224,3 +224,12 @@ h2{margin:0 0 12px;font-size:16px;font-weight:700}
 .enroll input.code{max-width:260px}
 .acc .grow1>b{display:block}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 140px}.f input{color:var(--ink)}
+
+/* Soft UI (HD Theme 1.1): bật bằng <html data-hd-style="soft">, biến --hds-* nằm trong hd-theme.css. */
+:root[data-hd-style=soft] body{background-image:none}
+:root[data-hd-style=soft][data-dark] body{--hds-lo:50%;--hds-hi:7%}
+:root[data-hd-style=soft] .card{background:var(--bg);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--hds-raise)}
+:root[data-hd-style=soft] .btn{box-shadow:var(--hds-raise-sm)}
+:root[data-hd-style=soft] .btn.ghost,:root[data-hd-style=soft] .chip{background:var(--bg);border-color:transparent;box-shadow:var(--hds-raise-sm)}
+:root[data-hd-style=soft] .btn:active,:root[data-hd-style=soft] .chip:active{box-shadow:var(--hds-press)}
+:root[data-hd-style=soft] input:not(.hdt-scrim *):not([type=checkbox]):not([type=radio]),:root[data-hd-style=soft] select{background:var(--bg);border-color:transparent;box-shadow:var(--hds-press)}
