@@ -1,0 +1,18 @@
+{
+  "id": "/filesync",
+  "name": "FileSync",
+  "short_name": "FileSync",
+  "lang": "vi",
+  "start_url": "/filesync",
+  "scope": "/filesync",
+  "display": "standalone",
+  "theme_color": "#0e2f52",
+  "background_color": "#0e2f52",
+  "icons": [
+    {
+      "src": "/assets/filesync/icon.png",
+      "sizes": "264x264",
+      "type": "image/png"
+    }
+  ]
+}
