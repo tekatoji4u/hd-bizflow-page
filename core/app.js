@@ -401,10 +401,10 @@ function invoiceBox(i, showTenant) {
   return h('div', { class: 'box' },
     h('div', { class: 'row spread' },
       h('b', {}, (showTenant ? i.tenant + ' · ' : '') + money(i.total)),
-      h('span', { class: 'note' }, `${appName(i.product)} · ${i.plan || ''} · ${i.months === 12 ? '1 năm' : (i.months || 1) + ' tháng'} · lập ${dtime(i.issued_at)}`)),
+      h('span', { class: 'note' }, i.source === 'addon_order' ? `${i.description} · lập ${dtime(i.issued_at)}` : `${appName(i.product)} · ${i.plan || ''} · ${i.months === 12 ? '1 năm' : (i.months || 1) + ' tháng'}${i.addon_vnd ? ' · gồm HD Employees ' + money(i.addon_vnd) : ''} · lập ${dtime(i.issued_at)}`)),
     h('div', { class: 'note' }, 'Nội dung chuyển khoản: ', h('b', {}, i.payment_ref || i.code)),
     h('div', { class: 'row' }, ref,
-      h('button', { class: 'btn sm', disabled: ui.busy, onclick: () => act('invoice_approve', { invoice_id: i.id, bank_ref: ref.value.trim() }, 'Đã duyệt, thuê bao đã gia hạn.') }, 'Duyệt đã thu'),
+      h('button', { class: 'btn sm', disabled: ui.busy, onclick: () => act('invoice_approve', { invoice_id: i.id, bank_ref: ref.value.trim() }, i.source === 'addon_order' ? 'Đã duyệt, HD Employees đã mở.' : 'Đã duyệt, thuê bao đã gia hạn.') }, 'Duyệt đã thu'),
       h('button', { class: 'btn sm ghost', disabled: ui.busy, onclick: () => confirm('Từ chối hóa đơn ' + (i.payment_ref || i.code) + '?') && act('invoice_reject', { invoice_id: i.id }, 'Đã từ chối hóa đơn.') }, 'Từ chối')));
 }
 
@@ -511,7 +511,8 @@ function tenantActions(t, hasPending) {
     hasPending ? null : h('div', { class: 'box' }, h('b', {}, 'Gia hạn / đổi gói: lập hóa đơn QR'),
       h('div', { class: 'row' }, h('label', {}, 'Gói', plan), h('label', {}, 'Kỳ', cycle),
         h('button', { class: 'btn sm', disabled: ui.busy || !(t.plans || []).length, onclick: () => act('invoice_create', { tenant_id: t.id, plan_id: plan.value, cycle: cycle.value }, 'Đã lập hóa đơn. Gửi nội dung chuyển khoản cho khách.') }, 'Lập hóa đơn')),
-      t.product === 'HD_FLEET' ? h('p', { class: 'note' }, 'HD Fleet tự tính giá khi nâng gói hoặc đổi kỳ.') : null),
+      t.product === 'HD_FLEET' ? h('p', { class: 'note' }, 'HD Fleet tự tính giá khi nâng gói hoặc đổi kỳ.') : null,
+      t.addon ? h('p', { class: 'note' }, 'Hóa đơn gia hạn tự cộng tiền HD Employees, trừ khi khách đã ngừng gia hạn add-on.') : null),
     t.kind === 'trial' && !t.suspended ? h('div', { class: 'box' }, h('b', {}, 'Dùng thử'),
       h('div', { class: 'row' }, h('label', {}, 'Số ngày, tính từ hôm nay', days),
         h('button', { class: 'btn sm ghost', disabled: ui.busy, onclick: () => act('trial_set', { tenant_id: t.id, days: Number(days.value), reason: 'Core' }, 'Đã cấp dùng thử.') }, 'Cấp dùng thử'))) : null,
