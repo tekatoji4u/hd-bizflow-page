@@ -928,10 +928,14 @@ document.querySelectorAll('[data-gal]').forEach(function(g){
  apply();
  (function(){var p=hdPeriod();function check(){if(p!==hdPeriod()){p=hdPeriod();apply();}}setInterval(check,1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});})();
  if(mq.addEventListener)mq.addEventListener('change',apply);
- fetch('https://hfwjcdswbeqpekyuqymp.supabase.co/rest/v1/rpc/hd_public_appearance',{method:'POST',headers:{apikey:'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5','Content-Type':'application/json'},body:'{}'})
+ function sync(){fetch('https://hfwjcdswbeqpekyuqymp.supabase.co/rest/v1/rpc/hd_public_appearance',{method:'POST',headers:{apikey:'sb_publishable_875gxbmkblFeZooCd9EUfA_qsHUOhA5','Content-Type':'application/json'},body:'{}'})
   .then(function(r){return r.ok?r.json():null;})
   .then(function(j){if(!j||!j.palette)return;look={palette:j.palette,mode:j.mode||'auto'};try{localStorage.setItem(KEY,JSON.stringify(look));}catch(e){}apply();})
-  .catch(function(){});
+  .catch(function(){});}
+ sync();
+ /* Trang đang mở sẵn hoặc quay lại bằng nút Back cũng lấy giao diện mới. */
+ addEventListener('pageshow',function(e){if(e.persisted)sync();});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
  try{localStorage.removeItem('hd-bizflow-page.festive.choice.2027');localStorage.removeItem('hd-bizflow-page.mode');}catch(e){}
 })();
 </script>
