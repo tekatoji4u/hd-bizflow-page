@@ -87,7 +87,7 @@ function themeTools() {
     after: [{ id: 'noel', name: 'Giáng sinh', sw: ['#124735', '#176048', '#A52E46', '#E9C67A', '#EFF7F1', '#FFFFFF'] },
       { id: 'tet', name: 'Tết 2027', sw: ['#96283A', '#A72C3C', '#A52E46', '#FFDC85', '#FFF5E4', '#FFFFFF'] }],
     get: () => ({ palette: hdChoice(), mode }),
-    set: (x) => { hdSave(x.palette); mode = x.mode; try { localStorage.setItem(MODE_KEY, mode); } catch (e) { /* bỏ qua */ } applyTheme(); }
+    set: (x) => { hdSave(x.palette); mode = x.mode; try { localStorage.setItem(MODE_KEY, mode); } catch (e) { /* bỏ qua */ } applyTheme(); syncLanding(x); }
   });
   return box;
 }
@@ -683,6 +683,18 @@ async function saveLook(change) {
   try { ui.data.look = await appearance('save', change); toast('Đã lưu. Khách mở trang chủ sẽ thấy giao diện mới.'); }
   catch (e) { toast(errText(e), true); }
   finally { ui.busy = false; render(); }
+}
+// Nút bộ màu ở đầu trang Core đổi luôn trang chủ; xếp hàng để lần bấm cuối thắng.
+let landingQueue = Promise.resolve();
+function syncLanding(x) {
+  landingQueue = landingQueue.then(async () => {
+    try {
+      ui.data.look = await appearance('save', { palette: x.palette, mode: x.mode });
+      const festive = ['auto', 'noel', 'tet'].includes(x.palette);
+      toast(festive && x.mode === 'dark' ? 'Đã áp cho Core và trang chủ. Trang chủ lễ hội luôn dùng nền sáng.' : 'Đã áp cho Core và trang chủ.');
+    } catch (e) { toast('Trang chủ chưa đổi: ' + errText(e), true); }
+    if (ui.view === 'look') render();
+  });
 }
 function lookView() {
   const d = ui.data.look;
